@@ -6,6 +6,7 @@ use App\Enums\CouponType;
 use App\Enums\PredictionStatus;
 use App\Models\Coupon;
 use App\Models\CouponItem;
+use App\Models\LineupPrediction;
 use App\Models\User;
 use Illuminate\Support\Collection;
 
@@ -31,6 +32,16 @@ final class CouponLeaderboardService
     public function leaderboard(int $limit = 5): Collection
     {
         $stats = $this->ratings();
+
+        $lineupBonuses = LineupPrediction::query()
+            ->whereNotNull('settled_at')
+            ->groupBy('user_id')
+            ->selectRaw('user_id, SUM(elo_delta) as total')
+            ->pluck('total', 'user_id');
+
+        foreach ($stats as $userId => $row) {
+            $stats[$userId]['elo'] += (float) ($lineupBonuses[$userId] ?? 0);
+        }
 
         $names = User::query()
             ->whereIn('id', array_keys($stats))

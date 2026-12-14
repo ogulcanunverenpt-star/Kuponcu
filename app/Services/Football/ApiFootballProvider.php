@@ -119,6 +119,41 @@ class ApiFootballProvider implements FootballProvider
         return $payload;
     }
 
+    /**
+     * Starting XIs and substitutes per team. Empty until the API publishes them,
+     * which is typically about an hour before kick-off.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function lineups(int $fixtureProviderId, ?int $cacheTtl = null): array
+    {
+        $payload = $this->get('/fixtures/lineups', ['fixture' => $fixtureProviderId], $cacheTtl);
+
+        return is_array($payload['response'] ?? null) ? $payload['response'] : [];
+    }
+
+    /**
+     * The current squad of a team, used as the pool for the first-11 picker.
+     *
+     * @return array<int, array{id: int, name: string, position: ?string, number: ?int}>
+     */
+    public function squad(int $teamProviderId, ?int $cacheTtl = null): array
+    {
+        $payload = $this->get('/players/squads', ['team' => $teamProviderId], $cacheTtl);
+        $players = $payload['response'][0]['players'] ?? [];
+
+        if (! is_array($players)) {
+            return [];
+        }
+
+        return array_values(array_map(fn (array $player): array => [
+            'id' => (int) ($player['id'] ?? 0),
+            'name' => (string) ($player['name'] ?? ''),
+            'position' => $player['position'] ?? null,
+            'number' => isset($player['number']) ? (int) $player['number'] : null,
+        ], array_filter($players, fn (mixed $player): bool => is_array($player) && ! empty($player['id']))));
+    }
+
     public function odds(int $fixtureProviderId): ?array
     {
         $payload = $this->get('/odds', ['fixture' => $fixtureProviderId]);

@@ -6,11 +6,14 @@ use App\Enums\FixtureStatus;
 use App\Models\Fixture;
 use App\Models\League;
 use App\Models\LeagueStanding;
+use App\Models\LineupPrediction;
 use App\Models\Prediction;
 use App\Models\PredictionMarket;
 use App\Models\SystemSetting;
 use App\Models\TeamForm;
+use App\Models\User;
 use App\Services\Billing\PlanAccessService;
+use App\Services\Lineup\LineupPredictionService;
 use App\Services\Prediction\KeystoneService;
 use App\Services\Prediction\PredictionQualityService;
 use Illuminate\Database\Eloquent\Builder;
@@ -197,6 +200,7 @@ class PredictionController extends Controller
         Fixture $fixture,
         PredictionQualityService $qualityService,
         PlanAccessService $access,
+        LineupPredictionService $lineups,
     ): View {
         $fixture->load([
             'league',
@@ -258,7 +262,50 @@ class PredictionController extends Controller
             'dataMode' => SystemSetting::get('football.data_mode', 'demo'),
             'quality' => $qualityService->forFixture($fixture),
             'isWatched' => request()->user()?->watchedFixtures()->whereKey($fixture->id)->exists() ?? false,
+            'lineupBoard' => $this->lineupBoardData($fixture, $user, $lineups),
+            'lineupPredictions' => $fixture->lineupPredictions()
+                ->with(['user:id,name', 'team:id,name', 'comments.user:id,name'])
+                ->latest()
+                ->limit(20)
+                ->get(),
         ]);
+    }
+
+    /**
+     * Squads are fetched only while the match is open, so finished matches do not spend API quota.
+     *
+     * @return array{open: bool, teams: list<array<string, mixed>>, formations: list<string>, starters: int, existing: ?array<string, mixed>, saveUrl: string}
+     */
+    private function lineupBoardData(Fixture $fixture, ?User $user, LineupPredictionService $lineups): array
+    {
+        $open = $lineups->isOpen($fixture);
+        $teams = [];
+
+        foreach (['homeTeam', 'awayTeam'] as $relation) {
+            $team = $fixture->{$relation};
+            $teams[] = [
+                'id' => $team->id,
+                'name' => $team->name,
+                'squad' => $open ? $lineups->squadFor($fixture, $team) : [],
+            ];
+        }
+
+        $mine = $user
+            ? LineupPrediction::query()->where('fixture_id', $fixture->id)->where('user_id', $user->id)->first()
+            : null;
+
+        return [
+            'open' => $open,
+            'teams' => $teams,
+            'formations' => LineupPrediction::FORMATIONS,
+            'starters' => LineupPrediction::STARTERS,
+            'existing' => $mine ? [
+                'team_id' => $mine->team_id,
+                'formation' => $mine->formation,
+                'player_ids' => $mine->predictedPlayerIds(),
+            ] : null,
+            'saveUrl' => route('predictions.lineup.store', $fixture),
+        ];
     }
 
     private function applyFollowedPriority($query, Request $request): void

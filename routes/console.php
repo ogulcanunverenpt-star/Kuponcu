@@ -82,6 +82,13 @@ Schedule::command('betly:sync-api-football --live-only')
     ->when($apiFootballConfigured)
     ->name('api-football-live');
 
+Schedule::command('betly:settle-lineup-predictions --limit=50')
+    ->everyTenMinutes()
+    ->withoutOverlapping()
+    ->onOneServer()
+    ->when($apiFootballConfigured)
+    ->name('lineup-prediction-settlement');
+
 Schedule::command('betly:repair-settlements --days=14 --limit=100')
     ->everyTenMinutes()
     ->withoutOverlapping()

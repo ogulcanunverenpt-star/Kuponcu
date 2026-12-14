@@ -69,6 +69,11 @@ class Fixture extends Model
         return $this->hasMany(Prediction::class);
     }
 
+    public function lineupPredictions(): HasMany
+    {
+        return $this->hasMany(LineupPrediction::class);
+    }
+
     public function predictionHistory(): HasMany
     {
         return $this->hasMany(PredictionHistory::class);

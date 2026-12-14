@@ -42,6 +42,7 @@ use App\Http\Controllers\FollowController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\LeagueController;
+use App\Http\Controllers\LineupPredictionController;
 use App\Http\Controllers\MemberPostController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PageController;
@@ -186,6 +187,8 @@ Route::middleware('auth')->group(function (): void {
     Route::post('/coupons', [CouponController::class, 'store'])->name('coupons.store')->middleware(['throttle:10,1', 'not-self-excluded']);
 
     Route::post('/blog/{post:slug}/comments', [BlogController::class, 'storeComment'])->name('blog.comments.store')->middleware(['throttle:20,1', 'not-self-excluded']);
+    Route::post('/predictions/{fixture}/lineup', [LineupPredictionController::class, 'store'])->name('predictions.lineup.store')->middleware(['throttle:20,1', 'not-self-excluded']);
+    Route::post('/lineup-predictions/{lineupPrediction}/comments', [LineupPredictionController::class, 'comment'])->name('lineup-predictions.comments.store')->middleware(['throttle:20,1', 'not-self-excluded']);
     Route::post('/blog/{post:slug}/reactions/{type}', [BlogController::class, 'react'])->name('blog.reactions.store')->whereIn('type', ['like', 'dislike'])->middleware('throttle:60,1');
     Route::post('/reviews', [ReviewController::class, 'store'])->name('reviews.store')->middleware('throttle:10,1');
 

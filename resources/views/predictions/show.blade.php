@@ -426,10 +426,17 @@
                 </div>
             </aside>
         </div>
+
+        @include('partials.lineup-predictions')
     </div>
 @endsection
 
+@push('head')
+    <link rel="stylesheet" href="{{ asset('assets/lineup-board.css') }}">
+@endpush
+
 @push('scripts')
+    <script type="module" src="{{ asset('assets/lineup-board.js') }}"></script>
     <script>
         document.addEventListener('click', async (event) => {
             const button = event.target.closest('[data-share-prediction]');
