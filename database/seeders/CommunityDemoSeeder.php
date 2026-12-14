@@ -13,6 +13,7 @@ use App\Models\Fixture;
 use App\Models\LineupPrediction;
 use App\Models\LineupPredictionComment;
 use App\Models\Prediction;
+use App\Models\PredictionMarket;
 use App\Models\Review;
 use App\Models\Role;
 use App\Models\User;
@@ -43,6 +44,7 @@ class CommunityDemoSeeder extends Seeder
         $this->seedBlog($members);
         $this->seedReviews($members);
         $this->seedManualCoupons($members);
+        $this->seedFixturePicks($members);
 
         $predictions = Prediction::query()
             ->with('fixture.homeTeam', 'fixture.awayTeam')
@@ -170,6 +172,74 @@ class CommunityDemoSeeder extends Seeder
                     'settled_at' => now()->subDays(9 - $round),
                 ]);
             }
+        });
+    }
+
+    /**
+     * Approved member picks on upcoming matches, so the prediction desk shows a weighted consensus.
+     *
+     * @param  Collection<int, User>  $members
+     */
+    private function seedFixturePicks(Collection $members): void
+    {
+        $market = PredictionMarket::query()->where('code', 'match_result')->firstOrFail();
+
+        $fixtures = Fixture::query()
+            ->demo()
+            ->with('homeTeam', 'awayTeam')
+            ->openForPredictions()
+            ->orderBy('kickoff_at')
+            ->limit(12)
+            ->get();
+
+        $fixtures->each(function (Fixture $fixture, int $fixtureIndex) use ($members, $market): void {
+            $outcomes = collect([
+                ['home', 'Home Win', 42.0 + $fixtureIndex % 5],
+                ['draw', 'Draw', 28.0 - $fixtureIndex % 3],
+                ['away', 'Away Win', 30.0 - $fixtureIndex % 4],
+            ])->map(fn (array $outcome): Prediction => Prediction::firstOrCreate(
+                [
+                    'fixture_id' => $fixture->id,
+                    'prediction_market_id' => $market->id,
+                    'outcome_code' => $outcome[0],
+                ],
+                [
+                    'model_version' => 'demo-seed',
+                    'outcome_label' => $outcome[1],
+                    'probability' => $outcome[2],
+                    'confidence' => 'medium',
+                    'explanation' => 'Demo tahmini: Elo ve form verisine dayalı örnek olasılık.',
+                    'is_recommended' => true,
+                    'generated_at' => now(),
+                ],
+            ))->sortByDesc('probability')->values();
+
+            $members->each(function (User $member, int $memberIndex) use ($fixture, $outcomes, $fixtureIndex): void {
+                $prediction = $outcomes[($memberIndex + $fixtureIndex) % $outcomes->count()];
+
+                $coupon = Coupon::firstOrCreate(
+                    ['user_id' => $member->id, 'title' => 'Demo: '.$member->username.' '.$fixture->id.' tahmini'],
+                    [
+                        'type' => CouponType::Manual,
+                        'status' => CouponStatus::Approved,
+                        'total_odds' => round(1.6 + $memberIndex * 0.15, 2),
+                        'stake' => 50,
+                        'approved_at' => now(),
+                    ],
+                );
+
+                if (! $coupon->wasRecentlyCreated) {
+                    return;
+                }
+
+                $coupon->items()->create([
+                    'prediction_id' => $prediction->id,
+                    'position' => 1,
+                    'match_label' => $fixture->homeTeam?->name.' vs '.$fixture->awayTeam?->name,
+                    'selection' => $prediction->outcome_label,
+                    'status' => PredictionStatus::Pending,
+                ]);
+            });
         });
     }
 

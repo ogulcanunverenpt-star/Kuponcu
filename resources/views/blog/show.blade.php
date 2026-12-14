@@ -26,14 +26,14 @@
             @auth
                 <form method="POST" action="{{ route('blog.reactions.store', [$post, 'like']) }}">
                     @csrf
-                    <button class="btn-secondary btn-sm {{ $userReaction === 'like' ? 'border-electric-300/60 text-electric-200' : '' }}"><i data-lucide="thumbs-up" class="h-3.5 w-3.5"></i> {{ $likes }}</button>
+                    <button class="btn-secondary btn-sm {{ $userReaction === 'like' ? 'border-electric-300/60 text-electric-200' : '' }}"><span aria-hidden="true">👍</span> {{ $likes }}</button>
                 </form>
                 <form method="POST" action="{{ route('blog.reactions.store', [$post, 'dislike']) }}">
                     @csrf
-                    <button class="btn-secondary btn-sm {{ $userReaction === 'dislike' ? 'border-rose-400/60 text-rose-300' : '' }}"><i data-lucide="thumbs-down" class="h-3.5 w-3.5"></i> {{ $dislikes }}</button>
+                    <button class="btn-secondary btn-sm {{ $userReaction === 'dislike' ? 'border-rose-400/60 text-rose-300' : '' }}"><span aria-hidden="true">👎</span> {{ $dislikes }}</button>
                 </form>
             @else
-                <span class="inline-flex items-center gap-1.5 text-xs text-slate-500"><i data-lucide="thumbs-up" class="h-3.5 w-3.5"></i> {{ $likes }} · <i data-lucide="thumbs-down" class="h-3.5 w-3.5"></i> {{ $dislikes }}</span>
+                <span class="inline-flex items-center gap-1.5 text-xs text-slate-500"><span aria-hidden="true">👍</span> {{ $likes }} · <span aria-hidden="true">👎</span> {{ $dislikes }}</span>
                 <a href="{{ route('login') }}" class="text-xs text-electric-200 hover:underline">{{ __('Sign in to react') }}</a>
             @endauth
         </div>

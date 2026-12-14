@@ -49,6 +49,12 @@ return [
     // fixtures belong to, so the supplement feed attaches to a competition the
     // primary provider already created instead of duplicating it.
     'api_football_leagues' => [
+        39 => ['name' => 'Premier League', 'country' => 'England'],
+        140 => ['name' => 'La Liga', 'country' => 'Spain'],
+        78 => ['name' => 'Bundesliga', 'country' => 'Germany'],
+        135 => ['name' => 'Serie A', 'country' => 'Italy'],
+        61 => ['name' => 'Ligue 1', 'country' => 'France'],
+        2 => ['name' => 'UEFA Champions League', 'country' => 'World'],
         283 => ['name' => 'Romanian Liga I', 'country' => 'Romania'],
         284 => ['name' => 'Romanian Liga II', 'country' => 'Romania'],
         383 => ['name' => 'Israeli Premier League', 'country' => 'Israel'],

@@ -13,6 +13,7 @@ use App\Models\SystemSetting;
 use App\Models\User;
 use App\Services\Billing\PlanAccessService;
 use App\Services\Coupon\CouponLeaderboardService;
+use App\Services\Coupon\FixtureCouponConsensus;
 use App\Services\Prediction\KeystoneService;
 use App\Services\Prediction\PredictionAnalyticsService;
 use Illuminate\Database\Eloquent\Builder;
@@ -30,6 +31,7 @@ class HomeController extends Controller
         PlanAccessService $access,
         KeystoneService $keystone,
         CouponLeaderboardService $leaderboardService,
+        FixtureCouponConsensus $fixtureConsensus,
     ): View {
         $user = $request->user();
         $filters = $request->validate([
@@ -219,6 +221,7 @@ class HomeController extends Controller
             'leaderboard' => $leaderboardService->leaderboard(),
             'topWonCoupons' => $leaderboardService->topWonCoupons(),
             'aiCouponOfTheDay' => $leaderboardService->aiCouponOfTheDay(),
+            'fixtureConsensus' => $selected ? $fixtureConsensus->forFixture($selected) : null,
         ]);
     }
 

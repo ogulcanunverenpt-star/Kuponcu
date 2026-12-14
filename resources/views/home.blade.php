@@ -315,6 +315,32 @@
                                 @endif
                             </div>
                         @endif
+
+                        <div class="mt-5 rounded-xl border border-[#e8ece7] p-3.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <p class="text-[9px] font-bold uppercase tracking-[0.12em] text-slate-500">{{ __('Member coupons') }}</p>
+                                <p class="text-[8px] uppercase tracking-[0.06em] text-slate-500">{{ __('Weighted average') }}</p>
+                            </div>
+                            @if (! empty($fixtureConsensus['outcomes']))
+                                <div class="mt-2.5 space-y-2.5">
+                                    @foreach ($fixtureConsensus['outcomes'] as $consensusOutcome)
+                                        <div>
+                                            <div class="flex items-center justify-between gap-2 text-[11px]">
+                                                <p class="min-w-0 truncate font-semibold text-slate-200">{{ $consensusOutcome['label'] }}</p>
+                                                <p class="shrink-0 font-semibold tabular text-[#1d7047]">{{ number_format($consensusOutcome['percentage'], 1) }}%</p>
+                                            </div>
+                                            <div class="mt-1 h-1.5 overflow-hidden rounded-full bg-[#edf0eb]">
+                                                <div class="h-full rounded-full bg-[#1f7a4d]" style="width: {{ min(100, $consensusOutcome['percentage']) }}%"></div>
+                                            </div>
+                                            <p class="mt-0.5 text-[9px] text-slate-500">{{ __(':count coupons', ['count' => $consensusOutcome['coupon_count']]) }}</p>
+                                        </div>
+                                    @endforeach
+                                </div>
+                                <p class="mt-3 text-[9px] text-slate-500">{{ __('Based on :count approved member coupons, weighted by Elo.', ['count' => $fixtureConsensus['coupon_count']]) }}</p>
+                            @else
+                                <p class="mt-2 text-[10px] text-slate-500">{{ __('No member coupons for this match yet.') }}</p>
+                            @endif
+                        </div>
                     </div>
                 @else
                     <div class="flex flex-1 flex-col items-center justify-center p-8 text-center">

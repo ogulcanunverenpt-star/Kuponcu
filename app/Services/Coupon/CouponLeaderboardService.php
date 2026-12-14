@@ -9,6 +9,7 @@ use App\Models\CouponItem;
 use App\Models\LineupPrediction;
 use App\Models\User;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
 
 /**
  * Ranks members by how their settled manual coupons performed.
@@ -63,6 +64,31 @@ final class CouponLeaderboardService
                 'rate' => round($row['won'] / ($row['won'] + $row['lost']) * 100, 1),
             ])
             ->values();
+    }
+
+    /**
+     * Current Elo per member: manual coupon ratings plus first-11 lineup bonuses.
+     * Cached as a plain array, because the cache store cannot serialize models.
+     *
+     * @return array<int, float>
+     */
+    public function eloByUser(): array
+    {
+        return Cache::remember('coupon:elo-by-user', now()->addMinutes(5), function (): array {
+            $lineupBonuses = LineupPrediction::query()
+                ->whereNotNull('settled_at')
+                ->groupBy('user_id')
+                ->selectRaw('user_id, SUM(elo_delta) as total')
+                ->pluck('total', 'user_id');
+
+            $elo = [];
+
+            foreach ($this->ratings() as $userId => $row) {
+                $elo[$userId] = $row['elo'] + (float) ($lineupBonuses[$userId] ?? 0);
+            }
+
+            return $elo;
+        });
     }
 
     /**

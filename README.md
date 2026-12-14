@@ -16,7 +16,12 @@ Kuponcu, futbol maçları için olasılık tabanlı analiz sunan bir Laravel uyg
 - **Değerlendirmeler:** Kullanıcılar siteyi yıldız puanı ve yorumla değerlendirebilir.
 - **Elo sıralaması:** Yönetici tarafından değerlendirilen kuponlara göre Elo puanı (başlangıç 1500) ve en başarılı kullanıcılar listelenir.
 - **Günün AI kuponu:** Bugün onaylanan AI kuponları arasından en yüksek olasılıklı olan ana sayfada gösterilir.
+- **İlk 11 tahmini:** Maç başlamadan önce kullanıcılar maçın ilk 11'ini seçer. Maç başladığında gerçek kadrolar alınır: doğru her ilk 11 oyuncusu için +4 puan, tam 11/11 için +20 puan verilir. Puanlar Elo sıralamasına eklenir. Tahminlere yorum yapılabilir.
+- **Üye kuponları ve ağırlıklı ortalama:** Ana sayfadaki tahmin masasında seçili maç için onaylanmış üye kuponları toplanır. Her seçeneğin yüzdesi, kuponu veren üyenin Elo puanıyla ağırlıklandırılarak hesaplanır.
+- **Blog değerlendirmeleri:** Ana sayfanın üst kısmında üye değerlendirmeleri ve blog yazıları gösterilir. Blog yazılarında 👍 / 👎 tepkileri ve yorumlar bulunur.
 - **Planlar:** Free ve Pro (haftalık, aylık, yıllık) planları.
+
+> **Demo veri:** Blog, yorum, tepki, Elo, AI kuponu, üye kuponları ve ilk 11 tahminleri için örnek veri `php artisan db:seed --class=CommunityDemoSeeder` ile eklenir. Komut tekrar çalıştırılabilir; mevcut kayıtları çoğaltmaz.
 
 ## Ekran görüntüleri
 
