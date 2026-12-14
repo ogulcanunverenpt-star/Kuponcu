@@ -18,6 +18,8 @@
 @endphp
 
 @section('content')
+    @include('home.partials.community-top')
+
     <div class="prediction-desk shell flex flex-col py-4 pb-20 lg:h-[calc(100vh-92px)] lg:min-h-[640px] lg:overflow-hidden lg:pb-4">
         {{-- Desk header --}}
         <div class="mb-3 overflow-hidden brand-band rounded-xl px-4 py-3.5 sm:px-5">
@@ -403,4 +405,6 @@
             <span class="flex items-center gap-2 text-[10px] text-[#b9d1c1]">{{ __(':count selections', ['count' => $slipSelections->count()]) }} <i data-lucide="arrow-down" class="h-3.5 w-3.5"></i></span>
         </a>
     </div>
+
+    @include('home.partials.community-bottom')
 @endsection

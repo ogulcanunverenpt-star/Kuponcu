@@ -28,6 +28,7 @@
                 ['route' => 'dashboard.history', 'label' => __('My history'), 'icon' => 'clock', 'match' => 'dashboard.history'],
                 ['route' => 'dashboard.transactions', 'label' => __('Payments'), 'icon' => 'receipt', 'match' => 'dashboard.transactions'],
                 ['route' => 'dashboard.slips', 'label' => __('Betting slips'), 'icon' => 'file-text', 'match' => 'dashboard.slips'],
+                ['route' => 'dashboard.posts.index', 'label' => __('My posts'), 'icon' => 'pen-line', 'match' => 'dashboard.posts.*'],
                 ['route' => 'notifications.index', 'label' => __('Notifications'), 'icon' => 'bell', 'match' => 'notifications.*'],
                 ['route' => 'profile.edit', 'label' => __('Profile'), 'icon' => 'settings', 'match' => 'profile.*'],
             ] as $item)

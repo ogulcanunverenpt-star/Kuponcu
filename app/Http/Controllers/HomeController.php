@@ -2,14 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\BlogPost;
 use App\Models\BookmakerIntegration;
 use App\Models\Fixture;
 use App\Models\League;
 use App\Models\Prediction;
 use App\Models\PredictionMarket;
+use App\Models\Review;
 use App\Models\SystemSetting;
 use App\Models\User;
 use App\Services\Billing\PlanAccessService;
+use App\Services\Coupon\CouponLeaderboardService;
 use App\Services\Prediction\KeystoneService;
 use App\Services\Prediction\PredictionAnalyticsService;
 use Illuminate\Database\Eloquent\Builder;
@@ -26,6 +29,7 @@ class HomeController extends Controller
         PredictionAnalyticsService $analytics,
         PlanAccessService $access,
         KeystoneService $keystone,
+        CouponLeaderboardService $leaderboardService,
     ): View {
         $user = $request->user();
         $filters = $request->validate([
@@ -209,6 +213,12 @@ class HomeController extends Controller
             'filters' => $filters,
             'dataMode' => $useDemo ? 'demo' : 'live',
             'sampleFallback' => $sampleFallback,
+            'reviews' => Review::query()->with('user:id,name')->latest()->limit(6)->get(),
+            'userReview' => $user ? Review::query()->where('user_id', $user->id)->first() : null,
+            'blogPosts' => BlogPost::query()->published()->with('author:id,name')->limit(3)->get(),
+            'leaderboard' => $leaderboardService->leaderboard(),
+            'topWonCoupons' => $leaderboardService->topWonCoupons(),
+            'aiCouponOfTheDay' => $leaderboardService->aiCouponOfTheDay(),
         ]);
     }
 

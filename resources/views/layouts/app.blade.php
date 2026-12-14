@@ -105,6 +105,7 @@
                     <a href="{{ route('analyzer.index') }}" class="nav-link {{ request()->routeIs('analyzer.*') ? 'nav-link-active' : '' }}">{{ __('Analyzer') }}</a>
                     <a href="{{ route('results.index') }}" class="nav-link {{ request()->routeIs('results.*') ? 'nav-link-active' : '' }}">{{ __('Results') }}</a>
                     <a href="{{ route('coupons.index') }}" class="nav-link {{ request()->routeIs('coupons.*') ? 'nav-link-active' : '' }}">{{ __('Coupons') }}</a>
+                    <a href="{{ route('blog.index') }}" class="nav-link {{ request()->routeIs('blog.*') ? 'nav-link-active' : '' }}">{{ __('Blog') }}</a>
                     <a href="{{ route('bookmakers.index') }}" class="nav-link {{ request()->routeIs('bookmakers.*') ? 'nav-link-active' : '' }}">{{ __('Bookmakers') }}</a>
                     <a href="{{ route('pricing') }}" class="nav-link {{ request()->routeIs('pricing') ? 'nav-link-active' : '' }}">{{ __('Pricing') }}</a>
                 </nav>
@@ -214,6 +215,7 @@
                     <a href="{{ route('analyzer.index') }}" class="admin-link {{ request()->routeIs('analyzer.*') ? 'admin-link-active' : '' }}"><i data-lucide="scan-search" class="h-4 w-4"></i> {{ __('Analyzer') }}</a>
                     <a href="{{ route('results.index') }}" class="admin-link {{ request()->routeIs('results.*') ? 'admin-link-active' : '' }}"><i data-lucide="bar-chart-3" class="h-4 w-4"></i> {{ __('Results') }}</a>
                     <a href="{{ route('coupons.index') }}" class="admin-link {{ request()->routeIs('coupons.*') ? 'admin-link-active' : '' }}"><i data-lucide="ticket" class="h-4 w-4"></i> {{ __('Coupons') }}</a>
+                    <a href="{{ route('blog.index') }}" class="admin-link {{ request()->routeIs('blog.*') ? 'admin-link-active' : '' }}"><i data-lucide="pen-line" class="h-4 w-4"></i> {{ __('Blog') }}</a>
                     <a href="{{ route('bookmakers.index') }}" class="admin-link {{ request()->routeIs('bookmakers.*') ? 'admin-link-active' : '' }}"><i data-lucide="wallet" class="h-4 w-4"></i> {{ __('Bookmakers') }}</a>
                     <a href="{{ route('pricing') }}" class="admin-link {{ request()->routeIs('pricing') ? 'admin-link-active' : '' }}"><i data-lucide="credit-card" class="h-4 w-4"></i> {{ __('Pricing') }}</a>
                     @auth

@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\LeagueController as AdminLeagueController;
 use App\Http\Controllers\Admin\MarketController as AdminMarketController;
 use App\Http\Controllers\Admin\OperationalHealthController;
 use App\Http\Controllers\Admin\PlanController;
+use App\Http\Controllers\Admin\PostController as AdminPostController;
 use App\Http\Controllers\Admin\PredictionController as AdminPredictionController;
 use App\Http\Controllers\Admin\ResultController as AdminResultController;
 use App\Http\Controllers\Admin\RevenueController;
@@ -32,6 +33,7 @@ use App\Http\Controllers\BetAnalyzerController;
 use App\Http\Controllers\BettingSlipController;
 use App\Http\Controllers\BillingController;
 use App\Http\Controllers\BillingWebhookController;
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BookmakerController;
 use App\Http\Controllers\BuilderController;
 use App\Http\Controllers\CouponController;
@@ -40,6 +42,7 @@ use App\Http\Controllers\FollowController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\LeagueController;
+use App\Http\Controllers\MemberPostController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PredictionController;
@@ -48,6 +51,7 @@ use App\Http\Controllers\PricingController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PushSubscriptionController;
 use App\Http\Controllers\ResultController;
+use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SafetyController;
 use App\Http\Controllers\SavedFilterController;
 use App\Http\Controllers\SavedPredictionController;
@@ -79,6 +83,8 @@ Route::get('/bookmakers', [BookmakerController::class, 'index'])->name('bookmake
 Route::get('/pricing', PricingController::class)->name('pricing');
 Route::get('/language/{locale}', LanguageController::class)->name('language.switch');
 Route::get('/coupons', [CouponController::class, 'index'])->name('coupons.index');
+Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
+Route::get('/blog/{post:slug}', [BlogController::class, 'show'])->name('blog.show');
 
 Route::post('/webhooks/paystack', [BillingWebhookController::class, 'paystack'])
     ->middleware('throttle:300,1')
@@ -178,6 +184,12 @@ Route::middleware('auth')->group(function (): void {
 
     Route::get('/coupons/create', [CouponController::class, 'create'])->name('coupons.create');
     Route::post('/coupons', [CouponController::class, 'store'])->name('coupons.store')->middleware(['throttle:10,1', 'not-self-excluded']);
+
+    Route::post('/blog/{post:slug}/comments', [BlogController::class, 'storeComment'])->name('blog.comments.store')->middleware(['throttle:20,1', 'not-self-excluded']);
+    Route::post('/blog/{post:slug}/reactions/{type}', [BlogController::class, 'react'])->name('blog.reactions.store')->whereIn('type', ['like', 'dislike'])->middleware('throttle:60,1');
+    Route::post('/reviews', [ReviewController::class, 'store'])->name('reviews.store')->middleware('throttle:10,1');
+
+    Route::resource('dashboard/posts', MemberPostController::class)->except(['show'])->names('dashboard.posts');
 });
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function (): void {
@@ -185,6 +197,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
 
     Route::resource('users', AdminUserController::class)->only(['index', 'edit', 'update', 'destroy']);
     Route::resource('announcements', AdminAnnouncementController::class)->except(['show']);
+    Route::resource('posts', AdminPostController::class)->except(['show']);
     Route::resource('leagues', AdminLeagueController::class)->except(['show']);
     Route::resource('teams', AdminTeamController::class)->except(['show']);
     Route::resource('fixtures', AdminFixtureController::class)->except(['show']);

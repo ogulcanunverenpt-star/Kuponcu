@@ -12,6 +12,10 @@ Kuponcu, futbol maçları için olasılık tabanlı analiz sunan bir Laravel uyg
 - **Manuel kuponlar:** Kullanıcıların kendi kuponlarını paylaşabildiği ekran.
 - **Kupon değerlendirme (yönetici):** Bekleyen kuponlar yönetici panelinde "Coupon review" menüsünden ve ana panel uyarısından görülür.
 - **Türkçe / İngilizce dil desteği:** Üst menüdeki `TR / EN` bağlantısıyla değiştirilir. Varsayılan dil Türkçedir.
+- **Blog ve yorumlar:** Yönetici ve üyeler Markdown editörüyle yazı yazabilir; yazılara yorum yapılabilir ve beğeni/beğenmeme verilebilir.
+- **Değerlendirmeler:** Kullanıcılar siteyi yıldız puanı ve yorumla değerlendirebilir.
+- **Elo sıralaması:** Yönetici tarafından değerlendirilen kuponlara göre Elo puanı (başlangıç 1500) ve en başarılı kullanıcılar listelenir.
+- **Günün AI kuponu:** Bugün onaylanan AI kuponları arasından en yüksek olasılıklı olan ana sayfada gösterilir.
 - **Planlar:** Free ve Pro (haftalık, aylık, yıllık) planları.
 
 ## Ekran görüntüleri
