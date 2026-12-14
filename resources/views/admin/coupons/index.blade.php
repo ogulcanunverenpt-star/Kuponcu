@@ -86,6 +86,9 @@
                     @endif
 
                     @if ($coupon->type->value === 'manual' && $coupon->status->value === 'approved')
+                        <div class="w-full">
+                            @include('coupons.partials.result-form', ['coupon' => $coupon])
+                        </div>
                         <form method="POST" action="{{ route('admin.coupons.settle', $coupon) }}" class="flex items-end gap-2">
                             @csrf
                             <select name="result" class="select h-8 text-xs">

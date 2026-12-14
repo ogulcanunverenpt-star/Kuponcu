@@ -176,6 +176,35 @@
             </div>
 
             @if ($selections->isNotEmpty())
+                <div class="surface p-5">
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">{{ __('Share a manual coupon') }}</p>
+                    <p class="mt-1.5 text-[10px] leading-relaxed text-slate-500">{{ __('Submissions are reviewed by an admin before they are published.') }}</p>
+
+                    @auth
+                        <form method="POST" action="{{ route('coupons.store') }}" class="mt-3 space-y-3">
+                            @csrf
+                            @foreach ($selections as $prediction)
+                                <input type="hidden" name="items[{{ $loop->index }}][prediction_id]" value="{{ $prediction->id }}">
+                            @endforeach
+                            <div>
+                                <label class="label" for="builder_title">{{ __('Title (optional)') }}</label>
+                                <input id="builder_title" name="title" maxlength="120" value="{{ old('title') }}" class="input h-9 text-xs">
+                            </div>
+                            <div>
+                                <label class="label" for="builder_total_odds">{{ __('Total odds') }}</label>
+                                <input id="builder_total_odds" name="total_odds" type="number" step="0.01" min="{{ $minOdds }}" max="{{ $maxOdds }}" value="{{ old('total_odds', $totalOdds ? number_format($totalOdds, 2, '.', '') : '') }}" required class="input h-9 text-xs">
+                            </div>
+                            <div>
+                                <label class="label" for="builder_stake">{{ __('Stake (optional)') }}</label>
+                                <input id="builder_stake" name="stake" type="number" step="0.01" min="0" value="{{ old('stake') }}" class="input h-9 text-xs">
+                            </div>
+                            <button type="submit" class="btn-primary w-full">{{ __('Submit for review') }}</button>
+                        </form>
+                    @else
+                        <a href="{{ route('login') }}" class="btn-secondary btn-sm mt-3 w-full">{{ __('Log in to share a manual coupon') }}</a>
+                    @endauth
+                </div>
+
                 <form method="POST" action="{{ route('builder.store') }}" class="surface p-5">
                     @csrf
                     <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">{{ __('Create a bookmaker slip') }}</p>

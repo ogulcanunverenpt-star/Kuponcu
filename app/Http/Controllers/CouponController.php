@@ -87,6 +87,29 @@ class CouponController extends Controller
     }
 
     /**
+     * Lets the coupon owner or an admin set the result of each selection.
+     */
+    public function reportResult(Request $request, Coupon $coupon, CouponResultService $results): RedirectResponse
+    {
+        $user = $request->user();
+
+        abort_unless($coupon->user_id === $user->id || $user->isAdmin(), 403);
+
+        if ($coupon->type !== CouponType::Manual || $coupon->status !== CouponStatus::Approved) {
+            return back()->with('error', __('Results can only be reported for approved manual coupons.'));
+        }
+
+        $data = $request->validate([
+            'results' => ['required', 'array'],
+            'results.*' => ['required', 'in:pending,won,lost,void'],
+        ]);
+
+        $results->settleManualItems($coupon, $data['results']);
+
+        return back()->with('success', __('Results saved.'));
+    }
+
+    /**
      * Predictions for fixtures that are still open, grouped by fixture for the match picker.
      *
      * @return Collection<int, Collection<int, Prediction>>

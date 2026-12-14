@@ -152,6 +152,8 @@ class BuilderController extends Controller
             'selectedFixtureIds' => $selectedFixtureIds,
             'preferredBookmaker' => $request->string('bookmaker')->toString(),
             'selectionLimit' => $this->access->maxBuilderSelections($request->user()),
+            'minOdds' => config('coupons.manual.min_odds'),
+            'maxOdds' => config('coupons.manual.max_odds'),
         ]);
     }
 

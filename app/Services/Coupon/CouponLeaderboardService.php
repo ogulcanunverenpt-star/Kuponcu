@@ -27,6 +27,8 @@ final class CouponLeaderboardService
 
     public const MIN_SETTLED = 3;
 
+    public const ELO_CACHE_KEY = 'coupon:elo-by-user';
+
     /**
      * @return Collection<int, array{user_id: int, name: string, elo: int, won: int, lost: int, rate: float}>
      */
@@ -74,7 +76,7 @@ final class CouponLeaderboardService
      */
     public function eloByUser(): array
     {
-        return Cache::remember('coupon:elo-by-user', now()->addMinutes(5), function (): array {
+        return Cache::remember(self::ELO_CACHE_KEY, now()->addMinutes(5), function (): array {
             $lineupBonuses = LineupPrediction::query()
                 ->whereNotNull('settled_at')
                 ->groupBy('user_id')

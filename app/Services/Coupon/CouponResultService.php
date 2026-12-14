@@ -8,6 +8,7 @@ use App\Enums\PredictionStatus;
 use App\Models\Coupon;
 use App\Models\CouponItem;
 use App\Models\PredictionResult;
+use Illuminate\Support\Facades\Cache;
 
 final class CouponResultService
 {
@@ -54,6 +55,31 @@ final class CouponResultService
         }
 
         return $rates;
+    }
+
+    /**
+     * Sets the result of each selection in a manual coupon, then derives the coupon
+     * result from them. The coupon stays pending until every selection is settled.
+     *
+     * @param  array<int, string>  $statuses  Coupon item id => won, lost or void.
+     */
+    public function settleManualItems(Coupon $coupon, array $statuses): void
+    {
+        $coupon->items->each(function (CouponItem $item) use ($statuses): void {
+            if (isset($statuses[$item->id])) {
+                $item->update(['status' => PredictionStatus::from($statuses[$item->id])]);
+            }
+        });
+
+        $coupon->load('items');
+        $result = $this->couponResult($coupon);
+
+        $coupon->update([
+            'result' => $result,
+            'settled_at' => $result->isSettled() ? now() : null,
+        ]);
+
+        Cache::forget(CouponLeaderboardService::ELO_CACHE_KEY);
     }
 
     private function syncCoupon(Coupon $coupon): void

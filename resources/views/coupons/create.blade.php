@@ -64,6 +64,12 @@
                     <div class="flex flex-wrap items-center justify-between gap-2 py-2">
                         <span class="text-slate-300">{{ $coupon->title ?: __('Coupon #:id', ['id' => $coupon->id]) }} · {{ trans_choice('{1} :count selection|[2,*] :count selections', $coupon->items->count()) }} · {{ __('odds') }} {{ number_format((float) $coupon->total_odds, 2) }}</span>
                         <span class="rounded-full border border-white/10 px-2 py-0.5 text-[10px] uppercase tracking-[0.1em] text-slate-300">{{ __($coupon->status->value) }}</span>
+                        @if ($coupon->status === \App\Enums\CouponStatus::Approved)
+                            <span class="rounded-full border border-white/10 px-2 py-0.5 text-[10px] uppercase tracking-[0.1em] text-slate-300">{{ __($coupon->result->value) }}</span>
+                            <div class="w-full">
+                                @include('coupons.partials.result-form', ['coupon' => $coupon])
+                            </div>
+                        @endif
                     </div>
                 @empty
                     <p class="text-slate-500">{{ __('You have not submitted any coupons yet.') }}</p>

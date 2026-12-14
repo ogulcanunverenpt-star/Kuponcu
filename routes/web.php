@@ -184,6 +184,7 @@ Route::middleware('auth')->group(function (): void {
     Route::post('/dashboard/safety/self-exclusion/end', [SafetyController::class, 'deactivateSelfExclusion'])->name('safety.self-exclusion-end');
 
     Route::get('/coupons/create', [CouponController::class, 'create'])->name('coupons.create');
+    Route::post('/coupons/{coupon}/results', [CouponController::class, 'reportResult'])->name('coupons.results')->middleware('throttle:30,1');
     Route::post('/coupons', [CouponController::class, 'store'])->name('coupons.store')->middleware(['throttle:10,1', 'not-self-excluded']);
 
     Route::post('/blog/{post:slug}/comments', [BlogController::class, 'storeComment'])->name('blog.comments.store')->middleware(['throttle:20,1', 'not-self-excluded']);

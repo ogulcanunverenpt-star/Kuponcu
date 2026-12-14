@@ -7,6 +7,7 @@ use App\Enums\CouponType;
 use App\Enums\FixtureStatus;
 use App\Enums\PredictionStatus;
 use App\Models\Coupon;
+use App\Models\CouponItem;
 use App\Models\Fixture;
 use App\Models\Prediction;
 use App\Models\PredictionHistory;
@@ -142,6 +143,20 @@ class CouponWorkflowTest extends TestCase
         $this->assertSame(CouponStatus::Pending, $coupon->refresh()->status);
     }
 
+    public function test_builder_offers_manual_coupon_submission_for_selected_predictions(): void
+    {
+        $member = $this->member();
+        $selections = $this->openPredictions(2);
+
+        $this->actingAs($member)
+            ->withSession(['builder.selections' => $selections->pluck('id')->all()])
+            ->get(route('builder.index'))
+            ->assertOk()
+            ->assertSee('action="'.route('coupons.store').'"', false)
+            ->assertSee('name="items[1][prediction_id]" value="'.$selections->last()->id.'"', false)
+            ->assertSee('name="total_odds"', false);
+    }
+
     public function test_ai_generator_reports_why_no_coupon_when_history_is_missing(): void
     {
         $this->seed();
@@ -203,6 +218,94 @@ class CouponWorkflowTest extends TestCase
         $this->assertSame(CouponStatus::Approved, $result['coupon']->status);
         $this->assertCount(2, $result['coupon']->items);
         $this->assertSame(['Home Win', 'Home Win'], $result['coupon']->items->pluck('selection')->all());
+    }
+
+    /**
+     * @return array{0: Coupon, 1: Collection<int, CouponItem>}
+     */
+    private function approvedManualCoupon(User $owner, int $count = 2): array
+    {
+        $coupon = Coupon::factory()->create(['user_id' => $owner->id]);
+
+        $items = $this->openPredictions($count)->map(fn (Prediction $prediction) => $coupon->items()->create([
+            'prediction_id' => $prediction->id,
+            'match_label' => $prediction->fixture->fixtureLabel(),
+            'selection' => $prediction->outcome_label,
+        ]));
+
+        return [$coupon, $items];
+    }
+
+    public function test_owner_reports_selection_results_and_coupon_result_follows_them(): void
+    {
+        $owner = $this->member();
+        [$coupon, $items] = $this->approvedManualCoupon($owner);
+
+        $this->actingAs($owner)->post(route('coupons.results', $coupon), [
+            'results' => [$items[0]->id => 'won', $items[1]->id => 'pending'],
+        ])->assertRedirect()->assertSessionHas('success');
+
+        $this->assertSame(PredictionStatus::Won, $items[0]->refresh()->status);
+        $this->assertSame(PredictionStatus::Pending, $coupon->refresh()->result);
+        $this->assertNull($coupon->settled_at);
+
+        $this->actingAs($owner)->post(route('coupons.results', $coupon), [
+            'results' => [$items[0]->id => 'won', $items[1]->id => 'won'],
+        ])->assertRedirect();
+
+        $this->assertSame(PredictionStatus::Won, $coupon->refresh()->result);
+        $this->assertNotNull($coupon->settled_at);
+    }
+
+    public function test_one_lost_selection_loses_the_whole_coupon(): void
+    {
+        $owner = $this->member();
+        [$coupon, $items] = $this->approvedManualCoupon($owner);
+
+        $this->actingAs($owner)->post(route('coupons.results', $coupon), [
+            'results' => [$items[0]->id => 'lost', $items[1]->id => 'won'],
+        ])->assertRedirect();
+
+        $this->assertSame(PredictionStatus::Lost, $coupon->refresh()->result);
+    }
+
+    public function test_other_members_cannot_report_results_for_someone_elses_coupon(): void
+    {
+        [$coupon, $items] = $this->approvedManualCoupon($this->member());
+
+        $this->actingAs($this->member())
+            ->post(route('coupons.results', $coupon), ['results' => [$items[0]->id => 'won']])
+            ->assertForbidden();
+
+        $this->assertSame(PredictionStatus::Pending, $items[0]->refresh()->status);
+    }
+
+    public function test_owner_sees_result_form_on_approved_coupon_in_their_submissions(): void
+    {
+        $owner = $this->member();
+        [$coupon, $items] = $this->approvedManualCoupon($owner);
+
+        $this->actingAs($owner)
+            ->get(route('coupons.create'))
+            ->assertOk()
+            ->assertSee('name="results['.$items[0]->id.']"', false)
+            ->assertSee(route('coupons.results', $coupon), false);
+    }
+
+    public function test_results_are_not_accepted_for_coupons_awaiting_approval(): void
+    {
+        $owner = $this->member();
+        $coupon = Coupon::factory()->pending()->create(['user_id' => $owner->id]);
+        $item = $coupon->items()->create([
+            'match_label' => 'Arsenal vs Chelsea',
+            'selection' => 'Home Win',
+        ]);
+
+        $this->actingAs($owner)
+            ->post(route('coupons.results', $coupon), ['results' => [$item->id => 'won']])
+            ->assertSessionHas('error');
+
+        $this->assertSame(PredictionStatus::Pending, $item->refresh()->status);
     }
 
     public function test_ai_generator_counts_backtest_history_toward_calibration(): void
