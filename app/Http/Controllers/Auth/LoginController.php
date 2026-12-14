@@ -37,7 +37,7 @@ class LoginController extends Controller
             $this->recordLoginAttempt($request, $credentials['email'], false);
 
             throw ValidationException::withMessages([
-                'email' => "Too many login attempts. Try again in {$seconds} seconds.",
+                'email' => __('Too many login attempts. Try again in :seconds seconds.', ['seconds' => $seconds]),
             ]);
         }
 
@@ -46,7 +46,7 @@ class LoginController extends Controller
             $this->recordLoginAttempt($request, $credentials['email'], false);
 
             throw ValidationException::withMessages([
-                'email' => 'These credentials do not match our records.',
+                'email' => __('These credentials do not match our records.'),
             ]);
         }
 
@@ -56,7 +56,7 @@ class LoginController extends Controller
             $this->recordLoginAttempt($request, $credentials['email'], false);
 
             throw ValidationException::withMessages([
-                'email' => 'This account has been suspended. Contact support if you believe this is a mistake.',
+                'email' => __('This account has been suspended. Contact support if you believe this is a mistake.'),
             ]);
         }
 
@@ -80,7 +80,7 @@ class LoginController extends Controller
         $this->sessions->claimWebSession($request, $request->user());
         $this->recordLoginAttempt($request, $credentials['email'], true);
 
-        return redirect()->intended(route('dashboard'))->with('success', 'Welcome back, '.$request->user()->name.'.');
+        return redirect()->intended(route('dashboard'))->with('success', __('Welcome back, :name.', ['name' => $request->user()->name]));
     }
 
     public function destroy(Request $request): RedirectResponse
@@ -89,7 +89,7 @@ class LoginController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('home')->with('success', 'You have been signed out.');
+        return redirect()->route('home')->with('success', __('You have been signed out.'));
     }
 
     private function recordLoginAttempt(Request $request, string $email, bool $successful): void

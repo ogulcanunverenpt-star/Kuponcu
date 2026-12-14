@@ -221,7 +221,7 @@ class FcmNotificationService
      */
     private function message(string $token, array $payload): array
     {
-        $title = (string) ($payload['title'] ?? 'Betly');
+        $title = (string) ($payload['title'] ?? 'Kuponcu');
         $body = (string) ($payload['body'] ?? '');
         $data = collect($payload)
             ->except(['title', 'body', 'icon'])

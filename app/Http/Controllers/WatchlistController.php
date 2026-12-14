@@ -36,11 +36,11 @@ class WatchlistController extends Controller
         if ($watched !== null) {
             $watched->delete();
 
-            return back()->with('success', 'Fixture removed from your watchlist.');
+            return back()->with('success', __('Fixture removed from your watchlist.'));
         }
 
         WatchedFixture::create($attributes);
 
-        return back()->with('success', 'Fixture added to your watchlist.');
+        return back()->with('success', __('Fixture added to your watchlist.'));
     }
 }

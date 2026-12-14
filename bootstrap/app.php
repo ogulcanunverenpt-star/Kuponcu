@@ -5,6 +5,7 @@ use App\Http\Middleware\EnsureAdmin;
 use App\Http\Middleware\EnsureNotSelfExcluded;
 use App\Http\Middleware\EnsureSessionIsCurrent;
 use App\Http\Middleware\SecurityHeaders;
+use App\Http\Middleware\SetLocale;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -24,7 +25,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'not-self-excluded' => EnsureNotSelfExcluded::class,
         ]);
         $middleware->append(SecurityHeaders::class);
-        $middleware->web(append: [EnsureSessionIsCurrent::class]);
+        $middleware->web(append: [EnsureSessionIsCurrent::class, SetLocale::class]);
         // ngrok and production load balancers terminate TLS and forward the
         // original scheme in X-Forwarded-* headers. Trust them so generated
         // asset and route URLs use https instead of mixed-content http.

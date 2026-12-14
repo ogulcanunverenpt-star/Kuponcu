@@ -42,7 +42,7 @@
                 <x-team-crest :team="$fixture->homeTeam" size="sm" />
                 <div class="min-w-0">
                     <p class="truncate text-[13px] font-semibold {{ $homeLeads ? 'text-slate-100' : 'text-slate-300' }}">{{ $fixture->homeTeam->name }}</p>
-                    <p class="mt-0.5 text-[8px] font-semibold uppercase tracking-[0.1em] text-slate-500">Home</p>
+                    <p class="mt-0.5 text-[8px] font-semibold uppercase tracking-[0.1em] text-slate-500">{{ __('Home') }}</p>
                 </div>
             </div>
             <span class="grid h-8 w-8 shrink-0 place-items-center rounded-md font-display text-[16px] font-bold tabular {{ $homeLeads ? 'bg-[#edf7f0] text-[#1d7047]' : 'bg-[#f4f5f1] text-slate-400' }}">{{ $homeScore }}</span>
@@ -55,7 +55,7 @@
                 <x-team-crest :team="$fixture->awayTeam" size="sm" />
                 <div class="min-w-0">
                     <p class="truncate text-[13px] font-semibold {{ $awayLeads ? 'text-slate-100' : 'text-slate-300' }}">{{ $fixture->awayTeam->name }}</p>
-                    <p class="mt-0.5 text-[8px] font-semibold uppercase tracking-[0.1em] text-slate-500">Away</p>
+                    <p class="mt-0.5 text-[8px] font-semibold uppercase tracking-[0.1em] text-slate-500">{{ __('Away') }}</p>
                 </div>
             </div>
             <span class="grid h-8 w-8 shrink-0 place-items-center rounded-md font-display text-[16px] font-bold tabular {{ $awayLeads ? 'bg-[#edf7f0] text-[#1d7047]' : 'bg-[#f4f5f1] text-slate-400' }}">{{ $awayScore }}</span>
@@ -65,9 +65,9 @@
             <div class="flex items-center justify-between gap-2 text-[8px] font-semibold uppercase tracking-[0.1em] text-slate-500">
                 <span class="flex items-center gap-1.5 text-rose-400">
                     <span class="h-1 w-1 rounded-full bg-rose-400"></span>
-                    {{ $isHalfTime ? 'Half-time break' : ($minute !== null ? $minute."' played" : 'In play') }}
+                    {{ $isHalfTime ? __('Half-time break') : ($minute !== null ? __(':minute\' played', ['minute' => $minute]) : __('In play')) }}
                 </span>
-                <span>{{ $halfTimeScore ? 'HT '.$halfTimeScore : 'Kick-off '.$fixture->kickoff_at->format('H:i') }}</span>
+                <span>{{ $halfTimeScore ? __('HT :score', ['score' => $halfTimeScore]) : __('Kick-off :time', ['time' => $fixture->kickoff_at->format('H:i')]) }}</span>
             </div>
             <div class="mt-1.5 h-1 overflow-hidden rounded-full bg-[#edf0eb]">
                 <div class="h-full rounded-full bg-rose-400" style="width: {{ $progress }}%"></div>
@@ -79,17 +79,17 @@
         @if ($pick)
             <div class="flex items-start justify-between gap-3">
                 <div class="min-w-0">
-                    <p class="truncate text-[8px] font-bold uppercase tracking-[0.12em] text-slate-500">Pre-match pick · {{ $pick->market->name }}</p>
+                    <p class="truncate text-[8px] font-bold uppercase tracking-[0.12em] text-slate-500">{{ __('Pre-match pick') }} · {{ $pick->market->name }}</p>
                     <p class="mt-1 truncate text-[12px] font-semibold text-slate-100">{{ $pick->outcome_label }}</p>
                     <p class="mt-1 flex items-center gap-1.5 text-[9px] text-slate-500">
                         <span class="h-1 w-1 rounded-full {{ $confidenceDot }}"></span>
-                        {{ $pick->confidence->label() }} confidence
+                        {{ __(':level confidence', ['level' => $pick->confidence->label()]) }}
                     </p>
                 </div>
                 <div class="shrink-0 text-right">
                     <p class="font-display text-[18px] font-bold tabular text-[#1d7047]">{{ number_format((float) $pick->probability, 1) }}<span class="text-[9px]">%</span></p>
                     <a href="{{ route('predictions.show', $fixture) }}" class="mt-1 inline-flex items-center gap-1 text-[9px] font-semibold text-[#1d7047] hover:underline">
-                        Analysis <i data-lucide="arrow-up-right" class="h-2.5 w-2.5"></i>
+                        {{ __('Analysis') }} <i data-lucide="arrow-up-right" class="h-2.5 w-2.5"></i>
                     </a>
                 </div>
             </div>
@@ -97,8 +97,8 @@
         @elseif ($fixture->has_premium_pick ?? false)
             <div class="flex items-center justify-between gap-3">
                 <div>
-                    <p class="text-[8px] font-bold uppercase tracking-[0.12em] text-slate-500">Premium model</p>
-                    <p class="mt-1 text-[11px] font-semibold text-[#1d7047]">Unlock Pro to see the pre-match pick</p>
+                    <p class="text-[8px] font-bold uppercase tracking-[0.12em] text-slate-500">{{ __('Premium model') }}</p>
+                    <p class="mt-1 text-[11px] font-semibold text-[#1d7047]">{{ __('Unlock Pro to see the pre-match pick') }}</p>
                 </div>
                 <a href="{{ route('pricing') }}" class="inline-flex items-center gap-1 rounded-md border border-[#d9ded7] bg-[#f7f7f2] px-2 py-1 text-[8px] font-bold uppercase tracking-[0.04em] text-[#1d7047]">
                     <i data-lucide="lock" class="h-2.5 w-2.5"></i> Pro
@@ -107,10 +107,10 @@
         @else
             <div class="flex items-center justify-between gap-3">
                 <div>
-                    <p class="text-[8px] font-bold uppercase tracking-[0.12em] text-slate-500">Model</p>
-                    <p class="mt-1 text-[11px] text-slate-500">No pre-match pick published</p>
+                    <p class="text-[8px] font-bold uppercase tracking-[0.12em] text-slate-500">{{ __('Model') }}</p>
+                    <p class="mt-1 text-[11px] text-slate-500">{{ __('No pre-match pick published') }}</p>
                 </div>
-                <a href="{{ route('predictions.show', $fixture) }}" class="text-[9px] font-semibold text-[#1d7047] hover:underline">Analysis</a>
+                <a href="{{ route('predictions.show', $fixture) }}" class="text-[9px] font-semibold text-[#1d7047] hover:underline">{{ __('Analysis') }}</a>
             </div>
         @endif
     </footer>

@@ -97,7 +97,7 @@ class KeystoneTest extends TestCase
         $this->get(route('predictions.index'))
             ->assertOk()
             ->assertSee('Keystone')
-            ->assertSee('Unlock Keystone with Pro');
+            ->assertSee('Pro ile Keystone\'un kilidini aç');
     }
 
     public function test_the_mobile_api_returns_the_board(): void
@@ -140,7 +140,7 @@ class KeystoneTest extends TestCase
             ->actingAs($this->proUser())
             ->get(route('predictions.index'))
             ->assertOk()
-            ->assertSee('Added', false)
+            ->assertSee('Eklendi', false)
             ->assertDontSee($addUrl, false);
     }
 

@@ -42,7 +42,7 @@ class SavedFilterController extends Controller
 
         $request->user()->savedFilters()->create($validated);
 
-        return back()->with('success', 'Prediction filter saved.');
+        return back()->with('success', __('Prediction filter saved.'));
     }
 
     public function destroy(Request $request, SavedFilter $savedFilter): RedirectResponse
@@ -51,6 +51,6 @@ class SavedFilterController extends Controller
 
         $savedFilter->delete();
 
-        return back()->with('success', 'Saved filter deleted.');
+        return back()->with('success', __('Saved filter deleted.'));
     }
 }

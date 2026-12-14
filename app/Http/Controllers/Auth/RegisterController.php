@@ -52,6 +52,6 @@ class RegisterController extends Controller
         $request->session()->regenerate();
         $this->sessions->claimWebSession($request, $user);
 
-        return redirect()->route('dashboard')->with('success', 'Account created. Check your email to verify your address.');
+        return redirect()->route('dashboard')->with('success', __('Account created. Check your email to verify your address.'));
     }
 }

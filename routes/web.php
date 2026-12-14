@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\AiSettingsController;
 use App\Http\Controllers\Admin\AnnouncementController as AdminAnnouncementController;
 use App\Http\Controllers\Admin\AuditLogController;
 use App\Http\Controllers\Admin\BookmakerIntegrationController;
+use App\Http\Controllers\Admin\CouponController as AdminCouponController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\FixtureController as AdminFixtureController;
 use App\Http\Controllers\Admin\FootballIntegrationController;
@@ -33,9 +34,11 @@ use App\Http\Controllers\BillingController;
 use App\Http\Controllers\BillingWebhookController;
 use App\Http\Controllers\BookmakerController;
 use App\Http\Controllers\BuilderController;
+use App\Http\Controllers\CouponController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FollowController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\LeagueController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PageController;
@@ -74,6 +77,8 @@ Route::post('/analyzer', [BetAnalyzerController::class, 'analyze'])->name('analy
 Route::get('/results', [ResultController::class, 'index'])->name('results.index');
 Route::get('/bookmakers', [BookmakerController::class, 'index'])->name('bookmakers.index');
 Route::get('/pricing', PricingController::class)->name('pricing');
+Route::get('/language/{locale}', LanguageController::class)->name('language.switch');
+Route::get('/coupons', [CouponController::class, 'index'])->name('coupons.index');
 
 Route::post('/webhooks/paystack', [BillingWebhookController::class, 'paystack'])
     ->middleware('throttle:300,1')
@@ -170,6 +175,9 @@ Route::middleware('auth')->group(function (): void {
     Route::patch('/dashboard/safety', [SafetyController::class, 'update'])->name('safety.update');
     Route::post('/dashboard/safety/self-exclusion', [SafetyController::class, 'selfExclude'])->name('safety.self-exclude');
     Route::post('/dashboard/safety/self-exclusion/end', [SafetyController::class, 'deactivateSelfExclusion'])->name('safety.self-exclusion-end');
+
+    Route::get('/coupons/create', [CouponController::class, 'create'])->name('coupons.create');
+    Route::post('/coupons', [CouponController::class, 'store'])->name('coupons.store')->middleware(['throttle:10,1', 'not-self-excluded']);
 });
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function (): void {
@@ -192,6 +200,13 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::get('/results', [AdminResultController::class, 'index'])->name('results.index');
     Route::post('/results/{fixture}/settle', [AdminResultController::class, 'settle'])->name('results.settle');
     Route::get('/accuracy', AccuracyController::class)->name('accuracy');
+
+    Route::get('/coupons', [AdminCouponController::class, 'index'])->name('coupons.index');
+    Route::post('/coupons/generate-ai', [AdminCouponController::class, 'generateAi'])->name('coupons.generate-ai');
+    Route::post('/coupons/sync-results', [AdminCouponController::class, 'syncResults'])->name('coupons.sync-results');
+    Route::post('/coupons/{coupon}/approve', [AdminCouponController::class, 'approve'])->name('coupons.approve');
+    Route::post('/coupons/{coupon}/reject', [AdminCouponController::class, 'reject'])->name('coupons.reject');
+    Route::post('/coupons/{coupon}/settle', [AdminCouponController::class, 'settle'])->name('coupons.settle');
 
     Route::get('/plans', [PlanController::class, 'index'])->name('plans.index');
     Route::get('/plans/create', [PlanController::class, 'create'])->name('plans.create');

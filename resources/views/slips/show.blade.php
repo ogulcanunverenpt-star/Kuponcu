@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Betting slip #'.$slip->id.' — Betly')
+@section('title', __('Betting slip #:id — Kuponcu', ['id' => $slip->id]))
 
 @php
     $bookmaker = $slip->bookmaker;
@@ -12,17 +12,17 @@
     $directSupported = $bookmaker !== null
         && app(\App\Services\Bookmakers\BookmakerManager::class)->driver($bookmaker)->supportsDirectBooking($bookmaker);
     $premium = app(\App\Services\Billing\PlanAccessService::class)->hasPremium($slip->user);
-    $manualInstructions = $instructions ?? 'Copy the selections below into the '.($bookmaker?->name ?? 'bookmaker').' app, enter your own stake and place the slip.';
+    $manualInstructions = $instructions ?? __('Copy the selections below into the :bookmaker app, enter your own stake and place the slip.', ['bookmaker' => $bookmaker?->name ?? __('bookmaker')]);
 @endphp
 
 @section('content')
     <div class="shell py-8 sm:py-10">
         <nav class="flex items-center gap-2 text-[11px] text-slate-500">
-            <a href="{{ route('home') }}" class="hover:text-slate-300">Home</a>
+            <a href="{{ route('home') }}" class="hover:text-slate-300">{{ __('Home') }}</a>
             <i data-lucide="chevron-right" class="h-3 w-3"></i>
-            <a href="{{ route('builder.index') }}" class="hover:text-slate-300">Prediction builder</a>
+            <a href="{{ route('builder.index') }}" class="hover:text-slate-300">{{ __('Prediction builder') }}</a>
             <i data-lucide="chevron-right" class="h-3 w-3"></i>
-            <span class="text-slate-300">Slip #{{ $slip->id }}</span>
+            <span class="text-slate-300">{{ __('Slip #:id', ['id' => $slip->id]) }}</span>
         </nav>
 
         <div class="mt-4 grid gap-6 lg:grid-cols-[1.35fr_0.85fr] lg:items-start">
@@ -38,33 +38,33 @@
                                     <span class="grid h-12 w-12 place-items-center rounded-xl bg-white/[0.04] text-slate-300"><i data-lucide="wallet" class="h-5 w-5"></i></span>
                                 @endif
                                 <div>
-                                    <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">Betting slip</p>
-                                    <h1 class="font-display text-[21px] font-bold text-white">{{ $bookmaker?->name ?? 'Bookmaker' }}</h1>
-                                    <p class="text-[11px] text-slate-500">{{ $slip->selections_count }} {{ Str::plural('selection', $slip->selections_count) }} · created {{ $slip->created_at->format('d M Y, H:i') }}</p>
+                                    <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">{{ __('Betting slip') }}</p>
+                                    <h1 class="font-display text-[21px] font-bold text-white">{{ $bookmaker?->name ?? __('Bookmaker') }}</h1>
+                                    <p class="text-[11px] text-slate-500">{{ $slip->selections_count }} {{ __('selection') }} · {{ __('created') }} {{ $slip->created_at->format('d M Y, H:i') }}</p>
                                 </div>
                             </div>
                             <div class="flex flex-col items-end gap-2">
                                 <span class="badge {{ $slip->status->badgeClasses() }}">{{ $slip->status->label() }}</span>
-                                <span class="text-[10px] text-slate-500">Slip #{{ $slip->id }}</span>
+                                <span class="text-[10px] text-slate-500">{{ __('Slip #:id', ['id' => $slip->id]) }}</span>
                             </div>
                         </div>
 
                         <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
                             <div class="rounded-xl border border-white/[0.07] bg-white/[0.025] p-3">
-                                <p class="text-[9px] uppercase tracking-wider text-slate-500">Selections</p>
+                                <p class="text-[9px] uppercase tracking-wider text-slate-500">{{ __('Selections') }}</p>
                                 <p class="mt-1 font-display text-[18px] font-bold text-white">{{ $slip->selections_count }}</p>
                             </div>
                             <div class="rounded-xl border border-white/[0.07] bg-white/[0.025] p-3">
-                                <p class="text-[9px] uppercase tracking-wider text-slate-500">Total odds</p>
+                                <p class="text-[9px] uppercase tracking-wider text-slate-500">{{ __('Total odds') }}</p>
                                 <p class="mt-1 font-display text-[18px] font-bold text-white">{{ $slip->total_odds ? number_format((float) $slip->total_odds, 2) : '—' }}</p>
                             </div>
                             <div class="rounded-xl border border-white/[0.07] bg-white/[0.025] p-3">
-                                <p class="text-[9px] uppercase tracking-wider text-slate-500">Code status</p>
+                                <p class="text-[9px] uppercase tracking-wider text-slate-500">{{ __('Code status') }}</p>
                                 <p class="mt-1 text-xs font-semibold {{ $isConfirmed ? 'text-electric-300' : ($failed ? 'text-rose-300' : 'text-amber-300') }}">{{ $slip->code_status->label() }}</p>
                             </div>
                             <div class="rounded-xl border border-white/[0.07] bg-white/[0.025] p-3">
-                                <p class="text-[9px] uppercase tracking-wider text-slate-500">Generated</p>
-                                <p class="mt-1 text-xs font-semibold text-white">{{ $slip->code_generated_at?->format('d M, H:i') ?? 'Not yet' }}</p>
+                                <p class="text-[9px] uppercase tracking-wider text-slate-500">{{ __('Generated') }}</p>
+                                <p class="mt-1 text-xs font-semibold text-white">{{ $slip->code_generated_at?->format('d M, H:i') ?? __('Not yet') }}</p>
                             </div>
                         </div>
                     </div>
@@ -77,21 +77,21 @@
                             <div class="flex items-center justify-between gap-3">
                                 <div class="flex items-center gap-2 text-electric-300">
                                     <i data-lucide="shield-check" class="h-4 w-4"></i>
-                                    <p class="text-[11px] font-semibold uppercase tracking-[0.14em]">Bookmaker-confirmed code</p>
+                                    <p class="text-[11px] font-semibold uppercase tracking-[0.14em]">{{ __('Bookmaker-confirmed code') }}</p>
                                 </div>
-                                <span class="badge border-electric-400/25 bg-electric-400/10 text-electric-300 ring-electric-400/20">Verified</span>
+                                <span class="badge border-electric-400/25 bg-electric-400/10 text-electric-300 ring-electric-400/20">{{ __('Verified') }}</span>
                             </div>
-                            <p class="mt-4 text-[11px] text-slate-400">Use this code inside {{ $bookmaker->name }} to load the selections.</p>
+                            <p class="mt-4 text-[11px] text-slate-400">{{ __('Use this code inside :name to load the selections.', ['name' => $bookmaker->name]) }}</p>
                             <div class="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
                                 <div class="flex-1 rounded-xl border border-electric-400/25 bg-ink-950/70 px-4 py-3.5 text-center sm:text-left">
                                     <p class="font-mono text-2xl font-bold tracking-[0.2em] text-white">{{ $slip->code }}</p>
                                 </div>
                                 <button type="button" x-data="copyButton(@js($slip->code))" @click="copy()" class="btn-primary btn-sm">
-                                    <i data-lucide="copy" class="h-3.5 w-3.5"></i> <span x-text="copied ? 'Copied' : 'Copy code'">Copy code</span>
+                                    <i data-lucide="copy" class="h-3.5 w-3.5"></i> <span x-text="copied ? @js(__('Copied')) : @js(__('Copy code'))">{{ __('Copy code') }}</span>
                                 </button>
-                                <a href="{{ $bookmaker->betting_url ?? $bookmaker->website_url }}" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm">Open {{ $bookmaker->name }} <i data-lucide="external-link" class="h-3.5 w-3.5"></i></a>
+                                <a href="{{ $bookmaker->betting_url ?? $bookmaker->website_url }}" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm">{{ __('Open :name', ['name' => $bookmaker->name]) }} <i data-lucide="external-link" class="h-3.5 w-3.5"></i></a>
                             </div>
-                            <p class="mt-3 text-[9px] text-slate-600">Generated {{ $slip->code_generated_at?->format('d M Y, H:i') }} · Code confirmed by the bookmaker API. Always verify the selections before staking.</p>
+                            <p class="mt-3 text-[9px] text-slate-600">{{ __('Generated') }} {{ $slip->code_generated_at?->format('d M Y, H:i') }} · {{ __('Code confirmed by the bookmaker API. Always verify the selections before staking.') }}</p>
                         </div>
                     @else
                         <div class="p-5 sm:p-7">
@@ -102,24 +102,24 @@
                                 <div>
                                     <h2 class="font-display text-[18px] font-bold text-white">
                                         @if ($hasSampleLegs)
-                                            These matches cannot be booked
+                                            {{ __('These matches cannot be booked') }}
                                         @elseif ($failed)
-                                            Code generation failed
+                                            {{ __('Code generation failed') }}
                                         @elseif ($directSupported)
-                                            Ready to generate your {{ $bookmaker?->name }} code
+                                            {{ __('Ready to generate your :name code', ['name' => $bookmaker?->name]) }}
                                         @else
-                                            No booking code has been generated
+                                            {{ __('No booking code has been generated') }}
                                         @endif
                                     </h2>
                                     <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
                                         @if ($hasSampleLegs)
-                                            This slip was built from Betly's sample dataset, which no real bookmaker lists.
+                                            {{ __('This slip was built from Kuponcu\'s sample dataset, which no real bookmaker lists.') }}
                                         @elseif ($failed)
-                                            {{ $slip->meta['booking_message'] ?? 'The bookmaker API did not return a confirmed code. Nothing was fabricated.' }}
+                                            {{ $slip->meta['booking_message'] ?? __('The bookmaker API did not return a confirmed code. Nothing was fabricated.') }}
                                         @elseif ($directSupported)
-                                            {{ $bookmaker?->name }} creates the code for this slip. It is shown only after {{ $bookmaker?->name }} confirms it.
+                                            {{ __(':name creates the code for this slip. It is shown only after :name confirms it.', ['name' => $bookmaker?->name]) }}
                                         @else
-                                            {{ $slip->meta['booking_message'] ?? 'Direct booking-code creation is not configured for this bookmaker. Use the manual transfer list below and create a real code inside the bookmaker app.' }}
+                                            {{ $slip->meta['booking_message'] ?? __('Direct booking-code creation is not configured for this bookmaker. Use the manual transfer list below and create a real code inside the bookmaker app.') }}
                                         @endif
                                     </p>
                                 </div>
@@ -129,51 +129,51 @@
                                 <div class="mt-4 rounded-xl border border-white/[0.08] bg-white/[0.025] p-4">
                                     <div class="flex items-center gap-2">
                                         <i data-lucide="clock-3" class="h-4 w-4 text-slate-400"></i>
-                                        <p class="text-[11px] font-semibold text-slate-300">Booking code removed</p>
+                                        <p class="text-[11px] font-semibold text-slate-300">{{ __('Booking code removed') }}</p>
                                     </div>
                                     <p class="mt-1.5 text-[10px] leading-relaxed text-slate-500">
-                                        The first match on this slip has kicked off, so the booking code is no longer valid and has been deleted.
+                                        {{ __('The first match on this slip has kicked off, so the booking code is no longer valid and has been deleted.') }}
                                     </p>
                                 </div>
                             @endif
 
                             @if ($hasSampleLegs)
                                 <div class="mt-4 rounded-xl border border-amber-400/25 bg-amber-400/[0.06] p-4">
-                                    <p class="text-[11px] font-semibold text-amber-200">This slip uses sample fixtures</p>
+                                    <p class="text-[11px] font-semibold text-amber-200">{{ __('This slip uses sample fixtures') }}</p>
                                     <p class="mt-1 text-[10px] leading-relaxed text-amber-100/70">
-                                        These matches come from Betly's bundled demo dataset, not a bookmaker feed, so no booking code can exist for them.
-                                        Build a slip from real fixtures (for example today's Premier League or Serie A games) to generate a BetKing code.
+                                        {{ __('These matches come from Kuponcu\'s bundled demo dataset, not a bookmaker feed, so no booking code can exist for them.') }}
+                                        {{ __('Build a slip from real fixtures (for example today\'s Premier League or Serie A games) to generate a BetKing code.') }}
                                     </p>
                                 </div>
                             @elseif (! $premium)
                                 <div class="mt-4 rounded-xl border border-amber-400/25 bg-amber-400/[0.06] p-4">
                                     <div class="flex items-center gap-2">
                                         <i data-lucide="lock" class="h-4 w-4 text-amber-300"></i>
-                                        <p class="text-[11px] font-semibold text-amber-200">Bookmaker codes are a Pro feature</p>
+                                        <p class="text-[11px] font-semibold text-amber-200">{{ __('Bookmaker codes are a Pro feature') }}</p>
                                     </div>
                                     <p class="mt-1.5 text-[10px] leading-relaxed text-amber-100/70">
-                                        Your current plan can keep building slips and copying selections manually. Upgrade to Pro to let Betly request a confirmed code automatically.
+                                        {{ __('Your current plan can keep building slips and copying selections manually. Upgrade to Pro to let Kuponcu request a confirmed code automatically.') }}
                                     </p>
-                                    <a href="{{ route('pricing') }}" class="btn-primary btn-sm mt-3">Upgrade to Pro</a>
+                                    <a href="{{ route('pricing') }}" class="btn-primary btn-sm mt-3">{{ __('Upgrade to Pro') }}</a>
                                 </div>
                                 <div class="mt-4 rounded-xl border border-white/[0.07] bg-white/[0.025] p-4">
-                                    <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">How to transfer manually</p>
+                                    <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">{{ __('How to transfer manually') }}</p>
                                     <p class="mt-2 text-xs leading-relaxed text-slate-300">{{ $manualInstructions }}</p>
                                     <div class="mt-3 flex flex-wrap gap-2">
-                                        <button type="button" x-data="copyButton(@js($selectionText))" @click="copy()" class="btn-secondary btn-sm"><i data-lucide="copy" class="h-3.5 w-3.5"></i> <span x-text="copied ? 'Copied' : 'Copy selections'">Copy selections</span></button>
-                                        <a href="{{ route('slips.selections', $slip->share_token) }}" class="btn-ghost btn-sm"><i data-lucide="download" class="h-3.5 w-3.5"></i> Download list</a>
-                                        <a href="{{ $bookmaker->betting_url ?? $bookmaker->website_url }}" target="_blank" rel="noopener noreferrer" class="btn-ghost btn-sm">Open {{ $bookmaker->name }} <i data-lucide="external-link" class="h-3.5 w-3.5"></i></a>
+                                        <button type="button" x-data="copyButton(@js($selectionText))" @click="copy()" class="btn-secondary btn-sm"><i data-lucide="copy" class="h-3.5 w-3.5"></i> <span x-text="copied ? @js(__('Copied')) : @js(__('Copy selections'))">{{ __('Copy selections') }}</span></button>
+                                        <a href="{{ route('slips.selections', $slip->share_token) }}" class="btn-ghost btn-sm"><i data-lucide="download" class="h-3.5 w-3.5"></i> {{ __('Download list') }}</a>
+                                        <a href="{{ $bookmaker->betting_url ?? $bookmaker->website_url }}" target="_blank" rel="noopener noreferrer" class="btn-ghost btn-sm">{{ __('Open :name', ['name' => $bookmaker->name]) }} <i data-lucide="external-link" class="h-3.5 w-3.5"></i></a>
                                     </div>
                                 </div>
                             @else
                                 @if ($instructions)
                                     <div class="mt-4 rounded-xl border border-white/[0.07] bg-white/[0.025] p-4">
-                                        <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">How to transfer manually</p>
+                                    <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">{{ __('How to transfer manually') }}</p>
                                         <p class="mt-2 text-xs leading-relaxed text-slate-300">{{ $instructions }}</p>
                                         <div class="mt-3 flex flex-wrap gap-2">
-                                            <button type="button" x-data="copyButton(@js($selectionText))" @click="copy()" class="btn-secondary btn-sm"><i data-lucide="copy" class="h-3.5 w-3.5"></i> <span x-text="copied ? 'Copied' : 'Copy selections'">Copy selections</span></button>
-                                            <a href="{{ route('slips.selections', $slip->share_token) }}" class="btn-ghost btn-sm"><i data-lucide="download" class="h-3.5 w-3.5"></i> Download list</a>
-                                            <a href="{{ $bookmaker->betting_url ?? $bookmaker->website_url }}" target="_blank" rel="noopener noreferrer" class="btn-ghost btn-sm">Open {{ $bookmaker->name }} <i data-lucide="external-link" class="h-3.5 w-3.5"></i></a>
+                                            <button type="button" x-data="copyButton(@js($selectionText))" @click="copy()" class="btn-secondary btn-sm"><i data-lucide="copy" class="h-3.5 w-3.5"></i> <span x-text="copied ? @js(__('Copied')) : @js(__('Copy selections'))">{{ __('Copy selections') }}</span></button>
+                                            <a href="{{ route('slips.selections', $slip->share_token) }}" class="btn-ghost btn-sm"><i data-lucide="download" class="h-3.5 w-3.5"></i> {{ __('Download list') }}</a>
+                                            <a href="{{ $bookmaker->betting_url ?? $bookmaker->website_url }}" target="_blank" rel="noopener noreferrer" class="btn-ghost btn-sm">{{ __('Open :name', ['name' => $bookmaker->name]) }} <i data-lucide="external-link" class="h-3.5 w-3.5"></i></a>
                                         </div>
                                     </div>
                                 @endif
@@ -182,16 +182,16 @@
                                     <button type="submit" class="btn-primary w-full" onclick="window.setButtonLoading(this)">
                                         <i data-lucide="wand-2" class="h-4 w-4"></i>
                                         @if ($directSupported)
-                                            Generate {{ $bookmaker?->name }} Code
+                                            {{ __('Generate :name Code', ['name' => $bookmaker?->name]) }}
                                         @else
-                                            Prepare {{ $bookmaker?->name }} Manual Transfer
+                                            {{ __('Prepare :name Manual Transfer', ['name' => $bookmaker?->name]) }}
                                         @endif
                                     </button>
                                     <p class="mt-2 text-center text-[9px] text-slate-600">
                                         @if ($directSupported)
-                                            This can take up to 30 seconds while {{ $bookmaker?->name }} checks its live fixture list. It is shown only after {{ $bookmaker?->name }} confirms it.
+                                            {{ __('This can take up to 30 seconds while :name checks its live fixture list. It is shown only after :name confirms it.', ['name' => $bookmaker?->name]) }}
                                         @else
-                                            This bookmaker has no public code endpoint. This action confirms the manual fallback — no fake code is returned.
+                                            {{ __('This bookmaker has no public code endpoint. This action confirms the manual fallback — no fake code is returned.') }}
                                         @endif
                                     </p>
                                 </form>
@@ -204,10 +204,10 @@
                 <div class="surface overflow-hidden">
                     <div class="flex items-center justify-between gap-3 border-b border-white/[0.07] p-5">
                         <div>
-                            <h2 class="font-display text-[18px] font-bold text-white">Selections</h2>
-                            <p class="mt-1 text-[11px] text-slate-500">One market per match. Model probabilities do not change once the slip is created.</p>
+                            <h2 class="font-display text-[18px] font-bold text-white">{{ __('Selections') }}</h2>
+                            <p class="mt-1 text-[11px] text-slate-500">{{ __('One market per match. Model probabilities do not change once the slip is created.') }}</p>
                         </div>
-                        <span class="badge border-white/10 bg-white/[0.04] text-slate-400 ring-white/10">{{ $slip->selections->count() }} {{ Str::plural('pick', $slip->selections->count()) }}</span>
+                        <span class="badge border-white/10 bg-white/[0.04] text-slate-400 ring-white/10">{{ $slip->selections->count() }} {{ __('pick') }}</span>
                     </div>
                     <div class="divide-y divide-white/[0.05]">
                         @foreach ($slip->selections as $selection)
@@ -226,7 +226,7 @@
                                     </div>
                                     <div class="text-right">
                                         <p class="font-mono text-sm font-bold text-electric-300">{{ number_format((float) $selection->probability, 1) }}%</p>
-                                        <p class="text-[9px] text-slate-600">{{ $selection->odds ? 'odds '.number_format((float) $selection->odds, 2) : 'no odds' }}</p>
+                                        <p class="text-[9px] text-slate-600">{{ $selection->odds ? __('Odds :value', ['value' => number_format((float) $selection->odds, 2)]) : __('No odds') }}</p>
                                     </div>
                                 </div>
                             </div>
@@ -237,37 +237,37 @@
 
             <aside class="space-y-4">
                 <div class="surface p-5">
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">Private slip</p>
-                    <p class="mt-2 text-[10px] leading-relaxed text-slate-500">Only the account that created this slip can open it. It is not visible to other users.</p>
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">{{ __('Private slip') }}</p>
+                    <p class="mt-2 text-[10px] leading-relaxed text-slate-500">{{ __('Only the account that created this slip can open it. It is not visible to other users.') }}</p>
                     <div class="mt-3 flex items-center gap-2 rounded-lg border border-[#e8ece7] bg-[#fbfcfa] px-3 py-2">
                         <div class="min-w-0 flex-1">
-                            <p class="text-[8px] font-bold uppercase tracking-[0.08em] text-slate-500">Betly code</p>
+                            <p class="text-[8px] font-bold uppercase tracking-[0.08em] text-slate-500">{{ __('Kuponcu code') }}</p>
                             <p class="font-mono text-sm font-bold tracking-[0.08em] text-[#1d7047]">BETLY-{{ $slip->id }}</p>
                         </div>
-                        <button type="button" x-data="copyButton(@js('BETLY-'.$slip->id))" @click="copy()" class="btn-secondary btn-sm shrink-0"><i data-lucide="copy" class="h-3.5 w-3.5"></i> <span x-text="copied ? 'Copied' : 'Copy'">Copy</span></button>
+                        <button type="button" x-data="copyButton(@js('BETLY-'.$slip->id))" @click="copy()" class="btn-secondary btn-sm shrink-0"><i data-lucide="copy" class="h-3.5 w-3.5"></i> <span x-text="copied ? @js(__('Copied')) : @js(__('Copy'))">{{ __('Copy') }}</span></button>
                     </div>
-                    <p class="mt-1.5 text-[9px] leading-relaxed text-slate-500">Use this code in the analyzer to score every leg automatically.</p>
+                    <p class="mt-1.5 text-[9px] leading-relaxed text-slate-500">{{ __('Use this code in the analyzer to score every leg automatically.') }}</p>
                     <div class="mt-3 grid grid-cols-2 gap-2">
-                        <a href="{{ route('builder.index') }}" class="btn-secondary btn-sm">New slip</a>
-                        <a href="{{ route('predictions.index') }}" class="btn-ghost btn-sm">Add picks</a>
+                        <a href="{{ route('builder.index') }}" class="btn-secondary btn-sm">{{ __('New slip') }}</a>
+                        <a href="{{ route('predictions.index') }}" class="btn-ghost btn-sm">{{ __('Add picks') }}</a>
                     </div>
                 </div>
 
                 <div class="surface p-5">
                     <div class="flex items-center gap-2">
                         <i data-lucide="shield-alert" class="h-4 w-4 text-amber-300"></i>
-                        <p class="text-xs font-semibold text-white">Honesty guarantee</p>
+                        <p class="text-xs font-semibold text-white">{{ __('Honesty guarantee') }}</p>
                     </div>
                     <p class="mt-2 text-[11px] leading-relaxed text-slate-400">
-                        Betly never invents a booking code. A code is shown only when the bookmaker's own system confirms it. If direct access is unavailable, the slip becomes a manual transfer list.
+                        {{ __('Kuponcu never invents a booking code. only when the bookmaker\'s own system confirms it. If direct access is unavailable, the slip becomes a manual transfer list.') }}
                     </p>
-                    <a href="{{ route('bookmakers.index') }}" class="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold text-electric-300 hover:text-electric-200">How bookmaker codes work <i data-lucide="arrow-right" class="h-3 w-3"></i></a>
+                    <a href="{{ route('bookmakers.index') }}" class="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold text-electric-300 hover:text-electric-200">{{ __('How bookmaker codes work') }} <i data-lucide="arrow-right" class="h-3 w-3"></i></a>
                 </div>
 
                 <div class="rounded-2xl border border-rose-400/15 bg-rose-500/[0.04] p-5">
                     <div class="flex items-center gap-2">
                         <span class="grid h-6 min-w-6 place-items-center rounded-md border border-rose-400/30 bg-rose-500/10 text-[9px] font-bold text-rose-300">18+</span>
-                        <p class="text-xs font-semibold text-rose-200">Before you stake</p>
+                        <p class="text-xs font-semibold text-rose-200">{{ __('Before you stake') }}</p>
                     </div>
                     <p class="mt-2 text-[11px] leading-relaxed text-slate-400">{{ $responsibleNotice }}</p>
                 </div>

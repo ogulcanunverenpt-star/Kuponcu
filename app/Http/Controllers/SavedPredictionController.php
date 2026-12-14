@@ -31,7 +31,7 @@ class SavedPredictionController extends Controller
         $prediction->loadMissing('market');
 
         if (! $access->canAccessPrediction($prediction, $request->user())) {
-            return back()->with('error', 'That market is part of Pro access. Upgrade to save it.');
+            return back()->with('error', __('That market is part of Pro access. Upgrade to save it.'));
         }
 
         SavedPrediction::firstOrCreate([
@@ -39,7 +39,7 @@ class SavedPredictionController extends Controller
             'prediction_id' => $prediction->id,
         ]);
 
-        return back()->with('success', 'Prediction saved to your dashboard.');
+        return back()->with('success', __('Prediction saved to your dashboard.'));
     }
 
     public function destroy(Request $request, Prediction $prediction): RedirectResponse
@@ -48,6 +48,6 @@ class SavedPredictionController extends Controller
             ->where('prediction_id', $prediction->id)
             ->delete();
 
-        return back()->with('success', 'Prediction removed from saved items.');
+        return back()->with('success', __('Prediction removed from saved items.'));
     }
 }

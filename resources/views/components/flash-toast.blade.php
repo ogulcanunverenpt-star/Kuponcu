@@ -26,7 +26,7 @@
         >
             <i data-lucide="{{ $icon }}" class="mt-0.5 h-4 w-4 shrink-0"></i>
             <p class="pr-2 leading-relaxed">{{ $message }}</p>
-            <button type="button" @click="show = false" class="ml-auto text-current/60 hover:text-current" aria-label="Dismiss">
+            <button type="button" @click="show = false" class="ml-auto text-current/60 hover:text-current" aria-label="{{ __('Dismiss') }}">
                 <i data-lucide="x" class="h-4 w-4"></i>
             </button>
         </div>

@@ -32,7 +32,7 @@ class PredictionNotificationDispatcher
 
             $user->notify(new PredictionPublishedNotification($prediction));
             SendPushNotificationJob::dispatch($user->id, [
-                'title' => 'New Betly prediction',
+                'title' => 'New Kuponcu prediction',
                 'body' => "{$fixture->fixtureLabel()}: {$prediction->outcome_label}",
                 'url' => route('predictions.show', $fixture),
                 'icon' => asset('favicon.ico'),

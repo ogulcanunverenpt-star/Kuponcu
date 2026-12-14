@@ -50,8 +50,8 @@ class PredictionDeskAndHistoryTest extends TestCase
             ->assertOk()
             ->assertSee('Demo Home')
             ->assertSee('Demo Away')
-            ->assertSee('Sample data')
-            ->assertSee('No live fixtures in this view');
+            ->assertSee('Örnek veri')
+            ->assertSee('Bu görünümde canlı maç yok');
     }
 
     public function test_prediction_desk_shows_a_quick_add_button_for_the_model_pick(): void
@@ -88,7 +88,7 @@ class PredictionDeskAndHistoryTest extends TestCase
             ->assertOk()
             ->assertSee('Arsenal')
             ->assertSee(route('builder.add', $prediction), false)
-            ->assertSee('to builder');
+            ->assertSee('oluşturucuya ekle');
     }
 
     public function test_builder_only_lists_fixtures_that_are_open_for_predictions(): void
@@ -152,7 +152,7 @@ class PredictionDeskAndHistoryTest extends TestCase
         $this->get(route('results.index'))
             ->assertOk()
             ->assertSee('Past Model Result')
-            ->assertSee('No live picks have settled yet');
+            ->assertSee('Henüz sonuçlanmış canlı tahmin yok');
     }
 
     public function test_prediction_history_hides_backtests_unless_requested(): void

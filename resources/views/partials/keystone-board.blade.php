@@ -35,16 +35,16 @@
                         </span>
                         <div class="min-w-0">
                             <div class="flex flex-wrap items-baseline gap-2">
-                                <h2 id="keystone-heading" class="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-200">Keystone</h2>
+                                <h2 id="keystone-heading" class="text-[11px] font-display text-[9px]">{{ __('Keystone') }}</h2>
                                 <span class="text-[9px] font-semibold uppercase tracking-[0.1em] {{ $keystoneLocked ? 'text-[#8a6b2a]' : 'text-[#1d7047]' }}">
-                                    {{ $keystoneLocked ? 'Pro board' : 'Today’s strongest calls' }}
+                                    {{ $keystoneLocked ? __('Pro board') : __('Today’s strongest calls') }}
                                 </span>
                             </div>
                             <p class="mt-0.5 text-[11px] leading-relaxed text-slate-500">
-                                The goal calls the model trusts most in today’s fixtures, screened for a 0–0.
-                                A single pick lands near
+                                {{ __('The goal calls the model trusts most in today’s fixtures, screened for a 0–0.') }}
+                                {{ __('A single pick lands near') }}
                                 <span class="font-semibold text-slate-300">{{ $keystoneTopProbability !== null ? number_format((float) $keystoneTopProbability, 0) : '95' }}%</span>;
-                                each extra leg multiplies the risk down.
+                                {{ __('each extra leg multiplies the risk down.') }}
                             </p>
                         </div>
                     </div>
@@ -52,12 +52,12 @@
                     @if (! empty($keystoneRecord['hit_rate']))
                         <div class="flex shrink-0 items-center gap-4">
                             <div>
-                                <p class="font-mono text-[8px] font-semibold uppercase tracking-[0.12em] text-slate-500">Settled hit rate</p>
+                                <p class="font-mono text-[8px] font-semibold uppercase tracking-[0.12em] text-slate-500">{{ __('Settled hit rate') }}</p>
                                 <p class="mt-1 text-[15px] font-bold leading-none tabular text-[#1d7047]">{{ number_format((float) $keystoneRecord['hit_rate'], 1) }}%</p>
                             </div>
                             <span class="h-7 w-px bg-[#e2e6e0]"></span>
                             <div>
-                                <p class="font-mono text-[8px] font-semibold uppercase tracking-[0.12em] text-slate-500">Settled</p>
+                                <p class="font-mono text-[8px] font-semibold uppercase tracking-[0.12em] text-slate-500">{{ __('Settled') }}</p>
                                 <p class="mt-1 text-[15px] font-bold leading-none tabular text-slate-200">{{ number_format((int) $keystoneRecord['settled']) }}</p>
                             </div>
                         </div>
@@ -76,18 +76,18 @@
                                 <div class="mt-1 flex items-baseline gap-1">
                                     <span class="text-[21px] font-bold leading-none tabular text-[#1d7047]">{{ number_format((float) $ticket['combined_probability'], 1) }}</span>
                                     <span class="text-[10px] font-semibold text-[#1d7047]">%</span>
-                                    <span class="ml-auto font-mono text-[8px] uppercase tracking-[0.08em] text-slate-500">combined chance</span>
+                                    <span class="ml-auto font-mono text-[8px] uppercase tracking-[0.08em] text-slate-500">{{ __('combined chance') }}</span>
                                 </div>
                             @elseif ($ticket['locked'] ?? false)
                                 <div class="mt-1 flex items-center justify-between gap-2">
                                     <span class="inline-flex items-center gap-1 rounded-[5px] border border-[#d9ded7] bg-[#f7f7f2] px-1.5 py-0.5 font-mono text-[8px] font-bold uppercase tracking-[0.06em] text-[#8a6b2a]">
                                         <i data-lucide="lock" class="h-2.5 w-2.5"></i> Pro
                                     </span>
-                                    <span class="font-mono text-[8px] uppercase tracking-[0.08em] text-slate-500">{{ $ticket['size'] }} {{ \Illuminate\Support\Str::plural('leg', $ticket['size']) }}</span>
+                                    <span class="font-mono text-[8px] uppercase tracking-[0.08em] text-slate-500">{{ $ticket['size'] }} {{ __(\Illuminate\Support\Str::plural('leg', $ticket['size'])) }}</span>
                                 </div>
                             @else
                                 <div class="mt-1 flex items-center justify-between gap-2">
-                                    <span class="text-[11px] font-medium text-slate-500">Not enough priced picks today</span>
+                                    <span class="text-[11px] font-medium text-slate-500">{{ __('Not enough priced picks today') }}</span>
                                     <span class="font-mono text-[8px] uppercase tracking-[0.08em] text-slate-500">{{ count($ticket['legs']) }}/{{ $ticket['size'] }}</span>
                                 </div>
                             @endif
@@ -104,21 +104,21 @@
                                     <p class="truncate font-mono text-[8px] uppercase tracking-[0.06em] text-slate-500">
                                         {{ $leg['market_name'] }} · {{ $leg['outcome_label'] }}
                                         @if (! empty($leg['bookmakers']))
-                                            · <span class="text-[#1d7047]" title="{{ implode(', ', $leg['bookmakers']) }}">{{ count($leg['bookmakers']) }}/{{ $leg['bookmakers_checked'] }} bookmakers</span>
+                                            · <span class="text-[#1d7047]" title="{{ implode(', ', $leg['bookmakers']) }}">{{ count($leg['bookmakers']) }}/{{ $leg['bookmakers_checked'] }} {{ __('bookmakers') }}</span>
                                         @endif
                                     </p>
                                 </div>
                                 <div class="flex shrink-0 items-center gap-2">
                                     <span class="text-[12px] font-bold tabular text-[#1d7047]">{{ number_format((float) $leg['probability'], 1) }}%</span>
                                     @if (in_array($leg['prediction_id'], $slipIds, true))
-                                        <span class="inline-flex items-center gap-1 rounded-md border border-[#cfe0d4] bg-[#edf4ee] px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-[0.04em] text-[#1d7047]" title="{{ $leg['outcome_label'] }} is in your slip">
-                                            <i data-lucide="check" class="h-2.5 w-2.5"></i> Added
+                                        <span class="inline-flex items-center gap-1 rounded-md border border-[#cfe0d4] bg-[#edf4ee] px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-[0.04em] text-[#1d7047]" title="{{ __(':selection is in your slip', ['selection' => $leg['outcome_label']]) }}">
+                                            <i data-lucide="check" class="h-2.5 w-2.5"></i> {{ __('Added') }}
                                         </span>
                                     @elseif ($leg['can_add'])
                                         <form method="POST" action="{{ route('builder.add', $leg['prediction_id']) }}" data-builder-add>
                                             @csrf
-                                            <button type="submit" class="inline-flex items-center gap-1 rounded-md border border-[#cfe0d4] bg-[#f5faf6] px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-[0.04em] text-[#1d7047] transition hover:border-[#1f7a4d] hover:bg-[#e9f3ec]" title="Add {{ $leg['outcome_label'] }} to slip">
-                                                <i data-lucide="plus" class="h-2.5 w-2.5"></i> Add
+                                            <button type="submit" class="inline-flex items-center gap-1 rounded-md border border-[#cfe0d4] bg-[#f5faf6] px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-[0.04em] text-[#1d7047] transition hover:border-[#1f7a4d] hover:bg-[#e9f3ec]" title="{{ __('Add :selection to slip', ['selection' => $leg['outcome_label']]) }}">
+                                                <i data-lucide="plus" class="h-2.5 w-2.5"></i> {{ __('Add') }}
                                             </button>
                                         </form>
                                     @endif
@@ -129,15 +129,15 @@
                 @endif
 
                 <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#e8ece7] pt-2">
-                    <p class="text-[9px] text-slate-500">{{ $keystone['disclaimer'] ?? 'Probabilities, not guarantees.' }}</p>
+                    <p class="text-[9px] text-slate-500">{{ $keystone['disclaimer'] ?? __('Probabilities, not guarantees.') }}</p>
                     @if ($keystoneLocked)
                         <a href="{{ route('pricing') }}" class="btn-primary btn-sm">
-                            Unlock Keystone with Pro
+                            {{ __('Unlock Keystone with Pro') }}
                             <i data-lucide="arrow-right" class="h-3 w-3"></i>
                         </a>
                     @else
                         <a href="{{ route('predictions.index', ['market' => 'over_under_0_5']) }}" class="btn-secondary btn-sm">
-                            See the goal board
+                            {{ __('See the goal board') }}
                             <i data-lucide="arrow-right" class="h-3 w-3"></i>
                         </a>
                     @endif

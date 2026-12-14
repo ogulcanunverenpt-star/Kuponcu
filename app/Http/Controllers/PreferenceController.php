@@ -37,6 +37,6 @@ class PreferenceController extends Controller
 
         $request->user()->notificationPreferences()->updateOrCreate([], $validated);
 
-        return back()->with('success', 'Notification preferences updated.');
+        return back()->with('success', __('Notification preferences updated.'));
     }
 }

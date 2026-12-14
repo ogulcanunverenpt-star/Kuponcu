@@ -1,24 +1,24 @@
 @extends('layouts.dashboard')
 
-@section('title', 'My prediction history')
+@section('title', __('My prediction history'))
 
 @section('dashboard')
     <div class="grid gap-4 sm:grid-cols-3">
-        <x-stat-card label="Settled saved picks" :value="number_format($personal['total'])" icon="check-circle-2" />
-        <x-stat-card label="Won" :value="number_format($personal['wins'])" icon="trophy" tone="amber" />
-        <x-stat-card label="Personal accuracy" :value="$personal['total'] > 0 ? $personal['accuracy'] : '—'" :suffix="$personal['total'] > 0 ? '%' : ''" icon="gauge" :note="'Won ÷ settled; ' . $personal['losses'] . ' lost'" />
+        <x-stat-card label="{{ __('Settled saved picks') }}" :value="number_format($personal['total'])" icon="check-circle-2" />
+        <x-stat-card label="{{ __('Won') }}" :value="number_format($personal['wins'])" icon="trophy" tone="amber" />
+        <x-stat-card label="{{ __('Personal accuracy') }}" :value="$personal['total'] > 0 ? $personal['accuracy'] : '—'" :suffix="$personal['total'] > 0 ? '%' : ''" icon="gauge" :note="__('Won ÷ settled; :count lost', ['count' => $personal['losses']])" />
     </div>
 
     <div class="mt-6 surface overflow-hidden">
         <div class="flex flex-col gap-3 border-b border-white/[0.07] p-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
-                <h2 class="font-display text-[18px] font-bold text-white">Saved prediction history</h2>
-                <p class="mt-1 text-[11px] text-slate-500">Only picks you saved are included. Historical results are immutable.</p>
+                <h2 class="font-display text-[18px] font-bold text-white">{{ __('Saved prediction history') }}</h2>
+                <p class="mt-1 text-[11px] text-slate-500">{{ __('Only picks you saved are included. Historical results are immutable.') }}</p>
             </div>
             <form method="GET" action="{{ route('dashboard.history') }}" class="flex items-center gap-2">
                 <select name="status" class="select h-9 text-xs">
-                    <option value="">All statuses</option>
-                    @foreach (['pending' => 'Pending', 'won' => 'Won', 'lost' => 'Lost', 'void' => 'Void'] as $value => $label)
+                    <option value="">{{ __('All statuses') }}</option>
+                    @foreach (['pending' => __('Pending'), 'won' => __('Won'), 'lost' => __('Lost'), 'void' => __('Void')] as $value => $label)
                         <option value="{{ $value }}" @selected(request('status') === $value)>{{ $label }}</option>
                     @endforeach
                 </select>
@@ -31,11 +31,11 @@
                 <table class="w-full min-w-[720px] text-left text-xs">
                     <thead class="border-b border-white/[0.07] text-[10px] uppercase tracking-[0.12em] text-slate-500">
                         <tr>
-                            <th class="px-5 py-3 font-semibold">Match</th>
-                            <th class="px-3 py-3 font-semibold">Prediction</th>
-                            <th class="px-3 py-3 font-semibold">Kick-off</th>
-                            <th class="px-3 py-3 text-right font-semibold">Probability</th>
-                            <th class="px-5 py-3 text-right font-semibold">Status</th>
+                            <th class="px-5 py-3 font-semibold">{{ __('Match') }}</th>
+                            <th class="px-3 py-3 font-semibold">{{ __('Prediction') }}</th>
+                            <th class="px-3 py-3 font-semibold">{{ __('Kick-off') }}</th>
+                            <th class="px-3 py-3 text-right font-semibold">{{ __('Probability') }}</th>
+                            <th class="px-5 py-3 text-right font-semibold">{{ __('Status') }}</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-white/[0.05]">
@@ -53,7 +53,7 @@
                                 <td class="px-3 py-3.5 text-slate-400">{{ $fixture->kickoff_at->format('d M Y, H:i') }}</td>
                                 <td class="px-3 py-3.5 text-right font-mono font-semibold text-white">{{ number_format((float) $prediction->probability, 1) }}%</td>
                                 <td class="px-5 py-3.5 text-right">
-                                    <span class="badge {{ $prediction->result?->status->badgeClasses() ?? 'border-sky-400/20 bg-sky-400/10 text-sky-300 ring-sky-400/25' }}">{{ $prediction->result?->status->label() ?? 'Pending' }}</span>
+                                    <span class="badge {{ $prediction->result?->status->badgeClasses() ?? 'border-sky-400/20 bg-sky-400/10 text-sky-300 ring-sky-400/25' }}">{{ $prediction->result?->status->label() ?? __('Pending') }}</span>
                                 </td>
                             </tr>
                         @endforeach
@@ -62,7 +62,7 @@
             </div>
             <div class="p-4">{{ $saved->links() }}</div>
         @else
-            <x-empty-state class="border-0 bg-transparent" icon="clock" title="No saved prediction history" description="Save picks from match analysis to build a personal, verifiable record." action-label="Browse predictions" :action-url="route('predictions.index')" />
+            <x-empty-state class="border-0 bg-transparent" icon="clock" title="{{ __('No saved prediction history') }}" description="{{ __('Save picks from match analysis to build a personal, verifiable record.') }}" action-label="{{ __('Browse predictions') }}" :action-url="route('predictions.index')" />
         @endif
     </div>
 @endsection

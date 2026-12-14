@@ -119,13 +119,13 @@ class AppServiceProvider extends ServiceProvider
             $expires = (int) config('auth.verification.expire', 60);
 
             return (new MailMessage)
-                ->subject('Verify your Betly email address')
-                ->greeting("Welcome to Betly, {$notifiable->name}.")
+                ->subject('Verify your Kuponcu email address')
+                ->greeting("Welcome to Kuponcu, {$notifiable->name}.")
                 ->line('Confirm this email address to unlock saved predictions, daily digests and payment receipts.')
                 ->action('Verify email address', $url)
                 ->line("This link expires in {$expires} minutes.")
-                ->line("If you didn't create a Betly account, you can safely ignore this email.")
-                ->salutation('— The Betly team');
+                ->line("If you didn't create a Kuponcu account, you can safely ignore this email.")
+                ->salutation('— The Kuponcu team');
         });
 
         ResetPassword::toMailUsing(function (object $notifiable, string $token): MailMessage {
@@ -136,13 +136,13 @@ class AppServiceProvider extends ServiceProvider
             $expires = (int) config('auth.passwords.'.config('auth.defaults.passwords').'.expire');
 
             return (new MailMessage)
-                ->subject('Reset your Betly password')
+                ->subject('Reset your Kuponcu password')
                 ->greeting("Hello {$notifiable->name},")
-                ->line('We received a request to reset the password for your Betly account.')
+                ->line('We received a request to reset the password for your Kuponcu account.')
                 ->action('Choose a new password', $url)
                 ->line("This link expires in {$expires} minutes.")
                 ->line("If you didn't request this, no action is needed. Your password stays unchanged.")
-                ->salutation('— The Betly team');
+                ->salutation('— The Kuponcu team');
         });
 
         View::composer('layouts.app', function ($view): void {

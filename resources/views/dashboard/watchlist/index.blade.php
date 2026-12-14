@@ -1,15 +1,15 @@
 @extends('layouts.dashboard')
 
-@section('title', 'Watchlist')
+@section('title', __('Watchlist'))
 
 @section('dashboard')
     <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-            <p class="kicker">Follow every kickoff</p>
-            <h1 class="mt-2 font-display text-xl font-bold text-white">Watched fixtures</h1>
-            <p class="mt-1 text-xs text-slate-500">{{ $fixtures->total() }} upcoming {{ Str::plural('fixture', $fixtures->total()) }} on your watchlist.</p>
+            <p class="kicker">{{ __('Follow every kickoff') }}</p>
+            <h1 class="mt-2 font-display text-xl font-bold text-white">{{ __('Watched fixtures') }}</h1>
+            <p class="mt-1 text-xs text-slate-500">{{ __(':count upcoming fixtures on your watchlist.', ['count' => $fixtures->total()]) }}</p>
         </div>
-        <a href="{{ route('predictions.index') }}" class="btn-secondary btn-sm"><i data-lucide="plus" class="h-3.5 w-3.5"></i> Add fixtures</a>
+        <a href="{{ route('predictions.index') }}" class="btn-secondary btn-sm"><i data-lucide="plus" class="h-3.5 w-3.5"></i> {{ __('Add fixtures') }}</a>
     </div>
 
     @if ($fixtures->isNotEmpty())
@@ -21,10 +21,10 @@
                 <section>
                     <div class="flex items-center gap-3">
                         <h2 class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">
-                            {{ \Illuminate\Support\Carbon::parse($date)->isToday() ? 'Today' : (\Illuminate\Support\Carbon::parse($date)->isTomorrow() ? 'Tomorrow' : \Illuminate\Support\Carbon::parse($date)->format('D j M')) }}
+                            {{ \Illuminate\Support\Carbon::parse($date)->isToday() ? __('Today') : (\Illuminate\Support\Carbon::parse($date)->isTomorrow() ? __('Tomorrow') : \Illuminate\Support\Carbon::parse($date)->format('D j M')) }}
                         </h2>
                         <span class="h-px flex-1 bg-white/[0.06]"></span>
-                        <span class="text-[9px] text-slate-600">{{ $dayFixtures->count() }} {{ Str::plural('match', $dayFixtures->count()) }}</span>
+                        <span class="text-[9px] text-slate-600">{{ __(':count matches', ['count' => $dayFixtures->count()]) }}</span>
                     </div>
                     <div class="mt-3 space-y-2.5">
                         @foreach ($dayFixtures as $fixture)
@@ -56,18 +56,18 @@
                                         <span class="shrink-0 font-mono text-xs font-semibold text-electric-300">{{ number_format((float) $prediction->probability, 1) }}%</span>
                                     </div>
                                 @else
-                                    <p class="pl-11 text-[10px] text-slate-600 sm:pl-0">No recommendation yet</p>
+                                    <p class="pl-11 text-[10px] text-slate-600 sm:pl-0">{{ __('No recommendation yet') }}</p>
                                 @endif
                                 <div class="flex items-center justify-end gap-2 pl-11 sm:pl-0">
                                     @if ($prediction && $fixture->isPredictionOpen() && ! $prediction->isLocked())
                                         <form method="POST" action="{{ route('builder.add', $prediction) }}">
                                             @csrf
-                                            <button type="submit" class="icon-btn h-8 w-8" title="Add to builder"><i data-lucide="plus" class="h-3.5 w-3.5"></i></button>
+                                            <button type="submit" class="icon-btn h-8 w-8" title="{{ __('Add to builder') }}"><i data-lucide="plus" class="h-3.5 w-3.5"></i></button>
                                         </form>
                                     @endif
                                     <form method="POST" action="{{ route('watchlist.toggle', $fixture) }}">
                                         @csrf
-                                        <button class="btn-secondary btn-sm"><i data-lucide="eye-off" class="h-3.5 w-3.5"></i> Remove</button>
+                                        <button class="btn-secondary btn-sm"><i data-lucide="eye-off" class="h-3.5 w-3.5"></i> {{ __('Remove') }}</button>
                                     </form>
                                 </div>
                             </article>
@@ -80,9 +80,9 @@
     @else
         <div class="surface mt-5 p-10 text-center">
             <i data-lucide="eye" class="mx-auto h-5 w-5 text-slate-600"></i>
-            <p class="mt-2 text-xs text-slate-500">Your watchlist is empty.</p>
-            <p class="mt-1 text-[10px] text-slate-600">Open a match analysis and tap Watch to follow it here.</p>
-            <a href="{{ route('predictions.index') }}" class="btn-primary btn-sm mt-4">Browse fixtures</a>
+            <p class="mt-2 text-xs text-slate-500">{{ __('Your watchlist is empty.') }}</p>
+            <p class="mt-1 text-[10px] text-slate-600">{{ __('Open a match analysis and tap Watch to follow it here.') }}</p>
+            <a href="{{ route('predictions.index') }}" class="btn-primary btn-sm mt-4">{{ __('Browse fixtures') }}</a>
         </div>
     @endif
 @endsection

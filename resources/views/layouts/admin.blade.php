@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="theme-color" content="#f5f7f4">
-    <title>@yield('title', 'Admin') · Betly</title>
+    <meta name="theme-color" content="#17171c">
+    <title>@yield('title', 'Admin') · Kuponcu</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="preload" as="style" href="{{ asset('assets/app.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/app.css') }}">
@@ -16,6 +16,7 @@
     <script type="module" src="{{ $assetVersion('assets/app.js') }}"></script>
     <script type="module" src="{{ $assetVersion('assets/ajax-nav.js') }}"></script>
     @stack('head')
+    <link rel="stylesheet" href="{{ $assetVersion('assets/theme.css') }}">
 </head>
 <body data-layout="admin" class="min-h-screen bg-ink-950 text-slate-100">
     <div x-data="{ sidebarOpen: false }" class="min-h-screen">
@@ -47,7 +48,7 @@
                     <p class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-600">Intelligence</p>
                     <a href="{{ route('admin.predictions.index') }}" class="admin-link {{ request()->routeIs('admin.predictions.*') ? 'admin-link-active' : '' }}"><i data-lucide="sparkles" class="h-4 w-4"></i> AI predictions</a>
                     <a href="{{ route('admin.results.index') }}" class="admin-link {{ request()->routeIs('admin.results.*') ? 'admin-link-active' : '' }}"><i data-lucide="circle-check" class="h-4 w-4"></i> Results & settlement</a>
-                    <a href="{{ route('admin.ai.index') }}" class="admin-link {{ request()->routeIs('admin.ai.*') ? 'admin-link-active' : '' }}"><i data-lucide="brain" class="h-4 w-4"></i> AI engine</a>
+                    <a href="{{ route('admin.coupons.index') }}" class="admin-link {{ request()->routeIs('admin.coupons.*') ? 'admin-link-active' : '' }}"><i data-lucide="ticket" class="h-4 w-4"></i> Coupon review</a> class="admin-link {{ request()->routeIs('admin.ai.*') ? 'admin-link-active' : '' }}"><i data-lucide="brain" class="h-4 w-4"></i> AI engine</a>
                 </div>
                 <div>
                     <p class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-600">Operations</p>

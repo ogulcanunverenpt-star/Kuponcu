@@ -55,8 +55,8 @@ class Bet9jaDriver extends ConfigurableBookmakerDriver
 
     protected function defaultInstructions(BookmakerIntegration $integration): string
     {
-        return 'Betly creates a real Bet9ja booking code for 1X2, Double Chance, Draw No Bet, Both Teams To Score, '
+        return 'Kuponcu creates a real Bet9ja booking code for 1X2, Double Chance, Draw No Bet, Both Teams To Score, '
             .'goal lines, half-time result and half-time/full-time. If Bet9ja is not listing one of the selections, '
-            .'copy it in manually — Betly never invents a code.';
+            .'copy it in manually — Kuponcu never invents a code.';
     }
 }

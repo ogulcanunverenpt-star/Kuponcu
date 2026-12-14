@@ -38,7 +38,7 @@ class PremiumAccessTest extends TestCase
         $this->get(route('predictions.index'))
             ->assertOk()
             ->assertDontSee($premium->outcome_label)
-            ->assertSee('Premium pick available');
+            ->assertSee('Premium tahmin mevcut');
 
         $this->get(route('predictions.show', $fixture))
             ->assertOk()

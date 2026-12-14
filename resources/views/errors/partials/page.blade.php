@@ -1,6 +1,6 @@
 @php
     $code = $code ?? 500;
-    $title = $title ?? 'Error — Betly';
+    $title = $title ?? 'Error — Kuponcu';
     $heading = $heading ?? 'Something went wrong.';
     $message = $message ?? 'Please try again in a moment.';
     $actionUrl = $actionUrl ?? url('/');
@@ -23,7 +23,7 @@
     <div class="shell flex min-h-screen flex-col items-center justify-center py-20 text-center">
         <a href="{{ url('/') }}" class="inline-flex items-center gap-2">
             <x-brand-mark class="h-8 w-auto" />
-            <span class="font-display text-[21px] font-bold text-white">Betly</span>
+            <span class="font-display text-[21px] font-bold text-white">Kuponcu</span>
         </a>
 
         <p class="mt-10 font-display text-6xl font-bold text-gradient-green">{{ $code }}</p>
@@ -37,7 +37,7 @@
             @endif
         </div>
 
-        <p class="mt-8 text-[10px] text-slate-600">Betly · Analytical probabilities, not guarantees.</p>
+        <p class="mt-8 text-[10px] text-slate-600">Kuponcu · Analytical probabilities, not guarantees.</p>
     </div>
 </body>
 </html>

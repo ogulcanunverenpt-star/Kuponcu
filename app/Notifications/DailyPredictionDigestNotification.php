@@ -46,7 +46,7 @@ class DailyPredictionDigestNotification extends Notification implements ShouldQu
         $shown = $this->predictions->take(10);
 
         $message = (new MailMessage)
-            ->subject("Your Betly digest — {$today}")
+            ->subject("Your Kuponcu digest — {$today}")
             ->greeting("Hello {$notifiable->name},")
             ->line('Here are the predictions for the teams, leagues and matches you follow, ordered by kick-off:');
 
@@ -69,7 +69,7 @@ class DailyPredictionDigestNotification extends Notification implements ShouldQu
         return $message
             ->line('Model probabilities are estimates, not guarantees. Only stake what you can afford to lose.')
             ->action('Browse upcoming predictions', route('predictions.index'))
-            ->salutation('— The Betly team');
+            ->salutation('— The Kuponcu team');
     }
 
     /**

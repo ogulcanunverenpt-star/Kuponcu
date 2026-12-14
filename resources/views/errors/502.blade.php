@@ -1,8 +1,8 @@
 @include('errors.partials.page', [
     'code' => 502,
-    'title' => 'Bad gateway — Betly',
+    'title' => 'Bad gateway — Kuponcu',
     'heading' => 'An upstream service returned an invalid response.',
-    'message' => 'A service Betly depends on is having trouble. Please try again in a moment.',
+    'message' => 'A service Kuponcu depends on is having trouble. Please try again in a moment.',
     'actionUrl' => url('/'),
     'actionLabel' => 'Try again',
 ])

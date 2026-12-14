@@ -13,7 +13,7 @@ class PlanSeeder extends Seeder
             ['slug' => 'free'],
             [
                 'name' => 'Free',
-                'description' => 'Start with the core prediction markets and a short bet slip.',
+                'description' => 'Temel tahmin pazarları ve kısa bir kuponla başla.',
                 'price' => 0,
                 'currency' => 'NGN',
                 'billing_period' => 'forever',
@@ -33,7 +33,7 @@ class PlanSeeder extends Seeder
             ['slug' => 'pro-weekly'],
             [
                 'name' => 'Pro Weekly',
-                'description' => 'A week of every market, full analysis and a 20-selection slip.',
+                'description' => 'Bir hafta boyunca tüm pazarlar, tam analiz ve 20 seçimlik kupon.',
                 'price' => 5000,
                 'currency' => 'NGN',
                 'billing_period' => 'weekly',
@@ -53,7 +53,7 @@ class PlanSeeder extends Seeder
             ['slug' => 'pro-monthly'],
             [
                 'name' => 'Pro Monthly',
-                'description' => 'Every market and the full desk, billed monthly.',
+                'description' => 'Tüm pazarlar ve tam masa, aylık ücretlendirme.',
                 'price' => 15000,
                 'currency' => 'NGN',
                 'billing_period' => 'monthly',
@@ -73,7 +73,7 @@ class PlanSeeder extends Seeder
             ['slug' => 'pro-yearly'],
             [
                 'name' => 'Pro Yearly',
-                'description' => 'The full desk for a full season, billed once a year.',
+                'description' => 'Tam sezon için tam masa, yıllık ücretlendirme.',
                 'price' => 120000,
                 'currency' => 'NGN',
                 'billing_period' => 'yearly',

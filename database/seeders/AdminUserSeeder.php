@@ -17,7 +17,7 @@ class AdminUserSeeder extends Seeder
         User::firstOrCreate(
             ['email' => env('ADMIN_EMAIL', 'admin@betly.test')],
             [
-                'name' => env('ADMIN_NAME', 'Betly Administrator'),
+                'name' => env('ADMIN_NAME', 'Kuponcu Administrator'),
                 'username' => 'admin',
                 'password' => Hash::make(env('ADMIN_PASSWORD', 'Admin@12345')),
                 'role_id' => $adminRole->id,

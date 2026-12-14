@@ -63,7 +63,7 @@ class PredictionNotificationTest extends TestCase
         $this->assertStringContainsString($kickoff, $html);
         $this->assertStringContainsString('68.5%', $html);
         $this->assertStringContainsString('not guarantees', $html);
-        $this->assertStringContainsString('The Betly team', $html);
+        $this->assertStringContainsString('The Kuponcu team', $html);
     }
 
     public function test_settled_email_reports_the_score_and_result(): void

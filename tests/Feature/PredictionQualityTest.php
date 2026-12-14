@@ -67,8 +67,8 @@ class PredictionQualityTest extends TestCase
 
         $this->get(route('predictions.show', $fixture))
             ->assertOk()
-            ->assertSee('Predictions are being prepared')
-            ->assertSee('Data quality')
+            ->assertSee('Tahminler hazırlanıyor')
+            ->assertSee('Veri kalitesi')
             ->assertSee('data-sample-coverage="0"', false)
             ->assertSee('No published model predictions yet.');
     }

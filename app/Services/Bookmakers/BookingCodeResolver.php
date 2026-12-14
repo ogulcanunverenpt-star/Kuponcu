@@ -39,7 +39,7 @@ class BookingCodeResolver
         if ($slip) {
             return [
                 'found' => true,
-                'source' => 'Betly slip',
+                'source' => 'Kuponcu slip',
                 'message' => null,
                 'selections' => $this->fromSlip($slip),
             ];
@@ -92,7 +92,7 @@ class BookingCodeResolver
             'source' => null,
             'selections' => [],
             'message' => 'No stored slip matches that code. External bookmaker codes can only be decoded '
-                .'through a working lookup endpoint — paste the slip text and Betly will analyse it instead.',
+                .'through a working lookup endpoint — paste the slip text and Kuponcu will analyse it instead.',
         ];
     }
 

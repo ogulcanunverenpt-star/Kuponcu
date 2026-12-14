@@ -48,7 +48,7 @@ class PredictionPublishedNotification extends Notification implements ShouldQueu
             ->line("**Model probability:** {$probability}%".($confidence ? " ({$confidence} confidence)" : ''))
             ->line('Probabilities are estimates from our model, not guarantees. Only stake what you can afford to lose.')
             ->action('View the full analysis', route('predictions.show', $fixture))
-            ->salutation('— The Betly team');
+            ->salutation('— The Kuponcu team');
     }
 
     /**

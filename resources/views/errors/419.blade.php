@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Page expired — Betly')
+@section('title', 'Page expired — Kuponcu')
 
 @section('content')
     <div class="shell flex min-h-[60vh] flex-col items-center justify-center py-20 text-center">

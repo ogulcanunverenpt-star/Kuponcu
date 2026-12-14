@@ -422,10 +422,10 @@ class BillingGatewayTest extends TestCase
         $this->actingAs($user)
             ->get(route('billing.confirm', $monthly))
             ->assertOk()
-            ->assertSee('Switch to Pro Monthly')
-            ->assertSee('ends as soon as this payment is confirmed')
-            ->assertSee('not refunded')
-            ->assertSee('Pay NGN 15,000 and switch');
+            ->assertSee('Pro Monthly planına geç')
+            ->assertSee('bu ödeme onaylanır onaylanmaz sona erer')
+            ->assertSee('iade edilmez')
+            ->assertSee('NGN 15,000 öde ve geç');
     }
 
     public function test_pricing_page_labels_switches_for_active_subscribers(): void
@@ -450,10 +450,10 @@ class BillingGatewayTest extends TestCase
         $this->actingAs($user)
             ->get(route('pricing'))
             ->assertOk()
-            ->assertSee('Current plan')
-            ->assertSee('Downgrade')
-            ->assertSee('Switch to Free at period end')
-            ->assertSee('Changing paid plans takes effect immediately');
+            ->assertSee('Mevcut plan')
+            ->assertSee('Düşür')
+            ->assertSee('Dönem sonunda Ücretsiz plana geç')
+            ->assertSee('Ücretli planlar değiştirildiğinde değişiklik ödemeden hemen sonra geçerli olur');
     }
 
     public function test_plan_switch_cancels_the_previous_gateway_subscription(): void

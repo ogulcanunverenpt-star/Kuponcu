@@ -1,6 +1,6 @@
 self.addEventListener('push', (event) => {
     const data = event.data ? event.data.json() : {};
-    const title = data.title || 'Betly notification';
+    const title = data.title || 'Kuponcu notification';
     const options = {
         body: data.body || '',
         icon: data.icon || '/favicon.ico',

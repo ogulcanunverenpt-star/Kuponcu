@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', $league->name.' fixtures, table & predictions — Betly')
-@section('description', 'Upcoming fixtures, recent results, league standings and available predictions for '.$league->name.'.')
+@section('title', __(':league fixtures, table & predictions — Kuponcu', ['league' => $league->name]))
+@section('description', __('Upcoming fixtures, recent results, league standings and available predictions for :league.', ['league' => $league->name]))
 
 @php
     $leagueImage = $league->logo_url
@@ -26,19 +26,19 @@
         <section class="brand-band rounded-xl p-6">
             <div class="flex flex-wrap items-center gap-4">
                 @if ($league->logo_url)
-                    <img src="{{ $leagueImage }}" alt="{{ $league->name }} logo" class="h-16 w-16 object-contain">
+                    <img src="{{ $leagueImage }}" alt="{{ __(':league logo', ['league' => $league->name]) }}" class="h-16 w-16 object-contain">
                 @endif
                 <div>
-                    <p class="text-[9px] font-bold uppercase tracking-[0.12em] text-[#9ebbaa]">{{ $league->country ?: 'Football' }}@if ($league->season) · {{ $league->season }} season @endif</p>
+                    <p class="text-[9px] font-bold uppercase tracking-[0.12em] text-[#9ebbaa]">{{ $league->country ?: __('Football') }}@if ($league->season) · {{ __(':season season', ['season' => $league->season]) }} @endif</p>
                     <h1 class="mt-1 font-display text-3xl font-bold text-[#f7f5ee]">{{ $league->name }}</h1>
-                    <p class="mt-1 text-[11px] text-[#9ebbaa]">Fixtures, standings and prediction coverage from the current dataset.</p>
+                    <p class="mt-1 text-[11px] text-[#9ebbaa]">{{ __('Fixtures, standings and prediction coverage from the current dataset.') }}</p>
                 </div>
                 @auth
                     <form method="POST" action="{{ route('follows.toggle', ['type' => 'league', 'id' => $league->id]) }}" class="ml-auto">
                         @csrf
                         <button class="{{ $isFollowing ? 'btn-secondary' : 'btn-primary' }} btn-sm">
                             <i data-lucide="{{ $isFollowing ? 'check' : 'bell' }}" class="h-3.5 w-3.5"></i>
-                            {{ $isFollowing ? 'Following' : 'Follow league' }}
+                            {{ $isFollowing ? __('Following') : __('Follow league') }}
                         </button>
                     </form>
                 @endauth
@@ -49,26 +49,26 @@
             <main class="space-y-4">
                 <section class="surface p-4">
                     <div class="flex items-center justify-between">
-                        <h2 class="font-display text-lg font-bold text-slate-100">Upcoming fixtures</h2>
-                        <a href="{{ route('predictions.index', ['league' => $league->id]) }}" class="text-[10px] font-semibold text-[#1d7047]">All predictions</a>
+                        <h2 class="font-display text-lg font-bold text-slate-100">{{ __('Upcoming fixtures') }}</h2>
+                        <a href="{{ route('predictions.index', ['league' => $league->id]) }}" class="text-[10px] font-semibold text-[#1d7047]">{{ __('All predictions') }}</a>
                     </div>
                     <div class="mt-3 grid gap-3 sm:grid-cols-2">
                         @forelse ($upcomingFixtures as $fixture)
                             <x-match-card :fixture="$fixture" />
                         @empty
-                            <x-empty-state class="sm:col-span-2" icon="calendar" title="No upcoming fixtures" description="No upcoming match is published for this league." />
+                            <x-empty-state class="sm:col-span-2" icon="calendar" title="{{ __('No upcoming fixtures') }}" description="{{ __('No upcoming match is published for this league.') }}" />
                         @endforelse
                     </div>
                 </section>
 
                 <section class="surface overflow-hidden">
                     <div class="p-4">
-                        <h2 class="font-display text-lg font-bold text-slate-100">Standings</h2>
+                        <h2 class="font-display text-lg font-bold text-slate-100">{{ __('Standings') }}</h2>
                     </div>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-[10px]">
                             <thead class="bg-[#fafcf9] text-[8px] uppercase tracking-[0.08em] text-slate-500">
-                                <tr><th class="px-4 py-2">Pos</th><th class="px-3 py-2">Team</th><th class="px-3 py-2 text-right">P</th><th class="px-3 py-2 text-right">GD</th><th class="px-4 py-2 text-right">Pts</th></tr>
+                                <tr><th class="px-4 py-2">{{ __('Pos') }}</th><th class="px-3 py-2">{{ __('Team') }}</th><th class="px-3 py-2 text-right">{{ __('P') }}</th><th class="px-3 py-2 text-right">{{ __('GD') }}</th><th class="px-4 py-2 text-right">{{ __('Pts') }}</th></tr>
                             </thead>
                             <tbody class="divide-y divide-[#edf0eb]">
                                 @forelse ($league->standings as $standing)
@@ -80,7 +80,7 @@
                                         <td class="px-4 py-2 text-right font-bold text-slate-200">{{ $standing->points }}</td>
                                     </tr>
                                 @empty
-                                    <tr><td colspan="5" class="px-4 py-8 text-center text-slate-500">No standings available.</td></tr>
+                                    <tr><td colspan="5" class="px-4 py-8 text-center text-slate-500">{{ __('No standings available.') }}</td></tr>
                                 @endforelse
                             </tbody>
                         </table>
@@ -88,7 +88,7 @@
                 </section>
 
                 <section class="surface p-4">
-                    <h2 class="font-display text-lg font-bold text-slate-100">Recent predictions</h2>
+                    <h2 class="font-display text-lg font-bold text-slate-100">{{ __('Recent predictions') }}</h2>
                     <div class="mt-3 divide-y divide-[#edf0eb]">
                         @forelse ($recentPredictions as $prediction)
                             <a href="{{ route('predictions.show', $prediction->fixture) }}" class="flex items-center justify-between gap-3 py-3">
@@ -99,7 +99,7 @@
                                 <span class="shrink-0 font-mono text-[12px] font-bold text-[#1d7047]">{{ number_format((float) $prediction->probability, 1) }}%</span>
                             </a>
                         @empty
-                            <p class="py-5 text-center text-[10px] text-slate-500">No publicly available recent predictions.</p>
+                            <p class="py-5 text-center text-[10px] text-slate-500">{{ __('No publicly available recent predictions.') }}</p>
                         @endforelse
                     </div>
                 </section>
@@ -107,7 +107,7 @@
 
             <aside class="space-y-4">
                 <section class="surface p-4">
-                    <h2 class="font-display text-base font-bold text-slate-100">Team form</h2>
+                    <h2 class="font-display text-base font-bold text-slate-100">{{ __('Team form') }}</h2>
                     <div class="mt-3 space-y-3">
                         @forelse ($recentForm as $entries)
                             <div>
@@ -119,13 +119,13 @@
                                 </div>
                             </div>
                         @empty
-                            <p class="text-[10px] text-slate-500">No recent form entries.</p>
+                            <p class="text-[10px] text-slate-500">{{ __('No recent form entries.') }}</p>
                         @endforelse
                     </div>
                 </section>
 
                 <section class="surface p-4">
-                    <h2 class="font-display text-base font-bold text-slate-100">Recent results</h2>
+                    <h2 class="font-display text-base font-bold text-slate-100">{{ __('Recent results') }}</h2>
                     <div class="mt-3 divide-y divide-[#edf0eb]">
                         @forelse ($recentFixtures as $fixture)
                             <div class="flex items-center gap-2 py-2 text-[9px]">
@@ -134,7 +134,7 @@
                                 <span class="font-bold text-slate-200">{{ $fixture->scoreline() }}</span>
                             </div>
                         @empty
-                            <p class="py-4 text-center text-[10px] text-slate-500">No recent results.</p>
+                            <p class="py-4 text-center text-[10px] text-slate-500">{{ __('No recent results.') }}</p>
                         @endforelse
                     </div>
                 </section>

@@ -22,7 +22,7 @@ class PasswordResetLinkController extends Controller
         $status = Password::sendResetLink($request->only('email'));
 
         return $status === Password::RESET_LINK_SENT
-            ? back()->with('success', 'A password reset link has been sent to your email.')
+            ? back()->with('success', __('A password reset link has been sent to your email.'))
             : back()->withInput($request->only('email'))->withErrors(['email' => __($status)]);
     }
 }

@@ -16,7 +16,7 @@ class TwoFactorAuthenticationService
 
     public function generateOtpAuthUri(string $email, string $secret, ?string $issuer = null): string
     {
-        $issuer ??= (string) config('app.name', 'Betly');
+        $issuer ??= (string) config('app.name', 'Kuponcu');
         $label = rawurlencode($issuer.':'.$email);
 
         return sprintf(

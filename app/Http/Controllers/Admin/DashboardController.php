@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\CouponStatus;
+use App\Enums\CouponType;
 use App\Http\Controllers\Controller;
 use App\Models\BettingSlip;
+use App\Models\Coupon;
 use App\Models\Fixture;
 use App\Models\Prediction;
 use App\Models\SportsApiLog;
@@ -20,6 +23,10 @@ class DashboardController extends Controller
 
         return view('admin.dashboard', [
             'overview' => $analytics->overview(),
+            'pendingCoupons' => Coupon::query()
+                ->where('type', CouponType::Manual->value)
+                ->where('status', CouponStatus::Pending->value)
+                ->count(),
             'counts' => [
                 'users' => User::count(),
                 'fixtures' => Fixture::count(),

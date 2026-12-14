@@ -41,11 +41,11 @@ class TwoFactorController extends Controller
         $user = $request->user();
 
         if (! Hash::check($validated['current_password'], $user->password)) {
-            throw ValidationException::withMessages(['current_password' => 'The password is incorrect.']);
+            throw ValidationException::withMessages(['current_password' => __('The password is incorrect.')]);
         }
 
         if (! $user->two_factor_secret || ! $twoFactor->verifyCode($user->two_factor_secret, $validated['code'])) {
-            throw ValidationException::withMessages(['code' => 'The authentication code is invalid.']);
+            throw ValidationException::withMessages(['code' => __('The authentication code is invalid.')]);
         }
 
         $recoveryCodes = $twoFactor->generateRecoveryCodes();
@@ -61,7 +61,7 @@ class TwoFactorController extends Controller
         }
 
         return back()
-            ->with('success', 'Two-factor authentication is enabled. Store your recovery codes somewhere safe.')
+            ->with('success', __('Two-factor authentication is enabled. Store your recovery codes somewhere safe.'))
             ->with('two_factor_recovery_codes', $recoveryCodes);
     }
 
@@ -71,7 +71,7 @@ class TwoFactorController extends Controller
         $user = $request->user();
 
         if (! Hash::check($validated['current_password'], $user->password)) {
-            throw ValidationException::withMessages(['current_password' => 'The password is incorrect.']);
+            throw ValidationException::withMessages(['current_password' => __('The password is incorrect.')]);
         }
 
         $user->forceFill([
@@ -86,7 +86,7 @@ class TwoFactorController extends Controller
             return response()->json(['enabled' => false]);
         }
 
-        return back()->with('success', 'Two-factor authentication is disabled.');
+        return back()->with('success', __('Two-factor authentication is disabled.'));
     }
 
     private function audit(Request $request, string $action): void

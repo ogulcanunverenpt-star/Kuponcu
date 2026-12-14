@@ -50,14 +50,14 @@ class NotificationController extends Controller
             ->firstOrFail()
             ->markAsRead();
 
-        return back()->with('success', 'Notification marked as read.');
+        return back()->with('success', __('Notification marked as read.'));
     }
 
     public function markAllRead(Request $request): RedirectResponse
     {
         $request->user()->unreadNotifications()->update(['read_at' => now()]);
 
-        return back()->with('success', 'All notifications marked as read.');
+        return back()->with('success', __('All notifications marked as read.'));
     }
 
     public function destroy(Request $request, string $notification): RedirectResponse
@@ -68,7 +68,7 @@ class NotificationController extends Controller
             ->firstOrFail()
             ->delete();
 
-        return back()->with('success', 'Notification deleted.');
+        return back()->with('success', __('Notification deleted.'));
     }
 
     public function destroyRead(Request $request): RedirectResponse
@@ -78,6 +78,8 @@ class NotificationController extends Controller
             ->whereNotNull('read_at')
             ->delete();
 
-        return back()->with('success', $deleted.' read notification'.($deleted === 1 ? '' : 's').' cleared.');
+        return back()->with('success', $deleted === 1
+            ? __(':count read notification cleared.', ['count' => $deleted])
+            : __(':count read notifications cleared.', ['count' => $deleted]));
     }
 }

@@ -93,7 +93,7 @@
             </div>
 
             <div class="mt-4 rounded-lg border border-amber-400/15 bg-amber-400/[0.05] p-3 text-[10px] leading-relaxed text-amber-100/80">
-                If direct booking is enabled without complete credentials, Betly still falls back to manual transfer. It will never show an unconfirmed code.
+                If direct booking is enabled without complete credentials, Kuponcu still falls back to manual transfer. It will never show an unconfirmed code.
             </div>
 
             <div class="mt-6 flex justify-end gap-2">

@@ -20,7 +20,7 @@ class BookmakerSeeder extends Seeder
                 'is_enabled' => true,
                 'supports_direct_booking' => false,
                 'configuration' => [
-                    'manual_instructions' => 'Betly can create a real SportyBet code for 1X2, Double Chance, Draw No Bet, Both Teams To Score and the 0.5 to 3.5 goal lines. '
+                    'manual_instructions' => 'Kuponcu can create a real SportyBet code for 1X2, Double Chance, Draw No Bet, Both Teams To Score and the 0.5 to 3.5 goal lines. '
                         .'For any other market, add the selection in SportyBet and use its Share slip option.',
                 ],
             ],
@@ -37,7 +37,7 @@ class BookmakerSeeder extends Seeder
                 'is_enabled' => true,
                 'supports_direct_booking' => true,
                 'configuration' => [
-                    'manual_instructions' => 'Betly creates a real Bet9ja booking code when Bet9ja lists every selection. If a match is missing, copy the remaining selections into Bet9ja manually.',
+                    'manual_instructions' => 'Kuponcu creates a real Bet9ja booking code when Bet9ja lists every selection. If a match is missing, copy the remaining selections into Bet9ja manually.',
                 ],
             ],
         );
@@ -53,7 +53,7 @@ class BookmakerSeeder extends Seeder
                 'is_enabled' => true,
                 'supports_direct_booking' => false,
                 'configuration' => [
-                    'manual_instructions' => 'Betly can create a real BetKing code for 1X2, Double Chance, Draw No Bet, Both Teams To Score and the 0.5 to 3.5 goal lines. '
+                    'manual_instructions' => 'Kuponcu can create a real BetKing code for 1X2, Double Chance, Draw No Bet, Both Teams To Score and the 0.5 to 3.5 goal lines. '
                         .'For any other market, add the selection in the BetKing app and use its share/save option.',
                 ],
             ],

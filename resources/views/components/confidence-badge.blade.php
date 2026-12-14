@@ -8,5 +8,5 @@
 
 <span {{ $attributes->merge(['class' => 'badge '.$confidence->badgeClasses()]) }}>
     <span class="h-1.5 w-1.5 rounded-full bg-current"></span>
-    {{ $confidence->label() }} confidence
+    {{ __(':level confidence', ['level' => $confidence->label()]) }}
 </span>

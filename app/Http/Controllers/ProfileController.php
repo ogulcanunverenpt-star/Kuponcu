@@ -40,10 +40,10 @@ class ProfileController extends Controller
         if ($emailChanged) {
             $user->sendEmailVerificationNotification();
 
-            return back()->with('success', 'Profile updated. Verify your new email address using the link we sent.');
+            return back()->with('success', __('Profile updated. Verify your new email address using the link we sent.'));
         }
 
-        return back()->with('success', 'Profile updated.');
+        return back()->with('success', __('Profile updated.'));
     }
 
     public function updatePassword(Request $request): RedirectResponse
@@ -55,6 +55,6 @@ class ProfileController extends Controller
 
         $request->user()->update(['password' => Hash::make($validated['password'])]);
 
-        return back()->with('success', 'Password changed successfully.');
+        return back()->with('success', __('Password changed successfully.'));
     }
 }

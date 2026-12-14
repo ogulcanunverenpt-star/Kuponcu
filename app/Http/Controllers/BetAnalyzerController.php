@@ -51,7 +51,7 @@ class BetAnalyzerController extends Controller
 
         if (! $analyzerAccess['allowed']) {
             if ($analyzerAccess['reason'] === 'sign_in') {
-                return redirect()->route('login')->with('error', 'Sign in to start your 3-day Analyzer trial.');
+                return redirect()->route('login')->with('error', __('Sign in to start your 3-day Analyzer trial.'));
             }
 
             return view('analyzer.index', $this->viewData($user, $access, [
@@ -91,7 +91,7 @@ class BetAnalyzerController extends Controller
         if ($rows->isEmpty()) {
             return back()
                 ->withInput()
-                ->with('error', 'We found the games but could not match them to the current model dataset. Try another code or paste the slip text.');
+                ->with('error', __('We found the games but could not match them to the current model dataset. Try another code or paste the slip text.'));
         }
 
         return view('analyzer.index', $this->viewData($user, $access, [
@@ -127,10 +127,10 @@ class BetAnalyzerController extends Controller
     private function analyzerLockMessage(array $analyzerAccess): string
     {
         return match ($analyzerAccess['reason'] ?? null) {
-            'verify_email' => 'Verify your email address to start your 3-day Analyzer trial.',
-            'trial_expired' => 'Your 3-day Analyzer trial has ended. Upgrade to Pro to keep analysing booking codes.',
-            'sign_in' => 'Sign in to start your 3-day Analyzer trial.',
-            default => 'The Analyzer is available on Pro.',
+            'verify_email' => __('Verify your email address to start your 3-day Analyzer trial.'),
+            'trial_expired' => __('Your 3-day Analyzer trial has ended. Upgrade to Pro to keep analysing booking codes.'),
+            'sign_in' => __('Sign in to start your 3-day Analyzer trial.'),
+            default => __('The Analyzer is available on Pro.'),
         };
     }
 

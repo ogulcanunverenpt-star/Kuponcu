@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Predictions — Betly')
-@section('description', 'All upcoming football predictions with model probabilities and confidence.')
+@section('title', __('Predictions').' — Kuponcu')
+@section('description', __('All upcoming football predictions with model probabilities and confidence.'))
 
 @php $freeMarkets = config('plans.free_markets', []); @endphp
 
@@ -10,18 +10,18 @@
         <div class="flex flex-wrap items-center justify-between gap-4 brand-band rounded-xl px-5 py-4">
             <div>
                 <div class="flex items-center gap-2 text-[9px] font-bold uppercase tracking-[0.12em] text-[#9ebbaa]">
-                    <span>All upcoming fixtures</span>
+                    <span>{{ __('All upcoming fixtures') }}</span>
                     <span class="h-3 w-px bg-white/15"></span>
-                    <span>{{ number_format($fixtures->total()) }} matches</span>
+                    <span>{{ __(':count matches', ['count' => number_format($fixtures->total())]) }}</span>
                 </div>
-                <h1 class="mt-1 font-display text-[26px] font-bold tracking-[-0.03em] text-[#f7f5ee]">Predictions</h1>
+                <h1 class="mt-1 font-display text-[26px] font-bold tracking-[-0.03em] text-[#f7f5ee]">{{ __('Predictions') }}</h1>
             </div>
             <div class="flex items-center gap-2">
                 <a href="{{ route('live.index') }}" class="inline-flex items-center gap-1.5 rounded-lg border border-rose-400/30 px-3 py-1.5 text-[10px] font-semibold text-rose-200 hover:bg-rose-500/10">
-                    <span class="h-1.5 w-1.5 rounded-full bg-rose-400"></span> Live scores
+                    <span class="h-1.5 w-1.5 rounded-full bg-rose-400"></span> {{ __('Live scores') }}
                 </a>
                 <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 rounded-lg border border-white/20 px-3 py-1.5 text-[10px] font-semibold text-[#d7e8dc] hover:bg-white/10">
-                    <i data-lucide="arrow-left" class="h-3 w-3"></i> Prediction desk
+                    <i data-lucide="arrow-left" class="h-3 w-3"></i> {{ __('Prediction desk') }}
                 </a>
             </div>
         </div>
@@ -31,52 +31,52 @@
 
         <form method="GET" action="{{ route('predictions.index') }}" data-ajax="true" class="surface mt-3 grid gap-2 p-3 sm:grid-cols-2 lg:grid-cols-12">
             <div class="lg:col-span-4">
-                <label class="label" for="q">Search</label>
+                <label class="label" for="q">{{ __('Search') }}</label>
                 <div class="relative">
                     <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500"></i>
-                    <input id="q" type="search" name="q" value="{{ $filters['q'] ?? '' }}" placeholder="Team or league" class="input h-9 pl-9 text-xs">
+                    <input id="q" type="search" name="q" value="{{ $filters['q'] ?? '' }}" placeholder="{{ __('Team or league') }}" class="input h-9 pl-9 text-xs">
                 </div>
             </div>
             <div class="lg:col-span-2">
-                <label class="label" for="league">League</label>
+                <label class="label" for="league">{{ __('League') }}</label>
                 <select id="league" name="league" class="select h-9 text-xs">
-                    <option value="">All leagues</option>
+                    <option value="">{{ __('All leagues') }}</option>
                     @foreach ($leagues as $league)
                         <option value="{{ $league->id }}" @selected((string) ($filters['league'] ?? '') === (string) $league->id)>{{ $league->filterLabel() }} ({{ $league->matches_count }})</option>
                     @endforeach
                 </select>
             </div>
             <div class="lg:col-span-2">
-                <label class="label" for="date">Date</label>
+                <label class="label" for="date">{{ __('Date') }}</label>
                 <select id="date" name="date" class="select h-9 text-xs">
-                    <option value="">All dates</option>
-                    @foreach (['today' => 'Today', 'tomorrow' => 'Tomorrow', 'weekend' => 'Weekend'] as $value => $label)
+                    <option value="">{{ __('All dates') }}</option>
+                    @foreach (['today' => __('Today'), 'tomorrow' => __('Tomorrow'), 'weekend' => __('Weekend')] as $value => $label)
                         <option value="{{ $value }}" @selected(($filters['date'] ?? '') === $value)>{{ $label }}</option>
                     @endforeach
                 </select>
             </div>
             <div class="lg:col-span-2">
-                <label class="label" for="market">Market</label>
+                <label class="label" for="market">{{ __('Market') }}</label>
                 <select id="market" name="market" class="select h-9 text-xs">
-                    <option value="">All markets</option>
+                    <option value="">{{ __('All markets') }}</option>
                     @foreach ($markets as $market)
                         <option value="{{ $market->code }}" @selected(($filters['market'] ?? '') === $market->code)>{{ $market->name }}</option>
                     @endforeach
                 </select>
             </div>
             <div class="lg:col-span-1">
-                <label class="label" for="confidence">Confidence</label>
+                <label class="label" for="confidence">{{ __('Confidence') }}</label>
                 <select id="confidence" name="confidence" class="select h-9 text-xs">
-                    <option value="">Any</option>
-                    @foreach (['high' => 'High', 'medium' => 'Medium', 'low' => 'Low'] as $value => $label)
+                    <option value="">{{ __('Any') }}</option>
+                    @foreach (['high' => __('High'), 'medium' => __('Medium'), 'low' => __('Low')] as $value => $label)
                         <option value="{{ $value }}" @selected(($filters['confidence'] ?? '') === $value)>{{ $label }}</option>
                     @endforeach
                 </select>
             </div>
             <div class="flex items-end gap-1.5 lg:col-span-1">
-                <button type="submit" class="btn-primary h-9 flex-1 px-2" aria-label="Apply filters"><i data-lucide="filter" class="h-3.5 w-3.5"></i></button>
+                <button type="submit" class="btn-primary h-9 flex-1 px-2" aria-label="{{ __('Apply filters') }}"><i data-lucide="filter" class="h-3.5 w-3.5"></i></button>
                 @if (array_filter($filters))
-                    <a href="{{ route('predictions.index') }}" class="grid h-9 w-9 place-items-center rounded-lg border border-[#dedacf] text-slate-500 hover:border-[#c9c4b7] hover:text-slate-200" aria-label="Clear filters"><i data-lucide="x" class="h-3.5 w-3.5"></i></a>
+                    <a href="{{ route('predictions.index') }}" class="grid h-9 w-9 place-items-center rounded-lg border border-[#dedacf] text-slate-500 hover:border-[#c9c4b7] hover:text-slate-200" aria-label="{{ __('Clear filters') }}"><i data-lucide="x" class="h-3.5 w-3.5"></i></a>
                 @endif
             </div>
         </form>
@@ -85,11 +85,11 @@
         @if ($fixtures->isNotEmpty())
             <div class="surface mt-3 overflow-hidden">
                 <div class="hidden grid-cols-[110px_minmax(0,1.25fr)_minmax(0,0.9fr)_110px_140px] gap-3 border-b border-[#e8ece7] bg-[#fafcf9] px-4 py-2.5 text-[8px] font-bold uppercase tracking-[0.1em] text-slate-500 md:grid">
-                    <span>Kick-off</span>
-                    <span>Match</span>
-                    <span>{{ $marketFilterName ?? 'Model pick' }}</span>
-                    <span class="text-right">Probability</span>
-                    <span class="text-right">Actions</span>
+                    <span>{{ __('Kick-off') }}</span>
+                    <span>{{ __('Match') }}</span>
+                    <span>{{ $marketFilterName ?? __('Model pick') }}</span>
+                    <span class="text-right">{{ __('Probability') }}</span>
+                    <span class="text-right">{{ __('Actions') }}</span>
                 </div>
 
                 <div class="divide-y divide-[#edf0eb]">
@@ -114,7 +114,7 @@
                                     <x-team-crest :team="$fixture->awayTeam" size="xs" />
                                 </div>
                                 <div class="min-w-0">
-                                    <p class="truncate text-[12px] font-semibold text-slate-200">{{ $fixture->homeTeam->name }} <span class="font-normal text-slate-500">vs</span> {{ $fixture->awayTeam->name }}</p>
+                                    <p class="truncate text-[12px] font-semibold text-slate-200">{{ $fixture->homeTeam->name }} <span class="font-normal text-slate-500">{{ __('vs') }}</span> {{ $fixture->awayTeam->name }}</p>
                                     <p class="mt-0.5 text-[9px] text-slate-500">@if($fixture->venue) {{ $fixture->venue }} @else {{ $fixture->league->name }} @endif</p>
                                 </div>
                             </div>
@@ -125,10 +125,10 @@
                                     <p class="truncate text-[9px] text-slate-500">{{ $pick->market->name }}</p>
                                     @include('partials.prediction-quality', ['quality' => $qualityByFixture[$fixture->id], 'compact' => true])
                                 @elseif ($fixture->has_premium_pick ?? false)
-                                    <p class="text-[10px] font-semibold text-[#1d7047]">Premium pick available</p>
-                                    <p class="text-[9px] text-slate-500">Unlock Pro to see the model's call.</p>
+                                    <p class="text-[10px] font-semibold text-[#1d7047]">{{ __('Premium pick available') }}</p>
+                                    <p class="text-[9px] text-slate-500">{{ __('Unlock Pro to see the model\'s call.') }}</p>
                                 @else
-                                    <p class="text-[10px] text-slate-500">Analysis pending</p>
+                                    <p class="text-[10px] text-slate-500">{{ __('Analysis pending') }}</p>
                                 @endif
                             </div>
 
@@ -145,26 +145,26 @@
                             </div>
 
                             <div class="prediction-row-actions flex items-center justify-between gap-2 md:justify-end">
-                                <a href="{{ route('predictions.show', $fixture) }}" class="text-[10px] font-semibold text-[#1d7047] hover:underline">View</a>
+                                <a href="{{ route('predictions.show', $fixture) }}" class="text-[10px] font-semibold text-[#1d7047] hover:underline">{{ __('View') }}</a>
                                 @if ($pick && $fixture->isPredictionOpen())
                                     @if (! $accountHasPremium && ! in_array($pick->market->code, $freeMarkets, true))
-                                        <a href="{{ route('pricing') }}" class="inline-flex items-center gap-1 rounded-md border border-[#d9ded7] bg-[#f7f7f2] px-2 py-1 text-[8px] font-bold uppercase tracking-[0.04em] text-[#1d7047]" title="Unlock this market">
+                                        <a href="{{ route('pricing') }}" class="inline-flex items-center gap-1 rounded-md border border-[#d9ded7] bg-[#f7f7f2] px-2 py-1 text-[8px] font-bold uppercase tracking-[0.04em] text-[#1d7047]" title="{{ __('Unlock this market') }}">
                                             <i data-lucide="lock" class="h-2.5 w-2.5"></i> Pro
                                         </a>
                                     @elseif (in_array($pick->id, $slipIds ?? [], true))
-                                        <span class="inline-flex items-center gap-1 rounded-md border border-[#cfe0d4] bg-[#edf4ee] px-2 py-1 text-[8px] font-bold uppercase tracking-[0.04em] text-[#1d7047]" title="{{ $pick->outcome_label }} is in your slip">
-                                            <i data-lucide="check" class="h-2.5 w-2.5"></i> Added
+                                        <span class="inline-flex items-center gap-1 rounded-md border border-[#cfe0d4] bg-[#edf4ee] px-2 py-1 text-[8px] font-bold uppercase tracking-[0.04em] text-[#1d7047]" title="{{ __(':selection is in your slip', ['selection' => $pick->outcome_label]) }}">
+                                            <i data-lucide="check" class="h-2.5 w-2.5"></i> {{ __('Added') }}
                                         </span>
                                     @else
                                         <form method="POST" action="{{ route('builder.add', $pick) }}" data-builder-add>
                                             @csrf
-                                            <button type="submit" class="inline-flex items-center gap-1 rounded-md border border-[#cfe0d4] bg-[#f5faf6] px-2 py-1 text-[8px] font-bold uppercase tracking-[0.04em] text-[#1d7047] transition hover:border-[#1f7a4d] hover:bg-[#e9f3ec]" title="Add {{ $pick->outcome_label }} to slip">
-                                                <i data-lucide="plus" class="h-2.5 w-2.5"></i> Add
+                                            <button type="submit" class="inline-flex items-center gap-1 rounded-md border border-[#cfe0d4] bg-[#f5faf6] px-2 py-1 text-[8px] font-bold uppercase tracking-[0.04em] text-[#1d7047] transition hover:border-[#1f7a4d] hover:bg-[#e9f3ec]" title="{{ __('Add :selection to slip', ['selection' => $pick->outcome_label]) }}">
+                                                <i data-lucide="plus" class="h-2.5 w-2.5"></i> {{ __('Add') }}
                                             </button>
                                         </form>
                                     @endif
                                 @elseif (($fixture->has_premium_pick ?? false) && $fixture->isPredictionOpen())
-                                    <a href="{{ route('pricing') }}" class="inline-flex items-center gap-1 rounded-md border border-[#d9ded7] bg-[#f7f7f2] px-2 py-1 text-[8px] font-bold uppercase tracking-[0.04em] text-[#1d7047]" title="Unlock this market">
+                                    <a href="{{ route('pricing') }}" class="inline-flex items-center gap-1 rounded-md border border-[#d9ded7] bg-[#f7f7f2] px-2 py-1 text-[8px] font-bold uppercase tracking-[0.04em] text-[#1d7047]" title="{{ __('Unlock this market') }}">
                                         <i data-lucide="lock" class="h-2.5 w-2.5"></i> Pro
                                     </a>
                                 @endif
@@ -176,7 +176,7 @@
 
             {{ $fixtures->links() }}
         @else
-            <x-empty-state class="mt-3" icon="search" title="No predictions match those filters" description="Try a wider date window, another league or clearing the market filter." action-label="Clear filters" :action-url="route('predictions.index')" />
+            <x-empty-state class="mt-3" icon="search" title="{{ __('No predictions match those filters') }}" description="{{ __('Try a wider date window, another league or clearing the market filter.') }}" action-label="{{ __('Clear filters') }}" :action-url="route('predictions.index')" />
         @endif
     </div>
 @endsection

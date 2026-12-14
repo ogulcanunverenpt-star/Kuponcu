@@ -169,26 +169,26 @@ class BuilderController extends Controller
         };
 
         if ($prediction->isLocked() || ! $prediction->fixture->isPredictionOpen() || ! $prediction->market->is_active) {
-            return $fail('That prediction is no longer open.');
+            return $fail(__('That prediction is no longer open.'));
         }
 
         if (! $this->access->canAccessMarket($prediction->market->code, $request->user())) {
             if ($wantsJson) {
                 return response()->json([
                     'ok' => false,
-                    'message' => 'That market is part of Pro access. Choose a plan to unlock it.',
+                    'message' => __('That market is part of Pro access. Choose a plan to unlock it.'),
                     'upgrade' => true,
                     'pricing_url' => route('pricing'),
                 ], 403);
             }
 
-            return redirect()->route('pricing')->with('error', 'That market is part of Pro access. Choose a plan to unlock it.');
+            return redirect()->route('pricing')->with('error', __('That market is part of Pro access. Choose a plan to unlock it.'));
         }
 
         $ids = $this->selectedIds();
 
         if (count($ids) >= $this->access->maxBuilderSelections($request->user())) {
-            $message = 'Your current plan allows '.$this->access->maxBuilderSelections($request->user()).' selections. Upgrade for up to 20.';
+            $message = __('Your current plan allows :count selections. Upgrade for up to 20.', ['count' => $this->access->maxBuilderSelections($request->user())]);
 
             if ($wantsJson) {
                 return response()->json([
@@ -208,16 +208,16 @@ class BuilderController extends Controller
                     'ok' => true,
                     'already' => true,
                     'count' => count($ids),
-                    'message' => 'That prediction is already in your builder.',
+                    'message' => __('That prediction is already in your builder.'),
                 ]);
             }
 
-            return back()->with('info', 'That prediction is already in your builder.');
+            return back()->with('info', __('That prediction is already in your builder.'));
         }
 
         $predictions = $this->selectedPredictions($ids);
         if ($predictions->contains(fn (Prediction $selected): bool => $selected->fixture_id === $prediction->fixture_id)) {
-            return $fail('A bookmaker slip can only contain one selection from each match. Remove the existing selection first.');
+            return $fail(__('A bookmaker slip can only contain one selection from each match. Remove the existing selection first.'));
         }
 
         $ids[] = $prediction->id;
@@ -227,11 +227,11 @@ class BuilderController extends Controller
             return response()->json([
                 'ok' => true,
                 'count' => count($ids),
-                'message' => 'Added to your prediction builder.',
+                'message' => __('Added to your prediction builder.'),
             ]);
         }
 
-        return back()->with('success', 'Added to your prediction builder.');
+        return back()->with('success', __('Added to your prediction builder.'));
     }
 
     public function remove(Prediction $prediction): RedirectResponse
@@ -239,14 +239,14 @@ class BuilderController extends Controller
         $ids = array_values(array_filter($this->selectedIds(), fn (int $id): bool => $id !== $prediction->id));
         Session::put(self::SESSION_KEY, $ids);
 
-        return back()->with('success', 'Selection removed.');
+        return back()->with('success', __('Selection removed.'));
     }
 
     public function clear(): RedirectResponse
     {
         Session::forget(self::SESSION_KEY);
 
-        return back()->with('success', 'Builder cleared.');
+        return back()->with('success', __('Builder cleared.'));
     }
 
     public function store(Request $request, BettingSlipService $slips): RedirectResponse
@@ -258,7 +258,7 @@ class BuilderController extends Controller
         $ids = $this->selectedIds();
 
         if ($ids === []) {
-            throw ValidationException::withMessages(['selections' => 'Add at least one prediction before generating a slip.']);
+            throw ValidationException::withMessages(['selections' => __('Add at least one prediction before generating a slip.')]);
         }
 
         $slip = $slips->create($request->user(), $validated['bookmaker'], $ids);
@@ -272,7 +272,7 @@ class BuilderController extends Controller
         Session::forget(self::SESSION_KEY);
 
         return redirect()->route('slips.show', $slip->share_token)
-            ->with('success', 'Betting slip created. Review your selections and generate a bookmaker code.');
+            ->with('success', __('Betting slip created. Review your selections and generate a bookmaker code.'));
     }
 
     /**

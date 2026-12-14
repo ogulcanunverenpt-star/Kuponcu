@@ -41,7 +41,7 @@ class BettingSlipWorkflowTest extends TestCase
             ->assertOk()
             ->assertJsonPath('ok', true)
             ->assertJsonPath('count', 1)
-            ->assertJsonPath('message', 'Added to your prediction builder.');
+            ->assertJsonPath('message', 'Tahmin oluşturucuna eklendi.');
 
         $this->postJson(route('builder.add', $prediction))
             ->assertOk()
@@ -71,7 +71,7 @@ class BettingSlipWorkflowTest extends TestCase
         $this->postJson(route('builder.add', $prediction))
             ->assertStatus(422)
             ->assertJsonPath('ok', false)
-            ->assertJsonPath('message', 'That prediction is no longer open.');
+            ->assertJsonPath('message', 'Bu tahmin artık açık değil.');
     }
 
     public function test_a_started_match_cannot_enter_the_builder_or_a_slip(): void
@@ -134,10 +134,10 @@ class BettingSlipWorkflowTest extends TestCase
 
         $this->actingAs($user)->get(route('builder.index'))
             ->assertOk()
-            ->assertSee('Not available for this slip')
-            ->assertSee('Not available for this slip')
+            ->assertSee('Bu kupon için kullanılamıyor')
+            ->assertSee('Bu kupon için kullanılamıyor')
             ->assertSee('Total Goals 0.5')
-            ->assertDontSee('Create SportyBet slip');
+            ->assertDontSee('SportyBet kuponu oluştur');
     }
 
     public function test_the_builder_routes_a_line_to_the_books_that_price_it(): void
@@ -175,12 +175,12 @@ class BettingSlipWorkflowTest extends TestCase
 
         $this->actingAs($user)->get(route('builder.index'))
             ->assertOk()
-            ->assertSee('Not available for this slip')
+            ->assertSee('Bu kupon için kullanılamıyor')
             ->assertSee('Macará vs Aucas — Total Goals 0.5')
-            ->assertSee('Create BetKing slip')
+            ->assertSee('BetKing kuponu oluştur')
             // SportyBet has no 0.5 line and Bet9ja does not cover this match.
-            ->assertDontSee('Create Bet9ja slip')
-            ->assertDontSee('Create SportyBet slip');
+            ->assertDontSee('Bet9ja kuponu oluştur')
+            ->assertDontSee('SportyBet kuponu oluştur');
     }
 
     public function test_a_guest_can_build_a_slip_and_receives_an_honest_manual_fallback(): void
@@ -211,8 +211,8 @@ class BettingSlipWorkflowTest extends TestCase
 
         $this->get(route('slips.show', $slip->share_token))
             ->assertOk()
-            ->assertSee('Bookmaker codes are a Pro feature')
-            ->assertSee('How to transfer manually');
+            ->assertSee('Bahis şirketi kodları bir Pro özelliğidir')
+            ->assertSee('Manuel aktarım nasıl yapılır');
 
         $this->post(route('slips.generate', $slip->share_token))->assertRedirect();
 
@@ -223,8 +223,8 @@ class BettingSlipWorkflowTest extends TestCase
 
         $this->get(route('slips.show', $slip->share_token))
             ->assertOk()
-            ->assertSee('Bookmaker codes are a Pro feature')
-            ->assertSee('How to transfer manually');
+            ->assertSee('Bahis şirketi kodları bir Pro özelliğidir')
+            ->assertSee('Manuel aktarım nasıl yapılır');
 
         $this->get(route('slips.selections', $slip->share_token))
             ->assertOk()

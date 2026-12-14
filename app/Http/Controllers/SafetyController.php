@@ -37,7 +37,7 @@ class SafetyController extends Controller
             'risk_acknowledged_at' => $request->user()->risk_acknowledged_at?->toISOString(),
         ]);
 
-        return back()->with('success', 'Your responsible-play preferences have been updated.');
+        return back()->with('success', __('Your responsible-play preferences have been updated.'));
     }
 
     public function selfExclude(Request $request): RedirectResponse
@@ -67,7 +67,7 @@ class SafetyController extends Controller
             'duration' => $validated['duration'],
         ]);
 
-        return back()->with('success', 'Self-exclusion is active until '.$until->toDayDateTimeString().'.');
+        return back()->with('success', __('Self-exclusion is active until :date.', ['date' => $until->toDayDateTimeString()]));
     }
 
     public function deactivateSelfExclusion(Request $request): RedirectResponse
@@ -76,16 +76,16 @@ class SafetyController extends Controller
         $user = $request->user();
 
         if (! Hash::check($validated['current_password'], $user->password)) {
-            throw ValidationException::withMessages(['current_password' => 'The password is incorrect.']);
+            throw ValidationException::withMessages(['current_password' => __('The password is incorrect.')]);
         }
 
         if (! $user->isSelfExcluded()) {
-            throw ValidationException::withMessages(['self_exclusion' => 'There is no active self-exclusion to end.']);
+            throw ValidationException::withMessages(['self_exclusion' => __('There is no active self-exclusion to end.')]);
         }
 
         if ($user->self_excluded_until->gt(now()->addYears(99))) {
             throw ValidationException::withMessages([
-                'self_exclusion' => 'Permanent self-exclusion cannot be deactivated.',
+                'self_exclusion' => __('Permanent self-exclusion cannot be deactivated.'),
             ]);
         }
 
@@ -97,7 +97,7 @@ class SafetyController extends Controller
             'self_excluded_until' => $user->self_excluded_until?->toISOString(),
         ]);
 
-        return back()->with('success', 'Your temporary self-exclusion has ended.');
+        return back()->with('success', __('Your temporary self-exclusion has ended.'));
     }
 
     /**

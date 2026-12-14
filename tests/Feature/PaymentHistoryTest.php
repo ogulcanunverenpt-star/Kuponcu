@@ -36,7 +36,7 @@ class PaymentHistoryTest extends TestCase
         $this->actingAs($user)
             ->get(route('dashboard.transactions', ['highlight' => $paid->reference]))
             ->assertOk()
-            ->assertSee('Payment confirmed')
+            ->assertSee('Ödeme onaylandı')
             ->assertSee('PREDIT-MINE');
     }
 

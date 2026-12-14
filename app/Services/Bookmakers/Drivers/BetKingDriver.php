@@ -51,7 +51,7 @@ class BetKingDriver extends ConfigurableBookmakerDriver
 
     protected function defaultInstructions(BookmakerIntegration $integration): string
     {
-        return 'Betly can create a real BetKing code for 1X2, Double Chance, Draw No Bet, Both Teams To Score and the 0.5 to 3.5 goal lines. '
-            .'If BetKing is not listing one of the selections, copy it in manually — Betly never invents a code.';
+        return 'Kuponcu can create a real BetKing code for 1X2, Double Chance, Draw No Bet, Both Teams To Score and the 0.5 to 3.5 goal lines. '
+            .'If BetKing is not listing one of the selections, copy it in manually — Kuponcu never invents a code.';
     }
 }

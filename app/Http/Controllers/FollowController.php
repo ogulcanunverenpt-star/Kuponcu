@@ -30,11 +30,11 @@ class FollowController extends Controller
         if ($follow !== null) {
             $follow->delete();
 
-            return back()->with('success', 'Follow removed.');
+            return back()->with('success', __('Follow removed.'));
         }
 
         UserFollow::create($attributes);
 
-        return back()->with('success', 'Follow added.');
+        return back()->with('success', __('Follow added.'));
     }
 }

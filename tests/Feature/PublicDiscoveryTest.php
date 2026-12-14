@@ -49,8 +49,8 @@ class PublicDiscoveryTest extends TestCase
         $this->get(route('teams.show', $team))
             ->assertOk()
             ->assertSee('Discovery FC')
-            ->assertSee('Upcoming fixtures')
-            ->assertSee('Recent form')
+            ->assertSee('Yaklaşan fikstür')
+            ->assertSee('Son form')
             ->assertSee('Discovery to win')
             ->assertSee('link rel="canonical"', false);
     }
@@ -76,7 +76,7 @@ class PublicDiscoveryTest extends TestCase
         $this->get(route('leagues.show', $fixture->league))
             ->assertOk()
             ->assertSee($fixture->league->name)
-            ->assertSee('Standings')
+            ->assertSee('Puan durumu')
             ->assertSee($fixture->homeTeam->name)
             ->assertDontSee('Private premium score')
             ->assertSee('application/ld+json', false);

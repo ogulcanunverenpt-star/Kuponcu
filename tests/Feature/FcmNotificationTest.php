@@ -137,7 +137,7 @@ class FcmNotificationTest extends TestCase
         $user->mobileDevices()->create(['token' => 'ios-token', 'platform' => 'ios']);
 
         $delivered = app(FcmNotificationService::class)->send($user, [
-            'title' => 'New Betly prediction',
+            'title' => 'New Kuponcu prediction',
             'body' => 'Arsenal vs Chelsea: Home Win',
             'url' => 'https://betly.test/predictions/1',
         ]);
@@ -150,7 +150,7 @@ class FcmNotificationTest extends TestCase
             }
 
             return $request->hasHeader('Authorization', 'Bearer ya29.test-token')
-                && $request['message']['notification']['title'] === 'New Betly prediction'
+                && $request['message']['notification']['title'] === 'New Kuponcu prediction'
                 && $request['message']['android']['priority'] === 'high'
                 && $request['message']['data']['url'] === 'https://betly.test/predictions/1';
         });

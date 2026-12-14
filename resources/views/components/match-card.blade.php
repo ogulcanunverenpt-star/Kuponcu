@@ -10,8 +10,8 @@
 
     $kickoff = $fixture->kickoff_at;
     $dateLabel = $kickoff->isToday()
-        ? 'Today '.$kickoff->format('H:i')
-        : ($kickoff->isTomorrow() ? 'Tomorrow '.$kickoff->format('H:i') : $kickoff->format('D j M H:i'));
+        ? __('Today :time', ['time' => $kickoff->format('H:i')])
+        : ($kickoff->isTomorrow() ? __('Tomorrow :time', ['time' => $kickoff->format('H:i')]) : $kickoff->format('D j M H:i'));
     $isOpen = $fixture->isPredictionOpen();
 @endphp
 
@@ -26,9 +26,9 @@
             <p class="shrink-0 font-mono text-[9px] uppercase tracking-[0.08em] text-slate-500">{{ $dateLabel }}</p>
         </div>
         @if ($fixture->status->isLive())
-            <span class="badge text-rose-300"><span class="h-1 w-1 rounded-full bg-rose-300"></span>Live {{ $fixture->minute ? $fixture->minute."'" : '' }}</span>
+            <span class="badge text-rose-300"><span class="h-1 w-1 rounded-full bg-rose-300"></span>{{ __('Live') }} {{ $fixture->minute ? $fixture->minute."'" : '' }}</span>
         @elseif ($fixture->status->isFinished())
-            <span class="badge text-slate-500">Full time</span>
+            <span class="badge text-slate-500">{{ __('Full time') }}</span>
         @endif
     </div>
 
@@ -56,13 +56,13 @@
 
     <div class="border-t border-white/[0.06] px-4 py-3.5">
         @if ($displayPrediction)
-            <p class="truncate text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500">Best pick · {{ $displayPrediction->market->name }}</p>
+            <p class="truncate text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500">{{ __('Best pick') }} · {{ $displayPrediction->market->name }}</p>
             <div class="mt-1.5 flex items-end justify-between gap-3">
                 <div class="min-w-0">
                     <p class="truncate text-[13px] font-semibold text-slate-100">{{ $displayPrediction->outcome_label }}</p>
                     <p class="mt-0.5 flex items-center gap-1.5 text-[10px] font-medium text-slate-500">
                         <span class="h-1 w-1 rounded-full {{ $displayPrediction->confidence === \App\Enums\PredictionConfidence::High ? 'bg-electric-400' : ($displayPrediction->confidence === \App\Enums\PredictionConfidence::Medium ? 'bg-amber-400' : 'bg-slate-500') }}"></span>
-                        {{ $displayPrediction->confidence->label() }} confidence
+                        {{ __(':level confidence', ['level' => $displayPrediction->confidence->label()]) }}
                     </p>
                 </div>
                 <p class="shrink-0 font-mono text-lg font-semibold tabular tracking-tight text-slate-100">{{ number_format((float) $displayPrediction->probability, 1) }}<span class="text-[10px] text-slate-500">%</span></p>
@@ -71,8 +71,8 @@
         @else
             <div class="flex items-center justify-between gap-3 py-1">
                 <div>
-                    <p class="font-mono text-[9px] uppercase tracking-[0.11em] text-slate-600">Model</p>
-                    <p class="mt-1 text-xs text-slate-400">Analysis pending</p>
+                    <p class="font-mono text-[9px] uppercase tracking-[0.11em] text-slate-600">{{ __('Model') }}</p>
+                    <p class="mt-1 text-xs text-slate-400">{{ __('Analysis pending') }}</p>
                 </div>
                 <i data-lucide="clock" class="h-4 w-4 text-slate-600"></i>
             </div>
@@ -81,12 +81,12 @@
 
     <div class="flex items-center justify-between border-t border-white/[0.06] px-4 py-2.5">
         <a href="{{ route('predictions.show', $fixture) }}" class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-400 transition hover:text-slate-100">
-            View analysis <i data-lucide="arrow-up-right" class="h-3 w-3"></i>
+            {{ __('View analysis') }} <i data-lucide="arrow-up-right" class="h-3 w-3"></i>
         </a>
         @if ($displayPrediction && $isOpen)
             <form method="POST" action="{{ route('builder.add', $displayPrediction) }}">
                 @csrf
-                <button type="submit" class="text-slate-600 transition hover:text-electric-300" title="Add prediction to builder" aria-label="Add {{ $displayPrediction->outcome_label }} to builder">
+                <button type="submit" class="text-slate-600 transition hover:text-electric-300" title="{{ __('Add prediction to builder') }}" aria-label="{{ __('Add :selection to builder', ['selection' => $displayPrediction->outcome_label]) }}">
                     <i data-lucide="plus" class="h-3.5 w-3.5"></i>
                 </button>
             </form>

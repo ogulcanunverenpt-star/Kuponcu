@@ -31,8 +31,8 @@ class BetAnalyzerTest extends TestCase
     {
         $this->get('/analyzer')
             ->assertOk()
-            ->assertSee('Check a code. See every leg.')
-            ->assertSee('Booking code')
+            ->assertSee('Bir kodu kontrol et. Her ayağı gör.')
+            ->assertSee('Kupon kodu')
             ->assertDontSee('Add leg');
     }
 
@@ -57,8 +57,8 @@ class BetAnalyzerTest extends TestCase
 
         $this->post('/analyzer', ['code' => 'EXPIRED1'])
             ->assertOk()
-            ->assertSee('trial has ended')
-            ->assertDontSee('Could not fetch this code');
+            ->assertSee('sona erdi')
+            ->assertDontSee('Bu kod alınamadı');
     }
 
     public function test_guest_must_sign_in_before_starting_an_analyzer_trial(): void
@@ -82,10 +82,10 @@ class BetAnalyzerTest extends TestCase
             ->assertSee('30.0%')
             ->assertSee('Arsenal vs Chelsea')
             ->assertSee('PSG vs Marseille')
-            ->assertSee('Betly slip')
-            ->assertSee('Every leg')
-            ->assertSee('Edge')
-            ->assertSee('Model combo');
+            ->assertSee('Kuponcu slip')
+            ->assertSee('Tüm ayaklar')
+            ->assertSee('Avantaj')
+            ->assertSee('Model kombinasyonu');
     }
 
     public function test_analyzer_fetches_and_matches_a_configured_lookup_endpoint(): void
@@ -157,9 +157,9 @@ class BetAnalyzerTest extends TestCase
 
         $this->post('/analyzer', ['code' => 'CONFIG1', 'bookmaker' => $bookmaker->slug])
             ->assertOk()
-            ->assertSee('pick for each game')
+            ->assertSee('Her maç için model tahmini')
             ->assertSee(route('builder.add', $prediction), false)
-            ->assertSee('to builder');
+            ->assertSee('oluşturucuya ekle');
     }
 
     public function test_analyzer_parses_pasted_slip_text_without_manual_leg_entry(): void
@@ -186,8 +186,8 @@ class BetAnalyzerTest extends TestCase
     {
         $this->post('/analyzer', ['code' => 'UNKNOWN-CODE'])
             ->assertOk()
-            ->assertSee('Could not fetch this code')
-            ->assertSee('Paste the slip text');
+            ->assertSee('Bu kod alınamadı')
+            ->assertSee('Kupon metnini yapıştır');
     }
 
     public function test_analyzer_scrapes_sportybet_share_payload(): void
@@ -349,7 +349,7 @@ class BetAnalyzerTest extends TestCase
         $this->post('/analyzer', ['code' => 'NOMATCH1', 'bookmaker' => 'betking'])
             ->assertOk()
             ->assertSee('50.0%')
-            ->assertSee('bookmaker-implied chance of the full slip landing')
+            ->assertSee('tüm kuponun tutma bahis şirketi ima ettiği şans')
             ->assertSee('Unseen United vs Unknown City')
             ->assertSee('No leg is in the current model dataset');
     }
@@ -362,8 +362,8 @@ class BetAnalyzerTest extends TestCase
             'slip_text' => $fixture->homeTeam->name.' vs '.$fixture->awayTeam->name.' | To Happen | Yes',
         ])
             ->assertOk()
-            ->assertSee('odds only')
-            ->assertSee('1 games')
+            ->assertSee('yalnızca oran')
+            ->assertSee('1 maç')
             ->assertSee('Home Win');
     }
 
@@ -433,7 +433,7 @@ class BetAnalyzerTest extends TestCase
         $this->post('/analyzer', ['slip_text' => 'Hearts vs Motherwell | Match Result | Home Win'])
             ->assertOk()
             ->assertSee('61.5%')
-            ->assertSee('Model legs');
+            ->assertSee('Model ayakları');
     }
 
     private function fixtureWithPrediction(): Fixture
@@ -568,12 +568,12 @@ class BetAnalyzerTest extends TestCase
 
         $this->post('/analyzer', ['code' => 'PICK1', 'bookmaker' => $bookmaker->slug])
             ->assertOk()
-            ->assertSee("Model's pick for each game", false)
+            ->assertSee('Her maç için model tahmini', false)
             ->assertSee('Double Chance')
             ->assertSee('Home or Draw')
             ->assertSee('72.0%')
-            ->assertSee('Fair odds')
-            ->assertSee('Your leg')
+            ->assertSee('Adil oran')
+            ->assertSee('Ayağın')
             ->assertSee('Solid');
     }
 
@@ -672,7 +672,7 @@ class BetAnalyzerTest extends TestCase
 
         $this->post('/analyzer', ['slip_text' => $slipText])
             ->assertOk()
-            ->assertSee('1 of 2 legs');
+            ->assertSee('1 / 2 ayak');
     }
 
     private function bookmaker(string $slug = 'sportybet', string $name = 'SportyBet'): BookmakerIntegration

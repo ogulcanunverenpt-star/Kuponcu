@@ -53,7 +53,7 @@ class BetKingBookingTest extends TestCase
             ->get(route('slips.show', $slip->share_token))
             ->assertOk()
             ->assertSee('TESTKING')
-            ->assertSee('Bookmaker-confirmed code');
+            ->assertSee('Bahis şirketi onaylı kod');
     }
 
     public function test_no_code_is_stored_when_betking_does_not_list_the_match(): void

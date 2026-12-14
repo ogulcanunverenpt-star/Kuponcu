@@ -57,7 +57,7 @@ class PredictionSettledNotification extends Notification implements ShouldQueue
 
         return $message
             ->action('See the result', route('predictions.show', $fixture))
-            ->salutation('— The Betly team');
+            ->salutation('— The Kuponcu team');
     }
 
     /**

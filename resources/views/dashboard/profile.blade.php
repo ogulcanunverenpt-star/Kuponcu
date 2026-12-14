@@ -1,6 +1,6 @@
 @extends('layouts.dashboard')
 
-@section('title', 'Profile settings')
+@section('title', __('Profile settings'))
 
 @section('dashboard')
     @if (! auth()->user()->hasVerifiedEmail())
@@ -8,11 +8,11 @@
             <div class="flex items-start gap-2.5">
                 <i data-lucide="triangle-alert" class="mt-0.5 h-4 w-4 shrink-0 text-amber-300"></i>
                 <div>
-                    <p class="text-xs font-semibold text-amber-200">Your email is not verified</p>
-                    <p class="mt-0.5 text-[11px] text-amber-100/70">Verify to use your dashboard, saved predictions and betting slips.</p>
+                    <p class="text-xs font-semibold text-amber-200">{{ __('Your email is not verified') }}</p>
+                    <p class="mt-0.5 text-[11px] text-amber-100/70">{{ __('Verify to use your dashboard, saved predictions and betting slips.') }}</p>
                 </div>
             </div>
-            <form method="POST" action="{{ route('verification.send') }}">@csrf<button class="btn-secondary btn-sm">Resend link</button></form>
+            <form method="POST" action="{{ route('verification.send') }}">@csrf<button class="btn-secondary btn-sm">{{ __('Resend link') }}</button></form>
         </div>
     @endif
 
@@ -22,8 +22,8 @@
                 @csrf
                 @method('PATCH')
                 <div>
-                    <h2 class="font-display text-[18px] font-bold text-white">Profile details</h2>
-                    <p class="mt-1 text-[11px] text-slate-500">Changing your email will require verification again.</p>
+                    <h2 class="font-display text-[18px] font-bold text-white">{{ __('Profile details') }}</h2>
+                    <p class="mt-1 text-[11px] text-slate-500">{{ __('Changing your email will require verification again.') }}</p>
                 </div>
 
                 @if ($errors->any())
@@ -32,19 +32,19 @@
 
                 <div class="mt-5 grid gap-4 sm:grid-cols-2">
                     <div>
-                        <label class="label" for="name">Full name</label>
+                        <label class="label" for="name">{{ __('Full name') }}</label>
                         <input id="name" name="name" value="{{ old('name', $user->name) }}" required class="input">
                     </div>
                     <div>
-                        <label class="label" for="username">Username</label>
-                        <input id="username" name="username" value="{{ old('username', $user->username) }}" class="input" placeholder="optional">
+                        <label class="label" for="username">{{ __('Username') }}</label>
+                        <input id="username" name="username" value="{{ old('username', $user->username) }}" class="input" placeholder="{{ __('optional') }}">
                     </div>
                     <div class="sm:col-span-2">
-                        <label class="label" for="email">Email address</label>
+                        <label class="label" for="email">{{ __('Email address') }}</label>
                         <input id="email" name="email" type="email" value="{{ old('email', $user->email) }}" required class="input">
                     </div>
                     <div class="sm:col-span-2">
-                        <label class="label" for="timezone">Timezone</label>
+                        <label class="label" for="timezone">{{ __('Timezone') }}</label>
                         <select id="timezone" name="timezone" class="select">
                             @foreach (['Africa/Lagos' => 'Lagos (WAT)', 'Africa/Accra' => 'Accra (GMT)', 'Africa/Nairobi' => 'Nairobi (EAT)', 'Africa/Johannesburg' => 'Johannesburg (SAST)', 'Europe/London' => 'London (GMT/BST)', 'Europe/Madrid' => 'Madrid (CET)', 'Europe/Paris' => 'Paris (CET)', 'America/New_York' => 'New York (ET)', 'America/Los_Angeles' => 'Los Angeles (PT)', 'Asia/Dubai' => 'Dubai (GST)'] as $value => $label)
                                 <option value="{{ $value }}" @selected(old('timezone', $user->timezone) === $value)>{{ $label }}</option>
@@ -54,8 +54,8 @@
                 </div>
 
                 <div class="mt-5 flex items-center justify-between">
-                    <p class="text-[10px] text-slate-500">Member since {{ $user->created_at->format('M Y') }}</p>
-                    <button type="submit" class="btn-primary btn-sm">Save changes</button>
+                    <p class="text-[10px] text-slate-500">{{ __('Member since :date', ['date' => $user->created_at->format('M Y')]) }}</p>
+                    <button type="submit" class="btn-primary btn-sm">{{ __('Save changes') }}</button>
                 </div>
             </form>
 
@@ -63,25 +63,25 @@
                 @csrf
                 @method('PUT')
                 <div>
-                    <h2 class="font-display text-[18px] font-bold text-white">Change password</h2>
-                    <p class="mt-1 text-[11px] text-slate-500">Use at least 8 characters with letters and numbers.</p>
+                    <h2 class="font-display text-[18px] font-bold text-white">{{ __('Change password') }}</h2>
+                    <p class="mt-1 text-[11px] text-slate-500">{{ __('Use at least 8 characters with letters and numbers.') }}</p>
                 </div>
                 <div class="mt-5 grid gap-4 sm:grid-cols-3">
                     <div>
-                        <label class="label" for="current_password">Current password</label>
+                        <label class="label" for="current_password">{{ __('Current password') }}</label>
                         <input id="current_password" name="current_password" type="password" required class="input" autocomplete="current-password">
                     </div>
                     <div>
-                        <label class="label" for="new_password">New password</label>
+                        <label class="label" for="new_password">{{ __('New password') }}</label>
                         <input id="new_password" name="password" type="password" required class="input" autocomplete="new-password">
                     </div>
                     <div>
-                        <label class="label" for="new_password_confirmation">Confirm new</label>
+                        <label class="label" for="new_password_confirmation">{{ __('Confirm new') }}</label>
                         <input id="new_password_confirmation" name="password_confirmation" type="password" required class="input" autocomplete="new-password">
                     </div>
                 </div>
                 <div class="mt-5 flex justify-end">
-                    <button type="submit" class="btn-secondary btn-sm">Update password</button>
+                    <button type="submit" class="btn-secondary btn-sm">{{ __('Update password') }}</button>
                 </div>
             </form>
         </div>
@@ -92,18 +92,18 @@
                 <p class="mt-3 font-display text-[16px] font-bold text-white">{{ $user->name }}</p>
                 <p class="text-[11px] text-slate-500">{{ $user->email }}</p>
                 <div class="mt-3 flex justify-center gap-2">
-                    <span class="badge border-white/10 bg-white/[0.04] text-slate-400 ring-white/10">{{ $user->role?->name ?? 'Member' }}</span>
-                    <span class="badge {{ $user->hasVerifiedEmail() ? 'border-electric-400/20 bg-electric-400/10 text-electric-300 ring-electric-400/20' : 'border-amber-400/20 bg-amber-400/10 text-amber-300 ring-amber-400/20' }}">{{ $user->hasVerifiedEmail() ? 'Verified' : 'Unverified' }}</span>
+                    <span class="badge border-white/10 bg-white/[0.04] text-slate-400 ring-white/10">{{ $user->role?->name ?? __('Member') }}</span>
+                    <span class="badge {{ $user->hasVerifiedEmail() ? 'border-electric-400/20 bg-electric-400/10 text-electric-300 ring-electric-400/20' : 'border-amber-400/20 bg-amber-400/10 text-amber-300 ring-amber-400/20' }}">{{ $user->hasVerifiedEmail() ? __('Verified') : __('Unverified') }}</span>
                 </div>
             </div>
 
             <div class="surface p-5">
-                <p class="text-xs font-semibold text-white">Account security</p>
-                <p class="mt-2 text-[11px] leading-relaxed text-slate-500">Sessions are protected with Laravel's encrypted cookies. Your role controls access to the admin console. API secrets are encrypted at rest.</p>
+                <p class="text-xs font-semibold text-white">{{ __('Account security') }}</p>
+                <p class="mt-2 text-[11px] leading-relaxed text-slate-500">{{ __('Sessions are protected with Laravel\'s encrypted cookies. Your role controls access to the admin console. API secrets are encrypted at rest.') }}</p>
                 <div class="mt-3 flex flex-col gap-2">
-                    <a href="{{ route('account-security.index') }}" class="inline-flex items-center gap-1 text-[11px] font-semibold text-electric-300">Sign-in activity and sessions <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></a>
-                    <a href="{{ route('notification-preferences.edit') }}" class="inline-flex items-center gap-1 text-[11px] font-semibold text-electric-300">Notification preferences <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></a>
-                    <a href="{{ route('responsible-gambling') }}" class="inline-flex items-center gap-1 text-[11px] font-semibold text-electric-300">Responsible play <i data-lucide="arrow-right" class="h-3 w-3"></i></a>
+                    <a href="{{ route('account-security.index') }}" class="inline-flex items-center gap-1 text-[11px] font-semibold text-electric-300">{{ __('Sign-in activity and sessions') }} <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></a>
+                    <a href="{{ route('notification-preferences.edit') }}" class="inline-flex items-center gap-1 text-[11px] font-semibold text-electric-300">{{ __('Notification preferences') }} <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></a>
+                    <a href="{{ route('responsible-gambling') }}" class="inline-flex items-center gap-1 text-[11px] font-semibold text-electric-300">{{ __('Responsible play') }} <i data-lucide="arrow-right" class="h-3 w-3"></i></a>
                 </div>
             </div>
         </aside>

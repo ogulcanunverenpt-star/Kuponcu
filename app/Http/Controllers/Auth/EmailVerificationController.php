@@ -28,7 +28,7 @@ class EmailVerificationController extends Controller
             event(new Verified($request->user()));
         }
 
-        return redirect()->route('dashboard')->with('success', 'Email verified. Welcome to Betly.');
+        return redirect()->route('dashboard')->with('success', __('Email verified. Welcome to Kuponcu.'));
     }
 
     public function resend(Request $request): RedirectResponse
@@ -39,6 +39,6 @@ class EmailVerificationController extends Controller
 
         $request->user()->sendEmailVerificationNotification();
 
-        return back()->with('success', 'A fresh verification link has been sent.');
+        return back()->with('success', __('A fresh verification link has been sent.'));
     }
 }

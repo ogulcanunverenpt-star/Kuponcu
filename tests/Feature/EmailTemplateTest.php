@@ -19,11 +19,11 @@ class EmailTemplateTest extends TestCase
         $mail = (new VerifyEmail)->toMail($user);
         $html = (string) $mail->render();
 
-        $this->assertSame('Verify your Betly email address', $mail->subject);
+        $this->assertSame('Verify your Kuponcu email address', $mail->subject);
         $this->assertStringContainsString('Confirm this email address', $html);
         $this->assertStringContainsString('Verify email address', $html);
         $this->assertStringContainsString('Football intelligence, not guesswork', $html);
-        $this->assertStringContainsString('The Betly team', $html);
+        $this->assertStringContainsString('The Kuponcu team', $html);
     }
 
     public function test_password_reset_email_uses_branded_copy_and_layout(): void
@@ -33,7 +33,7 @@ class EmailTemplateTest extends TestCase
         $mail = (new ResetPassword('a-test-token'))->toMail($user);
         $html = (string) $mail->render();
 
-        $this->assertSame('Reset your Betly password', $mail->subject);
+        $this->assertSame('Reset your Kuponcu password', $mail->subject);
         $this->assertStringContainsString('Choose a new password', $html);
         $this->assertStringContainsString('This link expires in', $html);
         $this->assertStringContainsString('not a bookmaker', $html);

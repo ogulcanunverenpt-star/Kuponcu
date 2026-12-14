@@ -93,16 +93,16 @@ class LiveMatchesTest extends TestCase
 
         $this->get(route('live.index'))
             ->assertOk()
-            ->assertSee('Live scores')
+            ->assertSee('Canlı skorlar')
             ->assertSee('Live City')
             ->assertSee('Live Rovers')
             ->assertSee('Half Time FC')
             ->assertSee("52'")
-            ->assertSee('Half-time break')
-            ->assertSee('Pre-match pick')
+            ->assertSee('Devre arası')
+            ->assertSee('Maç öncesi tahmin')
             ->assertSee('Home Win')
             ->assertSee('61.2')
-            ->assertSee('grouped by league')
+            ->assertSee('lige göre grupl')
             ->assertDontSee('Not Started FC')
             ->assertDontSee('Finished Athletic');
 
@@ -113,6 +113,6 @@ class LiveMatchesTest extends TestCase
 
         $this->get(route('live.index', ['q' => 'No Such Team']))
             ->assertOk()
-            ->assertSee('No matches in play');
+            ->assertSee('Oynanan maç yok');
     }
 }

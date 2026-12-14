@@ -20,7 +20,7 @@
     @if ($team->logo_url)
         <img
             src="{{ $team->logo_url }}"
-            alt="{{ $team->name }} crest"
+            alt="{{ __(':team crest', ['team' => $team->name]) }}"
             class="h-[86%] w-[86%] object-contain"
             loading="lazy"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"

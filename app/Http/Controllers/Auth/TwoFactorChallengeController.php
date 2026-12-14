@@ -40,7 +40,7 @@ class TwoFactorChallengeController extends Controller
             || $pending['requested_at'] < now()->subMinutes(5)->timestamp) {
             $request->session()->forget('auth.two_factor');
 
-            return redirect('/login')->with('error', 'Your sign-in session expired. Please sign in again.');
+            return redirect('/login')->with('error', __('Your sign-in session expired. Please sign in again.'));
         }
 
         $user = User::find((int) $pending['user_id']);
@@ -49,12 +49,12 @@ class TwoFactorChallengeController extends Controller
         if (! $user || ! $user->hasTwoFactorEnabled() || $user->status !== 'active') {
             $request->session()->forget('auth.two_factor');
 
-            return redirect('/login')->with('error', 'Your sign-in session is no longer valid.');
+            return redirect('/login')->with('error', __('Your sign-in session is no longer valid.'));
         }
 
         if (RateLimiter::tooManyAttempts($key, 5)) {
             throw ValidationException::withMessages([
-                'code' => 'Too many verification attempts. Please try again later.',
+                'code' => __('Too many verification attempts. Please try again later.'),
             ]);
         }
 
@@ -73,7 +73,7 @@ class TwoFactorChallengeController extends Controller
             RateLimiter::hit($key, 60);
             $this->recordLogin($request, $user, false);
 
-            throw ValidationException::withMessages(['code' => 'The authentication code is invalid.']);
+            throw ValidationException::withMessages(['code' => __('The authentication code is invalid.')]);
         }
 
         RateLimiter::clear($key);
@@ -83,7 +83,7 @@ class TwoFactorChallengeController extends Controller
         $this->sessions->claimWebSession($request, $user);
         $this->recordLogin($request, $user, true);
 
-        return redirect()->intended(route('dashboard'))->with('success', 'Welcome back, '.$user->name.'.');
+        return redirect()->intended(route('dashboard'))->with('success', __('Welcome back, :name.', ['name' => $user->name]));
     }
 
     private function recordLogin(Request $request, User $user, bool $successful): void

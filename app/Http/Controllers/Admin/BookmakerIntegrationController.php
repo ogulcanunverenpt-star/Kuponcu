@@ -92,7 +92,7 @@ class BookmakerIntegrationController extends Controller
             $ready ? 'success' : 'warning',
             $ready
                 ? 'Configuration is complete for authorised direct booking. Codes are only displayed when the API confirms them.'
-                : 'Direct booking is not active. Betly will provide a manual transfer fallback and will not fabricate codes.',
+                : 'Direct booking is not active. Kuponcu will provide a manual transfer fallback and will not fabricate codes.',
         );
     }
 }

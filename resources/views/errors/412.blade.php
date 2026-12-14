@@ -1,6 +1,6 @@
 @include('errors.partials.page', [
     'code' => 412,
-    'title' => 'Precondition failed — Betly',
+    'title' => 'Precondition failed — Kuponcu',
     'heading' => 'A required condition was not met.',
     'message' => 'Refresh the page to load the latest version, then try again.',
     'actionUrl' => url('/'),

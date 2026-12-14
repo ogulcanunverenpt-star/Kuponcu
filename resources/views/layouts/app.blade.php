@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="theme-color" content="#f5f7f4">
-    <title>@yield('title', 'Betly — Football intelligence, not guesswork')</title>
-    <meta name="description" content="@yield('description', 'AI-powered football predictions backed by match statistics, historical performance and transparent model probabilities.')">
+    <meta name="theme-color" content="#17171c">
+    <title>@yield('title', __('Kuponcu — Football intelligence, not guesswork'))</title>
+    <meta name="description" content="@yield('description', __('AI-powered football predictions backed by match statistics, historical performance and transparent model probabilities.'))">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <meta property="og:title" content="@yield('title', 'Betly — Football intelligence')">
-    <meta property="og:description" content="@yield('description', 'Premium football analytics and transparent probability markets.')">
+    <meta property="og:title" content="@yield('title', __('Kuponcu — Football intelligence'))">
+    <meta property="og:description" content="@yield('description', __('Premium football analytics and transparent probability markets.'))">
     <meta property="og:type" content="website">
     <link rel="preload" as="style" href="{{ asset('assets/app.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/app.css') }}">
@@ -21,14 +21,15 @@
     <script type="module" src="{{ $assetVersion('assets/ajax-nav.js') }}"></script>
     <script type="module" src="{{ $assetVersion('assets/builder-add.js') }}"></script>
     @stack('head')
+    <link rel="stylesheet" href="{{ $assetVersion('assets/theme.css') }}">
 </head>
 <body data-layout="app" class="min-h-screen font-sans text-slate-100 antialiased">
     <div id="betly-preloader" class="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-[#f5f7f4] transition-opacity duration-500">
         <div class="flex items-center gap-2.5">
             <x-brand-mark class="h-9 w-auto" />
-            <span class="font-display text-[24px] font-bold tracking-[-0.04em] text-[#1c1e19]">Betly</span>
+            <span class="font-display text-[24px] font-bold tracking-[-0.04em] text-[#1c1e19]">Kuponcu</span>
         </div>
-        <p class="mt-3 text-[9px] font-bold uppercase tracking-[0.18em] text-[#6f7367]">Football intelligence</p>
+        <p class="mt-3 text-[9px] font-bold uppercase tracking-[0.18em] text-[#6f7367]">{{ __('Football intelligence') }}</p>
         <div class="mt-5 h-[2px] w-32 overflow-hidden rounded-full bg-[#e2e6e0]">
             <div class="betly-preload-bar h-full w-1/2 rounded-full bg-[#1f7a4d]"></div>
         </div>
@@ -63,7 +64,7 @@
                     @if ($siteAnnouncement->action_url && $siteAnnouncement->action_label)
                         <a href="{{ $siteAnnouncement->action_url }}" class="btn-secondary btn-sm" @click="localStorage.setItem('betly.announcement.{{ $siteAnnouncement->id }}', '1')">{{ $siteAnnouncement->action_label }}</a>
                     @endif
-                    <button type="button" class="btn-primary btn-sm" @click="open = false; localStorage.setItem('betly.announcement.{{ $siteAnnouncement->id }}', '1')">Got it</button>
+                    <button type="button" @click="open = false; localStorage.setItem('betly.announcement.{{ $siteAnnouncement->id }}', '1')" class="btn-primary btn-sm">{{ __('Got it') }}</button>
                 </div>
             </div>
         </div>
@@ -73,16 +74,22 @@
     <div class="border-b border-white/[0.06]">
         <div class="shell flex items-center justify-between gap-4 py-2 font-mono text-[9px] uppercase tracking-[0.14em] text-slate-500">
             <p class="hidden items-center gap-3 sm:flex">
-                <span class="text-slate-300">Independent football analytics</span>
+                <span class="text-slate-300">{{ __('Independent football analytics') }}</span>
                 <span class="h-3 w-px bg-white/10"></span>
-                <span>Probabilities, not guarantees</span>
+                <span>{{ __('Probabilities, not guarantees') }}</span>
             </p>
             <p class="ml-auto flex items-center gap-2 whitespace-nowrap sm:gap-3">
-                <a href="{{ route('how-it-works') }}" class="hidden hover:text-slate-200 sm:inline">How it works</a>
+                <a href="{{ route('how-it-works') }}" class="hidden hover:text-slate-200 sm:inline">{{ __('How it works') }}</a>
                 <span class="hidden h-3 w-px bg-white/10 sm:block"></span>
-                <a href="{{ route('responsible-gambling') }}" class="hover:text-slate-200">18+ Responsible</a>
+                <a href="{{ route('responsible-gambling') }}" class="hover:text-slate-200">{{ __('18+ Responsible') }}</a>
                 <span class="h-3 w-px bg-white/10"></span>
-                <span class="flex items-center gap-1.5"><span class="h-1 w-1 rounded-full bg-electric-400"></span>Model online</span>
+                <span class="flex items-center gap-1.5"><span class="h-1 w-1 rounded-full bg-electric-400"></span>{{ __('Model online') }}</span>
+                <span class="h-3 w-px bg-white/10"></span>
+                <span class="flex items-center gap-1.5" aria-label="{{ __('Language') }}">
+                    <a href="{{ route('language.switch', 'tr') }}" class="{{ app()->getLocale() === 'tr' ? 'text-slate-200' : 'hover:text-slate-200' }}">TR</a>
+                    <span>/</span>
+                    <a href="{{ route('language.switch', 'en') }}" class="{{ app()->getLocale() === 'en' ? 'text-slate-200' : 'hover:text-slate-200' }}">EN</a>
+                </span>
             </p>
         </div>
     </div>
@@ -91,44 +98,45 @@
         <div class="shell flex h-16 items-center justify-between gap-4">
             <div class="flex items-center gap-8">
                 <x-brand />
-                <nav class="hidden items-center gap-7 lg:flex" aria-label="Primary">
-                    <a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'nav-link-active' : '' }}">Dashboard</a>
-                    <a href="{{ route('predictions.index') }}" class="nav-link {{ request()->routeIs('predictions.*') ? 'nav-link-active' : '' }}">Predictions</a>
-                    <a href="{{ route('live.index') }}" class="nav-link {{ request()->routeIs('live.*') ? 'nav-link-active' : '' }}">Live</a>
-                    <a href="{{ route('analyzer.index') }}" class="nav-link {{ request()->routeIs('analyzer.*') ? 'nav-link-active' : '' }}">Analyzer</a>
-                    <a href="{{ route('results.index') }}" class="nav-link {{ request()->routeIs('results.*') ? 'nav-link-active' : '' }}">Results</a>
-                    <a href="{{ route('bookmakers.index') }}" class="nav-link {{ request()->routeIs('bookmakers.*') ? 'nav-link-active' : '' }}">Bookmakers</a>
-                    <a href="{{ route('pricing') }}" class="nav-link {{ request()->routeIs('pricing') ? 'nav-link-active' : '' }}">Pricing</a>
+                <nav class="hidden items-center gap-7 lg:flex" aria-label="{{ __('Primary') }}">
+                    <a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'nav-link-active' : '' }}">{{ __('Dashboard') }}</a>
+                    <a href="{{ route('predictions.index') }}" class="nav-link {{ request()->routeIs('predictions.*') ? 'nav-link-active' : '' }}">{{ __('Predictions') }}</a>
+                    <a href="{{ route('live.index') }}" class="nav-link {{ request()->routeIs('live.*') ? 'nav-link-active' : '' }}">{{ __('Live') }}</a>
+                    <a href="{{ route('analyzer.index') }}" class="nav-link {{ request()->routeIs('analyzer.*') ? 'nav-link-active' : '' }}">{{ __('Analyzer') }}</a>
+                    <a href="{{ route('results.index') }}" class="nav-link {{ request()->routeIs('results.*') ? 'nav-link-active' : '' }}">{{ __('Results') }}</a>
+                    <a href="{{ route('coupons.index') }}" class="nav-link {{ request()->routeIs('coupons.*') ? 'nav-link-active' : '' }}">{{ __('Coupons') }}</a>
+                    <a href="{{ route('bookmakers.index') }}" class="nav-link {{ request()->routeIs('bookmakers.*') ? 'nav-link-active' : '' }}">{{ __('Bookmakers') }}</a>
+                    <a href="{{ route('pricing') }}" class="nav-link {{ request()->routeIs('pricing') ? 'nav-link-active' : '' }}">{{ __('Pricing') }}</a>
                 </nav>
             </div>
 
             <div class="hidden items-center gap-2.5 lg:flex">
                 @auth
                     @if (! $accountHasPremium)
-                        <a href="{{ route('pricing') }}" class="btn-primary btn-sm">Upgrade</a>
+                        <a href="{{ route('pricing') }}" class="btn-primary btn-sm">{{ __('Upgrade') }}</a>
                     @else
                         <span class="rounded-full bg-[#eef3eb] px-2.5 py-1 text-[8px] font-bold uppercase tracking-[0.08em] text-[#1d7047]">Pro</span>
                     @endif
-                    <a href="{{ route('notifications.index') }}" class="relative icon-btn h-9 w-9" title="Notifications" aria-label="Notifications">
+                    <a href="{{ route('notifications.index') }}" class="relative icon-btn h-9 w-9" title="{{ __('Notifications') }}" aria-label="{{ __('Notifications') }}">
                         <i data-lucide="bell" class="h-4 w-4"></i>
                         @if ($accountUnreadNotifications > 0)
                             <span class="absolute -right-1.5 -top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-electric-400 px-1 text-[8px] font-bold text-ink-950">{{ min(99, $accountUnreadNotifications) }}</span>
                         @endif
                     </a>
-                    <a href="{{ route('watchlist.index') }}" class="icon-btn h-9 w-9" title="Watchlist" aria-label="Watchlist">
+                    <a href="{{ route('watchlist.index') }}" class="icon-btn h-9 w-9" title="{{ __('Watchlist') }}" aria-label="{{ __('Watchlist') }}">
                         <i data-lucide="eye" class="h-4 w-4"></i>
                     </a>
-                    <a href="{{ route('saved-filters.index') }}" class="icon-btn h-9 w-9" title="Saved filters" aria-label="Saved filters">
+                    <a href="{{ route('saved-filters.index') }}" class="icon-btn h-9 w-9" title="{{ __('Saved filters') }}" aria-label="{{ __('Saved filters') }}">
                         <i data-lucide="list-filter" class="h-4 w-4"></i>
                     </a>
-                    <a href="{{ route('builder.index') }}" class="relative icon-btn h-9 w-9" data-builder-link title="Prediction builder" aria-label="Prediction builder">
+                    <a href="{{ route('builder.index') }}" class="relative icon-btn h-9 w-9" data-builder-link title="{{ __('Prediction builder') }}" aria-label="{{ __('Prediction builder') }}">
                         <i data-lucide="layers" class="h-4 w-4"></i>
                         @if (count((array) session('builder.selections', [])) > 0)
                             <span class="absolute -right-1.5 -top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-electric-400 px-1 text-[9px] font-bold text-ink-950" data-builder-count>{{ count((array) session('builder.selections', [])) }}</span>
                         @endif
                     </a>
                     <div x-data="{ open: false }" class="relative">
-                        <button @click="open = !open" @click.outside="open = false" class="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] py-1 pl-1 pr-2.5 transition hover:border-white/20" aria-label="Account menu">
+                        <button @click="open = !open" @click.outside="open = false" class="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] py-1 pl-1 pr-2.5 transition hover:border-white/20" aria-label="{{ __('Account menu') }}">
                             <span class="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-electric-400/25 to-electric-600/15 text-[10px] font-bold text-electric-200">{{ auth()->user()->initials() }}</span>
                             <span class="max-w-24 truncate text-xs font-medium text-slate-200">{{ auth()->user()->name }}</span>
                             <i data-lucide="chevron-down" class="h-3.5 w-3.5 text-slate-500"></i>
@@ -139,44 +147,44 @@
                                 <p class="truncate text-[11px] text-slate-500">{{ auth()->user()->email }}</p>
                             </div>
                             <div class="p-1.5">
-                                <a href="{{ route('dashboard') }}" class="admin-link"><i data-lucide="layout-dashboard" class="h-4 w-4"></i> My dashboard</a>
-                                <a href="{{ route('notifications.index') }}" class="admin-link"><i data-lucide="bell" class="h-4 w-4"></i> Notifications</a>
-                                <a href="{{ route('watchlist.index') }}" class="admin-link"><i data-lucide="eye" class="h-4 w-4"></i> Watchlist</a>
-                                <a href="{{ route('saved-filters.index') }}" class="admin-link"><i data-lucide="list-filter" class="h-4 w-4"></i> Saved filters</a>
-                                <a href="{{ route('dashboard.saved') }}" class="admin-link"><i data-lucide="bookmark" class="h-4 w-4"></i> Saved predictions</a>
-                                <a href="{{ route('dashboard.slips') }}" class="admin-link"><i data-lucide="file-text" class="h-4 w-4"></i> My betting slips</a>
-                                <a href="{{ route('pricing') }}" class="admin-link"><i data-lucide="credit-card" class="h-4 w-4"></i> Plan & billing</a>
-                                <a href="{{ route('profile.edit') }}" class="admin-link"><i data-lucide="settings" class="h-4 w-4"></i> Profile settings</a>
+                                <a href="{{ route('dashboard') }}" class="admin-link"><i data-lucide="layout-dashboard" class="h-4 w-4"></i> {{ __('My dashboard') }}</a>
+                                <a href="{{ route('notifications.index') }}" class="admin-link"><i data-lucide="bell" class="h-4 w-4"></i> {{ __('Notifications') }}</a>
+                                <a href="{{ route('watchlist.index') }}" class="admin-link"><i data-lucide="eye" class="h-4 w-4"></i> {{ __('Watchlist') }}</a>
+                                <a href="{{ route('saved-filters.index') }}" class="admin-link"><i data-lucide="list-filter" class="h-4 w-4"></i> {{ __('Saved filters') }}</a>
+                                <a href="{{ route('dashboard.saved') }}" class="admin-link"><i data-lucide="bookmark" class="h-4 w-4"></i> {{ __('Saved predictions') }}</a>
+                                <a href="{{ route('dashboard.slips') }}" class="admin-link"><i data-lucide="file-text" class="h-4 w-4"></i> {{ __('My betting slips') }}</a>
+                                <a href="{{ route('pricing') }}" class="admin-link"><i data-lucide="credit-card" class="h-4 w-4"></i> {{ __('Plan & billing') }}</a>
+                                <a href="{{ route('profile.edit') }}" class="admin-link"><i data-lucide="settings" class="h-4 w-4"></i> {{ __('Profile settings') }}</a>
                                 @if (auth()->user()->isAdmin())
-                                    <a href="{{ route('admin.dashboard') }}" class="admin-link text-electric-300"><i data-lucide="shield" class="h-4 w-4"></i> Admin console</a>
+                                    <a href="{{ route('admin.dashboard') }}" class="admin-link text-electric-300"><i data-lucide="shield" class="h-4 w-4"></i> {{ __('Admin console') }}</a>
                                 @endif
                             </div>
                             <form method="POST" action="{{ route('logout') }}" class="border-t border-white/[0.07] p-1.5">
                                 @csrf
-                                <button type="submit" class="admin-link w-full text-rose-300 hover:bg-rose-500/10"><i data-lucide="log-out" class="h-4 w-4"></i> Sign out</button>
+                                <button type="submit" class="admin-link w-full text-rose-300 hover:bg-rose-500/10"><i data-lucide="log-out" class="h-4 w-4"></i> {{ __('Sign out') }}</button>
                             </form>
                         </div>
                     </div>
                 @else
-                    <a href="{{ route('builder.index') }}" class="relative icon-btn h-9 w-9" data-builder-link title="Prediction builder" aria-label="Prediction builder">
+                    <a href="{{ route('builder.index') }}" class="relative icon-btn h-9 w-9" data-builder-link title="{{ __('Prediction builder') }}" aria-label="{{ __('Prediction builder') }}">
                         <i data-lucide="layers" class="h-4 w-4"></i>
                         @if (count((array) session('builder.selections', [])) > 0)
                             <span class="absolute -right-1.5 -top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-electric-400 px-1 text-[9px] font-bold text-ink-950" data-builder-count>{{ count((array) session('builder.selections', [])) }}</span>
                         @endif
                     </a>
-                    <a href="{{ route('login') }}" class="btn-ghost btn-sm">Sign in</a>
-                    <a href="{{ route('register') }}" class="btn-primary btn-sm">Get started</a>
+                    <a href="{{ route('login') }}" class="btn-ghost btn-sm">{{ __('Sign in') }}</a>
+                    <a href="{{ route('register') }}" class="btn-primary btn-sm">{{ __('Get started') }}</a>
                 @endauth
             </div>
 
             <div class="flex items-center gap-2 lg:hidden">
-                <a href="{{ route('builder.index') }}" class="relative icon-btn h-9 w-9" data-builder-link aria-label="Prediction builder">
+                <a href="{{ route('builder.index') }}" class="relative icon-btn h-9 w-9" data-builder-link aria-label="{{ __('Prediction builder') }}">
                     <i data-lucide="layers" class="h-4 w-4"></i>
                     @if (count((array) session('builder.selections', [])) > 0)
                         <span class="absolute -right-1.5 -top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-electric-400 px-1 text-[9px] font-bold text-ink-950" data-builder-count>{{ count((array) session('builder.selections', [])) }}</span>
                     @endif
                 </a>
-                <button type="button" x-data @click="$dispatch('toggle-mobile-nav')" class="icon-btn h-9 w-9" aria-label="Open navigation">
+                <button type="button" x-data @click="$dispatch('toggle-mobile-nav')" class="icon-btn h-9 w-9" aria-label="{{ __('Open navigation') }}">
                     <i data-lucide="menu" class="h-5 w-5"></i>
                 </button>
             </div>
@@ -190,37 +198,38 @@
             x-cloak
             x-transition.opacity.duration.150ms
             class="mobile-menu-overlay fixed inset-0 bg-black/60 backdrop-blur-sm lg:hidden"
-            aria-label="Mobile navigation overlay"
+            aria-label="{{ __('Mobile navigation overlay') }}"
         >
-            <button type="button" @click="open = false" class="absolute inset-0 h-full w-full cursor-default" aria-label="Close navigation"></button>
+            <button type="button" @click="open = false" class="absolute inset-0 h-full w-full cursor-default" aria-label="{{ __('Close navigation') }}"></button>
             <div x-transition:enter="transition ease-out duration-200" x-transition:enter-start="translate-y-4 opacity-0" x-transition:enter-end="translate-y-0 opacity-100" class="mobile-site-nav absolute left-3 right-3 top-20 rounded-2xl border border-white/10 bg-ink-950 shadow-2xl">
                 <div class="flex items-center justify-between border-b border-white/[0.07] px-4 py-3">
-                    <p class="text-xs font-semibold text-white">Menu</p>
-                    <button type="button" @click="open = false" class="icon-btn h-10 w-10" aria-label="Close menu"><i data-lucide="x" class="h-5 w-5"></i></button>
+                    <p class="text-xs font-semibold text-white">{{ __('Menu') }}</p>
+                    <button type="button" @click="open = false" class="icon-btn h-10 w-10" aria-label="{{ __('Close menu') }}"><i data-lucide="x" class="h-5 w-5"></i></button>
                 </div>
                 <div class="space-y-3 p-4">
                     <nav class="grid gap-1">
-                    <a href="{{ route('home') }}" class="admin-link {{ request()->routeIs('home') ? 'admin-link-active' : '' }}"><i data-lucide="home" class="h-4 w-4"></i> Dashboard</a>
-                    <a href="{{ route('predictions.index') }}" class="admin-link {{ request()->routeIs('predictions.*') ? 'admin-link-active' : '' }}"><i data-lucide="sparkles" class="h-4 w-4"></i> Predictions</a>
-                    <a href="{{ route('live.index') }}" class="admin-link {{ request()->routeIs('live.*') ? 'admin-link-active' : '' }}"><i data-lucide="activity" class="h-4 w-4"></i> Live</a>
-                    <a href="{{ route('analyzer.index') }}" class="admin-link {{ request()->routeIs('analyzer.*') ? 'admin-link-active' : '' }}"><i data-lucide="scan-search" class="h-4 w-4"></i> Analyzer</a>
-                    <a href="{{ route('results.index') }}" class="admin-link {{ request()->routeIs('results.*') ? 'admin-link-active' : '' }}"><i data-lucide="bar-chart-3" class="h-4 w-4"></i> Results</a>
-                    <a href="{{ route('bookmakers.index') }}" class="admin-link {{ request()->routeIs('bookmakers.*') ? 'admin-link-active' : '' }}"><i data-lucide="wallet" class="h-4 w-4"></i> Bookmakers</a>
-                    <a href="{{ route('pricing') }}" class="admin-link {{ request()->routeIs('pricing') ? 'admin-link-active' : '' }}"><i data-lucide="credit-card" class="h-4 w-4"></i> Pricing</a>
+                    <a href="{{ route('home') }}" class="admin-link {{ request()->routeIs('home') ? 'admin-link-active' : '' }}"><i data-lucide="home" class="h-4 w-4"></i> {{ __('Dashboard') }}</a>
+                    <a href="{{ route('predictions.index') }}" class="admin-link {{ request()->routeIs('predictions.*') ? 'admin-link-active' : '' }}"><i data-lucide="sparkles" class="h-4 w-4"></i> {{ __('Predictions') }}</a>
+                    <a href="{{ route('live.index') }}" class="admin-link {{ request()->routeIs('live.*') ? 'admin-link-active' : '' }}"><i data-lucide="activity" class="h-4 w-4"></i> {{ __('Live') }}</a>
+                    <a href="{{ route('analyzer.index') }}" class="admin-link {{ request()->routeIs('analyzer.*') ? 'admin-link-active' : '' }}"><i data-lucide="scan-search" class="h-4 w-4"></i> {{ __('Analyzer') }}</a>
+                    <a href="{{ route('results.index') }}" class="admin-link {{ request()->routeIs('results.*') ? 'admin-link-active' : '' }}"><i data-lucide="bar-chart-3" class="h-4 w-4"></i> {{ __('Results') }}</a>
+                    <a href="{{ route('coupons.index') }}" class="admin-link {{ request()->routeIs('coupons.*') ? 'admin-link-active' : '' }}"><i data-lucide="ticket" class="h-4 w-4"></i> {{ __('Coupons') }}</a>
+                    <a href="{{ route('bookmakers.index') }}" class="admin-link {{ request()->routeIs('bookmakers.*') ? 'admin-link-active' : '' }}"><i data-lucide="wallet" class="h-4 w-4"></i> {{ __('Bookmakers') }}</a>
+                    <a href="{{ route('pricing') }}" class="admin-link {{ request()->routeIs('pricing') ? 'admin-link-active' : '' }}"><i data-lucide="credit-card" class="h-4 w-4"></i> {{ __('Pricing') }}</a>
                     @auth
-                        <a href="{{ route('dashboard') }}" class="admin-link {{ request()->routeIs('dashboard') ? 'admin-link-active' : '' }}"><i data-lucide="layout-dashboard" class="h-4 w-4"></i> My dashboard</a>
-                        <a href="{{ route('notifications.index') }}" class="admin-link {{ request()->routeIs('notifications.*') ? 'admin-link-active' : '' }}"><i data-lucide="bell" class="h-4 w-4"></i> Notifications</a>
-                        <a href="{{ route('watchlist.index') }}" class="admin-link {{ request()->routeIs('watchlist.*') ? 'admin-link-active' : '' }}"><i data-lucide="eye" class="h-4 w-4"></i> Watchlist</a>
-                        <a href="{{ route('saved-filters.index') }}" class="admin-link {{ request()->routeIs('saved-filters.*') ? 'admin-link-active' : '' }}"><i data-lucide="list-filter" class="h-4 w-4"></i> Saved filters</a>
+                        <a href="{{ route('dashboard') }}" class="admin-link {{ request()->routeIs('dashboard') ? 'admin-link-active' : '' }}"><i data-lucide="layout-dashboard" class="h-4 w-4"></i> {{ __('My dashboard') }}</a>
+                        <a href="{{ route('notifications.index') }}" class="admin-link {{ request()->routeIs('notifications.*') ? 'admin-link-active' : '' }}"><i data-lucide="bell" class="h-4 w-4"></i> {{ __('Notifications') }}</a>
+                        <a href="{{ route('watchlist.index') }}" class="admin-link {{ request()->routeIs('watchlist.*') ? 'admin-link-active' : '' }}"><i data-lucide="eye" class="h-4 w-4"></i> {{ __('Watchlist') }}</a>
+                        <a href="{{ route('saved-filters.index') }}" class="admin-link {{ request()->routeIs('saved-filters.*') ? 'admin-link-active' : '' }}"><i data-lucide="list-filter" class="h-4 w-4"></i> {{ __('Saved filters') }}</a>
                     @endauth
                     </nav>
                     <div class="grid grid-cols-2 gap-2 border-t border-white/[0.07] pt-3">
                         @auth
-                            <a href="{{ route('dashboard') }}" class="btn-secondary btn-sm">Dashboard</a>
-                            <form method="POST" action="{{ route('logout') }}">@csrf<button class="btn-danger btn-sm w-full">Sign out</button></form>
+                            <a href="{{ route('dashboard') }}" class="btn-secondary btn-sm">{{ __('Dashboard') }}</a>
+                            <form method="POST" action="{{ route('logout') }}">@csrf<button class="btn-danger btn-sm w-full">{{ __('Sign out') }}</button></form>
                         @else
-                            <a href="{{ route('login') }}" class="btn-secondary btn-sm">Sign in</a>
-                            <a href="{{ route('register') }}" class="btn-primary btn-sm">Get started</a>
+                            <a href="{{ route('login') }}" class="btn-secondary btn-sm">{{ __('Sign in') }}</a>
+                            <a href="{{ route('register') }}" class="btn-primary btn-sm">{{ __('Get started') }}</a>
                         @endauth
                     </div>
                 </div>
@@ -242,8 +251,8 @@
             >
                 <div class="flex items-start gap-3">
                     <i data-lucide="clock-3" class="mt-0.5 h-4 w-4 shrink-0 text-amber-300"></i>
-                    <p class="flex-1 text-xs leading-relaxed text-amber-100">Take a moment to review your time and decisions. Betly predictions are not guarantees, and you should never chase a loss.</p>
-                    <button type="button" @click="show = false" class="text-amber-200" aria-label="Dismiss reminder"><i data-lucide="x" class="h-4 w-4"></i></button>
+                    <p class="flex-1 text-xs leading-relaxed text-amber-100">{{ __('Take a moment to review your time and decisions. Kuponcu predictions are not guarantees, and you should never chase a loss.') }}</p>
+                    <button type="button" @click="show = false" class="text-amber-200" aria-label="{{ __('Dismiss reminder') }}"><i data-lucide="x" class="h-4 w-4"></i></button>
                 </div>
             </div>
         @endif
@@ -260,67 +269,68 @@
                 <div>
                     <x-brand />
                     <p class="mt-4 max-w-xs text-[13px] leading-relaxed text-slate-500">
-                        Football intelligence built on transparent statistical models. We show the probability, the reasoning and the historical record — never a guaranteed win.
+                        {{ __('Football intelligence built on transparent statistical models. We show the probability, the reasoning and the historical record — never a guaranteed win.') }}
                     </p>
                     <div class="mt-4">
                         @if (\App\Models\SystemSetting::get('football.data_mode', config('football.active_key') ? 'live' : 'demo') === 'demo')
-                            <span class="badge text-amber-300/90">Demo dataset</span>
+                            <span class="badge text-amber-300/90">{{ __('Demo dataset') }}</span>
                         @else
-                            <span class="badge text-sky-300/90">Live provider</span>
+                            <span class="badge text-sky-300/90">{{ __('Live provider') }}</span>
                         @endif
                     </div>
                 </div>
                 <div>
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">Product</p>
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">{{ __('Product') }}</p>
                     <ul class="mt-4 space-y-2.5 text-sm text-slate-400">
-                        <li><a href="{{ route('predictions.index') }}" class="hover:text-white">Predictions</a></li>
-                        <li><a href="{{ route('live.index') }}" class="hover:text-white">Live scores</a></li>
-                        <li><a href="{{ route('analyzer.index') }}" class="hover:text-white">Bet-code analyzer</a></li>
-                        <li><a href="{{ route('builder.index') }}" class="hover:text-white">Prediction builder</a></li>
-                        <li><a href="{{ route('results.index') }}" class="hover:text-white">Results & transparency</a></li>
+                        <li><a href="{{ route('predictions.index') }}" class="hover:text-white">{{ __('Predictions') }}</a></li>
+                        <li><a href="{{ route('live.index') }}" class="hover:text-white">{{ __('Live scores') }}</a></li>
+                        <li><a href="{{ route('analyzer.index') }}" class="hover:text-white">{{ __('Bet-code analyzer') }}</a></li>
+                        <li><a href="{{ route('builder.index') }}" class="hover:text-white">{{ __('Prediction builder') }}</a></li>
+                        <li><a href="{{ route('results.index') }}" class="hover:text-white">{{ __('Results & transparency') }}</a></li>
+                        <li><a href="{{ route('coupons.index') }}" class="hover:text-white">{{ __('Coupons') }}</a></li>
                     </ul>
                 </div>
                 <div>
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">Resources</p>
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">{{ __('Resources') }}</p>
                     <ul class="mt-4 space-y-2.5 text-sm text-slate-400">
-                        <li><a href="{{ route('how-it-works') }}" class="hover:text-white">How our AI works</a></li>
-                        <li><a href="{{ route('bookmakers.index') }}" class="hover:text-white">Bookmaker codes</a></li>
-                        <li><a href="{{ route('pricing') }}" class="hover:text-white">Plans & pricing</a></li>
-                        <li><a href="{{ route('responsible-gambling') }}" class="hover:text-white">Responsible gambling</a></li>
-                        <li><a href="{{ route('privacy') }}" class="hover:text-white">Privacy & data protection</a></li>
-                        <li><a href="{{ route('terms') }}" class="hover:text-white">Terms of Service</a></li>
-                        <li><a href="{{ route('support') }}" class="hover:text-white">Support & contact</a></li>
-                        <li><a href="{{ route('home') }}#platform-stats" class="hover:text-white">Model performance</a></li>
+                        <li><a href="{{ route('how-it-works') }}" class="hover:text-white">{{ __('How our AI works') }}</a></li>
+                        <li><a href="{{ route('bookmakers.index') }}" class="hover:text-white">{{ __('Bookmaker codes') }}</a></li>
+                        <li><a href="{{ route('pricing') }}" class="hover:text-white">{{ __('Plans & pricing') }}</a></li>
+                        <li><a href="{{ route('responsible-gambling') }}" class="hover:text-white">{{ __('Responsible gambling') }}</a></li>
+                        <li><a href="{{ route('privacy') }}" class="hover:text-white">{{ __('Privacy & data protection') }}</a></li>
+                        <li><a href="{{ route('terms') }}" class="hover:text-white">{{ __('Terms of Service') }}</a></li>
+                        <li><a href="{{ route('support') }}" class="hover:text-white">{{ __('Support & contact') }}</a></li>
+                        <li><a href="{{ route('home') }}#platform-stats" class="hover:text-white">{{ __('Model performance') }}</a></li>
                     </ul>
                 </div>
                 <div class="border-l border-rose-400/25 pl-4">
                     <div class="flex items-center gap-2">
                         <span class="font-mono text-[9px] uppercase tracking-[0.14em] text-rose-300">18+</span>
-                        <p class="font-mono text-[9px] uppercase tracking-[0.14em] text-rose-300">Responsible gambling</p>
+                        <p class="font-mono text-[9px] uppercase tracking-[0.14em] text-rose-300">{{ __('Responsible gambling') }}</p>
                     </div>
                     <p class="mt-3 text-[11px] leading-relaxed text-slate-500">
-                        Betly is an analytics service, not a bookmaker. Probabilities are estimates, not guarantees. Never stake money you cannot afford to lose.
+                        {{ __('Kuponcu is an analytics service, not a bookmaker. Probabilities are estimates, not guarantees. Never stake money you cannot afford to lose.') }}
                     </p>
-                    <a href="{{ route('responsible-gambling') }}" class="mt-2 inline-flex items-center gap-1 font-mono text-[9px] uppercase tracking-[0.12em] text-rose-300 hover:text-rose-200">Support resources <i data-lucide="arrow-right" class="h-3 w-3"></i></a>
+                    <a href="{{ route('responsible-gambling') }}" class="mt-2 inline-flex items-center gap-1 font-mono text-[9px] uppercase tracking-[0.12em] text-rose-300 hover:text-rose-200">{{ __('Support resources') }} <i data-lucide="arrow-right" class="h-3 w-3"></i></a>
                     <div class="mt-4 flex flex-wrap items-center gap-2">
-                        <img src="{{ asset('assets/badges/google-play.png') }}" alt="Get it on Google Play — coming soon" title="Coming soon" class="h-8 w-auto opacity-90">
-                        <img src="{{ asset('assets/badges/app-store.svg') }}" alt="Download on the App Store — coming soon" title="Coming soon" class="h-8 w-auto opacity-90">
+                        <img src="{{ asset('assets/badges/google-play.png') }}" alt="{{ __('Get it on Google Play — coming soon') }}" title="{{ __('Coming soon') }}" class="h-8 w-auto opacity-90">
+                        <img src="{{ asset('assets/badges/app-store.svg') }}" alt="{{ __('Download on the App Store — coming soon') }}" title="{{ __('Coming soon') }}" class="h-8 w-auto opacity-90">
                     </div>
-                    <p class="mt-2 font-mono text-[8px] uppercase tracking-[0.12em] text-slate-600">Mobile app — coming soon</p>
+                    <p class="mt-2 font-mono text-[8px] uppercase tracking-[0.12em] text-slate-600">{{ __('Mobile app — coming soon') }}</p>
                 </div>
             </div>
             <div class="mt-10 flex flex-col gap-3 border-t border-white/[0.07] pt-6 text-[11px] text-slate-500 sm:flex-row sm:items-center sm:justify-between">
                 <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-                    <p>© {{ now()->year }} Betly. All rights reserved.</p>
-                    <a href="{{ route('privacy') }}" class="inline-flex items-center gap-2 hover:text-slate-300" aria-label="Data protection and privacy — Nigeria Data Protection Commission">
+                    <p>© {{ now()->year }} Kuponcu. {{ __('All rights reserved.') }}</p>
+                    <a href="{{ route('privacy') }}" class="inline-flex items-center gap-2 hover:text-slate-300" aria-label="{{ __('Data protection and privacy') }} — Nigeria Data Protection Commission">
                         <img src="{{ asset('assets/compliance/ndpc.png') }}" alt="Nigeria Data Protection Commission" class="h-7 w-auto" loading="lazy">
-                        <span class="font-mono text-[9px] uppercase tracking-[0.12em]">Data protection</span>
+                        <span class="font-mono text-[9px] uppercase tracking-[0.12em]">{{ __('Data protection') }}</span>
                     </a>
                 </div>
                 <p class="flex flex-wrap items-center gap-x-4 gap-y-1">
-                    <span>Predictions are probabilistic, not guaranteed.</span>
-                    <a href="{{ route('terms') }}" class="hover:text-slate-300">Terms</a>
-                    <a href="{{ route('responsible-gambling') }}" class="hover:text-slate-300">Safer play</a>
+                    <span>{{ __('Predictions are probabilistic, not guaranteed.') }}</span>
+                    <a href="{{ route('terms') }}" class="hover:text-slate-300">{{ __('Terms') }}</a>
+                    <a href="{{ route('responsible-gambling') }}" class="hover:text-slate-300">{{ __('Safer play') }}</a>
                 </p>
             </div>
         </div>

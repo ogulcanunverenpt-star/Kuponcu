@@ -44,7 +44,7 @@ class PredictionBrowsingTest extends TestCase
             ->assertOk()
             ->assertSee('Arsenal')
             ->assertSee('Chelsea')
-            ->assertSee('Market probabilities')
+            ->assertSee('Pazar olasılıkları')
             ->assertSee('Home Win');
     }
 
@@ -140,7 +140,7 @@ class PredictionBrowsingTest extends TestCase
         $market = PredictionMarket::where('code', 'match_result')->firstOrFail();
         $prediction = $this->predict($fixture, $market, 'home', 'Home Win', 62.5);
 
-        $this->get('/predictions')->assertOk()->assertDontSee('Added');
+        $this->get('/predictions')->assertOk()->assertDontSee('Eklendi');
 
         $this->postJson(route('builder.add', $prediction))
             ->assertOk()
@@ -148,7 +148,7 @@ class PredictionBrowsingTest extends TestCase
 
         $this->get('/predictions')
             ->assertOk()
-            ->assertSee('Added')
+            ->assertSee('Eklendi')
             ->assertDontSee('Add Home Win to slip');
     }
 
@@ -187,7 +187,7 @@ class PredictionBrowsingTest extends TestCase
 
         $this->get(route('predictions.show', $upcoming))
             ->assertOk()
-            ->assertSee('Last match played')
+            ->assertSee('Oynanan son maç')
             ->assertSee('Everton')
             ->assertSee('1–3')
             ->assertSee('Fulham')
@@ -201,7 +201,7 @@ class PredictionBrowsingTest extends TestCase
 
         $this->get(route('predictions.show', $fixture))
             ->assertOk()
-            ->assertSee('Predictions are being prepared');
+            ->assertSee('Tahminler hazırlanıyor');
     }
 
     public function test_followed_team_fixtures_are_prioritized_for_authenticated_visitors(): void

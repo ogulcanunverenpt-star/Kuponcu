@@ -10,7 +10,7 @@
 <div {{ $attributes }}>
     @if ($showLabel)
         <div class="mb-1.5 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.1em]">
-            <span class="text-slate-500">Probability</span>
+            <span class="text-slate-500">{{ __('Probability') }}</span>
             <span class="tabular text-slate-300">{{ number_format($value, 1) }}%</span>
         </div>
     @endif

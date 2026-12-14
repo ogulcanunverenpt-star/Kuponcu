@@ -56,6 +56,6 @@ class NewPasswordController extends Controller
             $this->sessions->claimWebSession($request, $user);
         }
 
-        return redirect()->route('dashboard')->with('success', 'Your password has been reset.');
+        return redirect()->route('dashboard')->with('success', __('Your password has been reset.'));
     }
 }

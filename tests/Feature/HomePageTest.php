@@ -15,10 +15,10 @@ class HomePageTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertSee('Prediction desk')
-            ->assertSee('Bet slip')
-            ->assertSee('All predictions')
-            ->assertSee('Sample data');
+            ->assertSee('Tahmin masası')
+            ->assertSee('Kupon')
+            ->assertSee('Tüm tahminler')
+            ->assertSee('Örnek veri');
     }
 
     public function test_public_information_pages_are_available(): void
@@ -33,12 +33,12 @@ class HomePageTest extends TestCase
             ->assertSee(config('betly.support_email'));
         $this->get('/support')
             ->assertOk()
-            ->assertSee('We are here to')
+            ->assertSee('Burada olmamızın amacı')
             ->assertSee(config('betly.support_email'));
         $this->get('/terms')
             ->assertOk()
-            ->assertSee('Terms of Service')
-            ->assertSee('Betly is not a bookmaker')
+            ->assertSee('Kullanım Koşulları')
+            ->assertSee('Kuponcu bir bahis şirketi değildir.')
             ->assertSee(config('betly.support_email'));
     }
 }

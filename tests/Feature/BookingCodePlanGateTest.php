@@ -47,9 +47,9 @@ class BookingCodePlanGateTest extends TestCase
         $this->actingAs($user)
             ->get(route('slips.show', $slip->share_token))
             ->assertOk()
-            ->assertSee('Upgrade to Pro')
-            ->assertSee('Bookmaker codes are a Pro feature')
-            ->assertDontSee('Generate BetKing Code');
+            ->assertSee('Pro\'ya yükselt')
+            ->assertSee('Bahis şirketi kodları bir Pro özelliğidir')
+            ->assertDontSee('BetKing kodu oluştur');
 
         $this->actingAs($user)
             ->post(route('slips.generate', $slip->share_token))
@@ -78,8 +78,8 @@ class BookingCodePlanGateTest extends TestCase
         $this->actingAs($user)
             ->get(route('slips.show', $slip->share_token))
             ->assertOk()
-            ->assertSee('Generate BetKing Code')
-            ->assertDontSee('Upgrade to Pro');
+            ->assertSee('BetKing kodu oluştur')
+            ->assertDontSee('Pro\'ya yükselt');
     }
 
     /**

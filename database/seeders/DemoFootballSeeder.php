@@ -92,7 +92,6 @@ class DemoFootballSeeder extends Seeder
                 'season' => (int) config('football.season', 2026),
                 'is_active' => true,
                 'priority' => array_search($leagueName, array_keys($this->catalogue), true) + 1,
-                'is_demo' => true,
                 'external_payload' => ['demo' => true],
             ]);
 
@@ -110,7 +109,6 @@ class DemoFootballSeeder extends Seeder
                     'country' => $meta['country'],
                     'logo_url' => '/images/teams/'.$slug.($hasRealCrest ? '.png' : '.svg'),
                     'is_active' => true,
-                    'is_demo' => true,
                     'external_payload' => ['demo' => true],
                 ]);
 

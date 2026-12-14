@@ -31,7 +31,7 @@ class AuthenticationTest extends TestCase
         $this->assertDatabaseHas('users', ['email' => 'analyst@example.test']);
 
         $this->get('/dashboard')->assertRedirect(route('verification.notice'));
-        $this->get('/email/verify')->assertOk()->assertSee('Verify your email');
+        $this->get('/email/verify')->assertOk()->assertSee('E-postanı doğrula');
     }
 
     public function test_a_verified_user_can_log_in_and_view_the_dashboard(): void
@@ -50,7 +50,7 @@ class AuthenticationTest extends TestCase
         ])->assertRedirect(route('dashboard'));
 
         $this->assertAuthenticatedAs($user);
-        $this->get('/dashboard')->assertOk()->assertSee('My dashboard');
+        $this->get('/dashboard')->assertOk()->assertSee('Panelim');
     }
 
     public function test_suspended_users_cannot_log_in(): void

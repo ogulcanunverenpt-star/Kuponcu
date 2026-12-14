@@ -1,6 +1,6 @@
 @extends('layouts.dashboard')
 
-@section('title', 'Notification preferences')
+@section('title', __('Notification preferences'))
 
 @section('dashboard')
     <form method="POST" action="{{ route('notification-preferences.update') }}" class="surface mx-auto max-w-3xl p-5 sm:p-6">
@@ -8,19 +8,19 @@
         @method('PATCH')
 
         <div>
-            <p class="kicker">Preferences</p>
-            <h1 class="mt-2 font-display text-xl font-bold text-white">Notifications</h1>
-            <p class="mt-1 text-xs text-slate-500">Choose the updates that are useful to you and when your daily digest arrives.</p>
+            <p class="kicker">{{ __('Preferences') }}</p>
+            <h1 class="mt-2 font-display text-xl font-bold text-white">{{ __('Notifications') }}</h1>
+            <p class="mt-1 text-xs text-slate-500">{{ __('Choose the updates that are useful to you and when your daily digest arrives.') }}</p>
         </div>
 
         <div class="mt-6 divide-y divide-white/[0.06]">
             @foreach ([
-                'email_predictions' => ['Prediction emails', 'Get an email when a prediction is published.'],
-                'email_results' => ['Result emails', 'Get an email when a prediction settles.'],
-                'email_digest' => ['Daily digest', 'Receive a daily summary of picks matching your follows and watchlist.'],
-                'push_predictions' => ['Prediction push alerts', 'Allow browser alerts for published predictions.'],
-                'push_results' => ['Result push alerts', 'Allow browser alerts when predictions settle.'],
-                'responsible_play_reminders' => ['Responsible play reminders', 'Receive the responsible-play reminders configured for your account.'],
+                'email_predictions' => [__('Prediction emails'), __('Get an email when a prediction is published.')],
+                'email_results' => [__('Result emails'), __('Get an email when a prediction settles.')],
+                'email_digest' => [__('Daily digest'), __('Receive a daily summary of picks matching your follows and watchlist.')],
+                'push_predictions' => [__('Prediction push alerts'), __('Allow browser alerts for published predictions.')],
+                'push_results' => [__('Result push alerts'), __('Allow browser alerts when predictions settle.')],
+                'responsible_play_reminders' => [__('Responsible play reminders'), __('Receive the responsible-play reminders configured for your account.')],
             ] as $field => [$label, $description])
                 <label class="flex cursor-pointer items-center justify-between gap-5 py-4" for="{{ $field }}">
                     <span>
@@ -36,19 +36,19 @@
         </div>
 
         <div class="mt-4 max-w-xs">
-            <label class="label" for="digest_hour">Digest hour</label>
+            <label class="label" for="digest_hour">{{ __('Digest hour') }}</label>
             <select id="digest_hour" name="digest_hour" class="select">
                 @for ($hour = 0; $hour < 24; $hour++)
                     <option value="{{ $hour }}" @selected((int) old('digest_hour', $preferences->digest_hour) === $hour)>
-                        {{ str_pad((string) $hour, 2, '0', STR_PAD_LEFT) }}:00 (your timezone)
+                        {{ str_pad((string) $hour, 2, '0', STR_PAD_LEFT) }}:00 {{ __('(your timezone)') }}
                     </option>
                 @endfor
             </select>
-            <p class="mt-1 text-[10px] text-slate-500">Your timezone is {{ auth()->user()->timezone }}.</p>
+            <p class="mt-1 text-[10px] text-slate-500">{{ __('Your timezone is :timezone.', ['timezone' => auth()->user()->timezone]) }}</p>
         </div>
 
         <div class="mt-6 flex justify-end">
-            <button type="submit" class="btn-primary btn-sm">Save preferences</button>
+            <button type="submit" class="btn-primary btn-sm">{{ __('Save preferences') }}</button>
         </div>
     </form>
 

@@ -20,25 +20,25 @@ class DashboardPagesTest extends TestCase
         $this->actingAs($user)
             ->get(route('dashboard'))
             ->assertOk()
-            ->assertSee('Watchlist next')
-            ->assertSee('Notifications');
+            ->assertSee('Sıradaki izleme listesi')
+            ->assertSee('Bildirimler');
 
         $this->actingAs($user)
             ->get(route('notifications.index'))
             ->assertOk()
-            ->assertSee('Notifications')
-            ->assertSee('All notification types');
+            ->assertSee('Bildirimler')
+            ->assertSee('Tüm bildirim türleri');
 
         $this->actingAs($user)
             ->get(route('notifications.index', ['status' => 'unread']))
             ->assertOk()
-            ->assertSee('Unread');
+            ->assertSee('Okunmamış');
 
         $this->actingAs($user)
             ->get(route('saved-filters.index'))
             ->assertOk()
-            ->assertSee('Save a filter set')
-            ->assertSee('Your filter sets');
+            ->assertSee('Bir filtre seti kaydet')
+            ->assertSee('Filtre setlerin');
 
         $this->actingAs($user)
             ->post(route('saved-filters.store'), [
@@ -50,12 +50,12 @@ class DashboardPagesTest extends TestCase
         $this->actingAs($user)
             ->get(route('saved-filters.index'))
             ->assertOk()
-            ->assertSee('High confidence');
+            ->assertSee('Yüksek güven');
 
         $this->actingAs($user)
             ->get(route('watchlist.index'))
             ->assertOk()
-            ->assertSee('Watched fixtures');
+            ->assertSee('İzlenen maçlar');
 
         $this->actingAs($user)
             ->post(route('watchlist.toggle', $fixture))
@@ -65,7 +65,7 @@ class DashboardPagesTest extends TestCase
             ->get(route('watchlist.index'))
             ->assertOk()
             ->assertSee($fixture->homeTeam->name)
-            ->assertSee('Remove');
+            ->assertSee('Kaldır');
     }
 
     public function test_profile_settings_page_shows_each_account_section_once(): void
@@ -79,7 +79,7 @@ class DashboardPagesTest extends TestCase
 
         $html = $response->getContent();
 
-        $this->assertSame(1, substr_count($html, 'Responsible play</h2>'));
-        $this->assertSame(1, substr_count($html, 'Two-factor authentication</h2>'));
+        $this->assertSame(1, substr_count($html, 'Sorumlu oyun</h2>'));
+        $this->assertSame(1, substr_count($html, 'İki faktörlü kimlik doğrulama</h2>'));
     }
 }

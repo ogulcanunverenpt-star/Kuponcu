@@ -21,14 +21,14 @@ class BillingController extends Controller
     public function checkout(Request $request, Plan $plan): RedirectResponse
     {
         if (! $plan->is_active) {
-            return redirect()->route('pricing')->with('error', 'That plan is no longer available.');
+            return redirect()->route('pricing')->with('error', __('That plan is no longer available.'));
         }
 
         $subscription = $this->billing->activeSubscriptionFor($request->user());
 
         if ($plan->isFree()) {
             if (! $subscription) {
-                return redirect()->route('pricing')->with('info', 'The Free plan is already available.');
+                return redirect()->route('pricing')->with('info', __('The Free plan is already available.'));
             }
 
             try {
@@ -36,26 +36,26 @@ class BillingController extends Controller
             } catch (Throwable $exception) {
                 report($exception);
 
-                return redirect()->route('pricing')->with('error', 'Could not schedule the switch to Free. Please try again or contact support.');
+                return redirect()->route('pricing')->with('error', __('Could not schedule the switch to Free. Please try again or contact support.'));
             }
 
             if (! $cancelled) {
-                return redirect()->route('pricing')->with('info', 'There is no active paid subscription to change.');
+                return redirect()->route('pricing')->with('info', __('There is no active paid subscription to change.'));
             }
 
             $endsAt = $cancelled->ends_at?->format('d M Y H:i');
 
             return redirect()->route('pricing')->with('success', $endsAt
-                ? "Your {$cancelled->plan?->name} plan will switch to Free on {$endsAt}. You keep full access until then."
-                : 'Your subscription has been switched to Free.');
+                ? __('Your :plan plan will switch to Free on :date. You keep full access until then.', ['plan' => $cancelled->plan?->name, 'date' => $endsAt])
+                : __('Your subscription has been switched to Free.'));
         }
 
         if ($subscription && (int) $subscription->plan_id === (int) $plan->id) {
-            return redirect()->route('pricing')->with('info', "You are already on the {$plan->name} plan.");
+            return redirect()->route('pricing')->with('info', __('You are already on the :plan plan.', ['plan' => $plan->name]));
         }
 
         if ($this->gateways->available() === []) {
-            return back()->with('error', 'Card checkout is not configured yet. Contact support or ask an administrator to activate your plan manually.');
+            return back()->with('error', __('Card checkout is not configured yet. Contact support or ask an administrator to activate your plan manually.'));
         }
 
         try {
@@ -77,21 +77,21 @@ class BillingController extends Controller
     public function confirm(Request $request, Plan $plan): View|RedirectResponse
     {
         if (! $plan->is_active || $plan->isFree()) {
-            return redirect()->route('pricing')->with('error', 'That plan is not available for a paid switch.');
+            return redirect()->route('pricing')->with('error', __('That plan is not available for a paid switch.'));
         }
 
         $subscription = $this->billing->activeSubscriptionFor($request->user());
 
         if (! $subscription) {
-            return redirect()->route('pricing')->with('info', 'Choose a plan to continue.');
+            return redirect()->route('pricing')->with('info', __('Choose a plan to continue.'));
         }
 
         if ((int) $subscription->plan_id === (int) $plan->id) {
-            return redirect()->route('pricing')->with('info', "You are already on the {$plan->name} plan.");
+            return redirect()->route('pricing')->with('info', __('You are already on the :plan plan.', ['plan' => $plan->name]));
         }
 
         if ($this->gateways->available() === []) {
-            return redirect()->route('pricing')->with('error', 'Card checkout is not configured yet. Contact support to change plans.');
+            return redirect()->route('pricing')->with('error', __('Card checkout is not configured yet. Contact support to change plans.'));
         }
 
         $subscription->loadMissing('plan');
@@ -121,18 +121,18 @@ class BillingController extends Controller
         } catch (Throwable $exception) {
             report($exception);
 
-            return back()->with('error', 'Could not turn off auto-renew. Please try again or contact support.');
+            return back()->with('error', __('Could not turn off auto-renew. Please try again or contact support.'));
         }
 
         if (! $subscription) {
-            return back()->with('info', 'There is no active paid subscription to cancel.');
+            return back()->with('info', __('There is no active paid subscription to cancel.'));
         }
 
         $endsAt = $subscription->ends_at?->format('d M Y H:i');
 
         return back()->with('success', $endsAt
-            ? "Auto-renew is off. Your {$subscription->plan?->name} access continues until {$endsAt}."
-            : 'Auto-renew is off.');
+            ? __('Auto-renew is off. Your :plan access continues until :date.', ['plan' => $subscription->plan?->name, 'date' => $endsAt])
+            : __('Auto-renew is off.'));
     }
 
     public function callback(Request $request): RedirectResponse
@@ -147,13 +147,13 @@ class BillingController extends Controller
                 : null);
 
         if (! $checkout) {
-            return redirect()->route('pricing')->with('error', 'Payment reference is missing or unknown.');
+            return redirect()->route('pricing')->with('error', __('Payment reference is missing or unknown.'));
         }
 
         $user = $request->user();
 
         if (! $user || $checkout->user_id !== $user->id) {
-            return redirect()->route('pricing')->with('error', 'Payment verification did not match this account.');
+            return redirect()->route('pricing')->with('error', __('Payment verification did not match this account.'));
         }
 
         try {

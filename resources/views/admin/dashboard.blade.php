@@ -49,6 +49,16 @@
         </div>
     </div>
 
+    @if ($pendingCoupons > 0)
+        <a href="{{ route('admin.coupons.index', ['status' => 'pending']) }}" class="surface mt-5 flex items-center justify-between gap-4 border-amber-400/30 p-4 hover:border-amber-400/60">
+            <span class="flex items-center gap-3">
+                <i data-lucide="ticket" class="h-5 w-5 text-amber-300"></i>
+                <span class="text-sm font-semibold text-white">{{ $pendingCoupons }} manual {{ Str::plural('coupon', $pendingCoupons) }} awaiting review</span>
+            </span>
+            <span class="btn-secondary btn-sm">Review coupons</span>
+        </a>
+    @endif
+
     <div class="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <x-stat-card label="Upcoming fixtures" :value="number_format($counts['upcoming'])" icon="calendar-days" :note="$counts['fixtures'].' fixtures total'" />
         <x-stat-card label="AI prediction rows" :value="number_format($counts['predictions'])" icon="brain" tone="sky" note="Across all active markets" />
